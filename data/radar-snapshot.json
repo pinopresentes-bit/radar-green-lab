@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 57
+    "future_games": 53
   },
-  "generated_at_utc": "2026-11-28T16:43:45.694070+00:00",
+  "generated_at_utc": "2026-11-28T17:40:23.575694+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -70,7 +70,7 @@
       "start": "2026-11-28T15:00Z",
       "home": "Leeds United",
       "away": "Coventry City",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -79,7 +79,7 @@
       "start": "2026-11-28T15:00Z",
       "home": "Manchester United",
       "away": "Brentford",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -88,7 +88,7 @@
       "start": "2026-11-28T15:15Z",
       "home": "Málaga",
       "away": "Athletic Club",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -106,7 +106,7 @@
       "start": "2026-11-28T17:00Z",
       "home": "Torino",
       "away": "Lazio",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -115,7 +115,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "Ipswich Town",
       "away": "Aston Villa",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -124,7 +124,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "Elche",
       "away": "Atlético Madrid",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -133,7 +133,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "VfB Stuttgart",
       "away": "Eintracht Frankfurt",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
