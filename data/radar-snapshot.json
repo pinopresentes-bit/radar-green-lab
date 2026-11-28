@@ -6,7 +6,7 @@
     "failed": 0,
     "future_games": 44
   },
-  "generated_at_utc": "2026-11-28T20:43:22.519320+00:00",
+  "generated_at_utc": "2026-11-28T21:40:26.263498+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -151,7 +151,7 @@
       "start": "2026-11-28T19:30Z",
       "home": "Houston Dynamo FC",
       "away": "San Jose Earthquakes",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -160,7 +160,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Internazionale",
       "away": "Genoa",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -178,7 +178,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Le Mans",
       "away": "Lille",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -187,7 +187,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Nice",
       "away": "Troyes",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -196,7 +196,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Paris Saint-Germain",
       "away": "Lorient",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
