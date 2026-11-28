@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 44
+    "future_games": 43
   },
-  "generated_at_utc": "2026-11-28T21:40:26.263498+00:00",
+  "generated_at_utc": "2026-11-28T22:39:28.753220+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -169,7 +169,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Le Havre AC",
       "away": "Strasbourg",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -205,7 +205,7 @@
       "start": "2026-11-28T20:00Z",
       "home": "Real Madrid",
       "away": "Alavés",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -214,7 +214,7 @@
       "start": "2026-11-28T20:00Z",
       "home": "Palmeiras",
       "away": "Estudiantes de La Plata",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -223,7 +223,7 @@
       "start": "2026-11-28T21:30Z",
       "home": "Philadelphia Union",
       "away": "New England Revolution",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
