@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 43
+    "future_games": 41
   },
-  "generated_at_utc": "2026-11-28T22:39:28.753220+00:00",
+  "generated_at_utc": "2026-11-28T23:38:05.287229+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -232,7 +232,7 @@
       "start": "2026-11-28T23:00Z",
       "home": "Fortaleza",
       "away": "Criciúma",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -241,7 +241,7 @@
       "start": "2026-11-28T23:00Z",
       "home": "Vélez Sarsfield",
       "away": "Independiente",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
