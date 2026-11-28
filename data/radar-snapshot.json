@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 52
+    "future_games": 47
   },
-  "generated_at_utc": "2026-11-28T18:42:45.502822+00:00",
+  "generated_at_utc": "2026-11-28T19:48:19.001084+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -106,7 +106,7 @@
       "start": "2026-11-28T17:00Z",
       "home": "Torino",
       "away": "Lazio",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -115,7 +115,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "Ipswich Town",
       "away": "Aston Villa",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -124,7 +124,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "Elche",
       "away": "Atlético Madrid",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -133,7 +133,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "VfB Stuttgart",
       "away": "Eintracht Frankfurt",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -142,7 +142,7 @@
       "start": "2026-11-28T17:30Z",
       "home": "Charlotte FC",
       "away": "Chicago Fire FC",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -151,7 +151,7 @@
       "start": "2026-11-28T19:30Z",
       "home": "Houston Dynamo FC",
       "away": "San Jose Earthquakes",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -160,7 +160,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Internazionale",
       "away": "Genoa",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -178,7 +178,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Le Mans",
       "away": "Lille",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -187,7 +187,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Nice",
       "away": "Troyes",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -196,7 +196,7 @@
       "start": "2026-11-28T19:45Z",
       "home": "Paris Saint-Germain",
       "away": "Lorient",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
