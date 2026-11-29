@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 42
+    "future_games": 41
   },
-  "generated_at_utc": "2026-11-29T17:41:49.119878+00:00",
+  "generated_at_utc": "2026-11-29T18:45:28.380398+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -115,7 +115,7 @@
       "start": "2026-11-29T16:15Z",
       "home": "Toulouse",
       "away": "Stade Rennais",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -124,7 +124,7 @@
       "start": "2026-11-29T16:30Z",
       "home": "Arsenal",
       "away": "Manchester City",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -133,7 +133,7 @@
       "start": "2026-11-29T16:30Z",
       "home": "TSG Hoffenheim",
       "away": "FC Augsburg",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -160,7 +160,7 @@
       "start": "2026-11-29T18:30Z",
       "home": "Borussia Dortmund",
       "away": "Bayer Leverkusen",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
