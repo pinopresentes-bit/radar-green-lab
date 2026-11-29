@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-11-28T23:25:29.455687+00:00",
+  "checkedAt": "2026-11-29T00:26:06.514098+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 60,
   "totalCornersAvailable": 60,
-  "periodCornersVerified": 0,
+  "periodCornersVerified": 1,
   "scheduledSkipped": 33,
-  "historicalGamesFound": 93,
+  "historicalGamesFound": 79,
   "errors": [],
   "matches": [
     {
@@ -34,6 +34,50 @@
       "id": "401912708",
       "league": "bra.2",
       "total": 0,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401912519",
+      "league": "conmebol.libertadores",
+      "total": 7,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401879227",
+      "league": "eng.1",
+      "total": 12,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401879226",
+      "league": "eng.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401878752",
+      "league": "eng.1",
+      "total": 11,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -78,83 +122,6 @@
       "id": "401878755",
       "league": "eng.1",
       "total": 20,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401879233",
-      "league": "eng.1",
-      "total": 14,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401879238",
-      "league": "eng.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401878756",
-      "league": "eng.1",
-      "total": 9,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401879236",
-      "league": "eng.1",
-      "total": 5,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401879235",
-      "league": "eng.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401878754",
-      "league": "eng.1",
-      "total": 14,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401879232",
-      "league": "eng.1",
-      "total": 9,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -273,9 +240,9 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401841322",
-      "league": "bra.1",
-      "total": 12,
+      "id": "401875081",
+      "league": "ita.1",
+      "total": 15,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -284,9 +251,9 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401841327",
-      "league": "bra.1",
-      "total": 17,
+      "id": "401874826",
+      "league": "ita.1",
+      "total": 11,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -295,8 +262,8 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401841325",
-      "league": "bra.1",
+      "id": "401874977",
+      "league": "ita.1",
       "total": 11,
       "firstHalf": null,
       "secondHalf": null,
@@ -383,30 +350,8 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401875056",
-      "league": "ita.1",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401874981",
-      "league": "ita.1",
-      "total": 12,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401874967",
-      "league": "ita.1",
+      "id": "401882796",
+      "league": "esp.1",
       "total": 11,
       "firstHalf": null,
       "secondHalf": null,
@@ -416,9 +361,9 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401875067",
-      "league": "ita.1",
-      "total": 13,
+      "id": "401882790",
+      "league": "esp.1",
+      "total": 14,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -427,52 +372,8 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401876392",
-      "league": "fra.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876397",
-      "league": "fra.1",
-      "total": 12,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876401",
-      "league": "fra.1",
-      "total": 12,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876400",
-      "league": "fra.1",
-      "total": 7,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876398",
-      "league": "fra.1",
+      "id": "401882793",
+      "league": "esp.1",
       "total": 6,
       "firstHalf": null,
       "secondHalf": null,
@@ -482,42 +383,9 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401876399",
-      "league": "fra.1",
-      "total": 3,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876403",
-      "league": "fra.1",
+      "id": "401882789",
+      "league": "esp.1",
       "total": 14,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876402",
-      "league": "fra.1",
-      "total": 14,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401876396",
-      "league": "fra.1",
-      "total": 9,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -592,8 +460,30 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401882806",
-      "league": "esp.1",
+      "id": "401884721",
+      "league": "ger.1",
+      "total": 15,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401884722",
+      "league": "ger.1",
+      "total": 8,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401884723",
+      "league": "ger.1",
       "total": 10,
       "firstHalf": null,
       "secondHalf": null,
@@ -603,9 +493,20 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401882799",
-      "league": "esp.1",
-      "total": 13,
+      "id": "401884719",
+      "league": "ger.1",
+      "total": 5,
+      "firstHalf": 2,
+      "secondHalf": 3,
+      "status": "periods_verified",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401884726",
+      "league": "ger.1",
+      "total": 14,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -614,19 +515,8 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401882797",
-      "league": "esp.1",
-      "total": 9,
-      "firstHalf": null,
-      "secondHalf": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2
-    },
-    {
-      "id": "401882798",
-      "league": "esp.1",
+      "id": "401884720",
+      "league": "ger.1",
       "total": 11,
       "firstHalf": null,
       "secondHalf": null,
@@ -636,9 +526,9 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401931982",
-      "league": "mex.1",
-      "total": 7,
+      "id": "401884733",
+      "league": "ger.1",
+      "total": 6,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
@@ -647,8 +537,8 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401931995",
-      "league": "mex.1",
+      "id": "401884730",
+      "league": "ger.1",
       "total": 9,
       "firstHalf": null,
       "secondHalf": null,
@@ -658,9 +548,119 @@
       "headerTeamCount": 2
     },
     {
-      "id": "401931986",
-      "league": "mex.1",
+      "id": "401933737",
+      "league": "usa.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933724",
+      "league": "usa.1",
+      "total": 8,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933723",
+      "league": "usa.1",
+      "total": 5,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933727",
+      "league": "usa.1",
+      "total": 14,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933725",
+      "league": "usa.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933738",
+      "league": "usa.1",
       "total": 12,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933728",
+      "league": "usa.1",
+      "total": 9,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933731",
+      "league": "usa.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933730",
+      "league": "usa.1",
+      "total": 13,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401933729",
+      "league": "usa.1",
+      "total": 15,
+      "firstHalf": null,
+      "secondHalf": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2
+    },
+    {
+      "id": "401876394",
+      "league": "fra.1",
+      "total": 5,
       "firstHalf": null,
       "secondHalf": null,
       "status": "total_only",
