@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 59
+    "future_games": 58
   },
-  "generated_at_utc": "2026-11-29T03:23:56.916214+00:00",
+  "generated_at_utc": "2026-11-29T04:35:02.212143+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -538,7 +538,7 @@
       "start": "2026-12-03T01:00Z",
       "home": "Nashville SC",
       "away": "FC Cincinnati",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
