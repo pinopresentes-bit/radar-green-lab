@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 32
+    "future_games": 31
   },
-  "generated_at_utc": "2026-11-29T21:43:15.119958+00:00",
+  "generated_at_utc": "2026-11-29T22:43:42.004885+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -196,7 +196,7 @@
       "start": "2026-11-29T19:45Z",
       "home": "Lyon",
       "away": "AS Monaco",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -205,7 +205,7 @@
       "start": "2026-11-29T20:00Z",
       "home": "Real Sociedad",
       "away": "Sevilla",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -250,7 +250,7 @@
       "start": "2026-11-29T22:30Z",
       "home": "Atlético-MG",
       "away": "Vasco da Gama",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
