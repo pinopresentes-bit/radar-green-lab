@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 31
+    "future_games": 30
   },
-  "generated_at_utc": "2026-11-29T22:43:42.004885+00:00",
+  "generated_at_utc": "2026-11-29T23:42:21.447758+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -214,7 +214,7 @@
       "start": "2026-11-29T20:00Z",
       "home": "Rosario Central",
       "away": "Barracas Central",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -223,7 +223,7 @@
       "start": "2026-11-29T21:30Z",
       "home": "Corinthians",
       "away": "Grêmio",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -232,7 +232,7 @@
       "start": "2026-11-29T21:30Z",
       "home": "Internacional",
       "away": "Red Bull Bragantino",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -241,7 +241,7 @@
       "start": "2026-11-29T21:30Z",
       "home": "Mirassol",
       "away": "Athletico-PR",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -259,7 +259,7 @@
       "start": "2026-11-29T23:30Z",
       "home": "Boca Juniors",
       "away": "Gimnasia La Plata",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
