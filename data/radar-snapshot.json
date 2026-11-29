@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 35
+    "future_games": 32
   },
-  "generated_at_utc": "2026-11-29T20:45:18.908081+00:00",
+  "generated_at_utc": "2026-11-29T21:43:15.119958+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -169,7 +169,7 @@
       "start": "2026-11-29T19:00Z",
       "home": "Coritiba",
       "away": "Flamengo",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -178,7 +178,7 @@
       "start": "2026-11-29T19:00Z",
       "home": "Vitória",
       "away": "Santos",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -187,7 +187,7 @@
       "start": "2026-11-29T19:45Z",
       "home": "Como",
       "away": "Juventus",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -223,7 +223,7 @@
       "start": "2026-11-29T21:30Z",
       "home": "Corinthians",
       "away": "Grêmio",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -232,7 +232,7 @@
       "start": "2026-11-29T21:30Z",
       "home": "Internacional",
       "away": "Red Bull Bragantino",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -241,7 +241,7 @@
       "start": "2026-11-29T21:30Z",
       "home": "Mirassol",
       "away": "Athletico-PR",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
