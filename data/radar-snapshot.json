@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 44
+    "future_games": 42
   },
-  "generated_at_utc": "2026-11-29T16:42:36.761015+00:00",
+  "generated_at_utc": "2026-11-29T17:41:49.119878+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -106,7 +106,7 @@
       "start": "2026-11-29T15:15Z",
       "home": "Deportivo",
       "away": "Barcelona",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -142,7 +142,7 @@
       "start": "2026-11-29T17:00Z",
       "home": "AS Roma",
       "away": "Monza",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -151,7 +151,7 @@
       "start": "2026-11-29T17:30Z",
       "home": "Celta Vigo",
       "away": "Villarreal",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
