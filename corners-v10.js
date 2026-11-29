@@ -59,7 +59,7 @@
    }
    const events=new Map(original.filter(x=>x?.id).map(x=>[String(x.id),x]));
    return matchHistory([...events.values()],game,team).slice(0,MAX_GAMES).map(x=>({...x,...matchVenue(events.get(x.id),team)}));
-  })().catch(()=>[]).then(rows=>{if(!rows.length)historyCache.delete(key);return rows}));
+  })().catch(()=>[]).then(rows=>{if(rows.length<MAX_GAMES)historyCache.delete(key);return rows}));
   return historyCache.get(key);
  }
  async function cornerRecord(game,team,match){
