@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 47
+    "future_games": 44
   },
-  "generated_at_utc": "2026-11-29T15:40:25.471228+00:00",
+  "generated_at_utc": "2026-11-29T16:42:36.761015+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -43,7 +43,7 @@
       "start": "2026-11-29T14:00Z",
       "home": "Sassuolo",
       "away": "Napoli",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -52,7 +52,7 @@
       "start": "2026-11-29T14:00Z",
       "home": "AJ Auxerre",
       "away": "Marseille",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -61,7 +61,7 @@
       "start": "2026-11-29T14:05Z",
       "home": "Brighton & Hove Albion",
       "away": "Newcastle United",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -70,7 +70,7 @@
       "start": "2026-11-29T14:05Z",
       "home": "Crystal Palace",
       "away": "Hull City",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -79,7 +79,7 @@
       "start": "2026-11-29T14:05Z",
       "home": "Fulham",
       "away": "AFC Bournemouth",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -88,7 +88,7 @@
       "start": "2026-11-29T14:05Z",
       "home": "Sunderland",
       "away": "Tottenham Hotspur",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -97,7 +97,7 @@
       "start": "2026-11-29T14:30Z",
       "home": "SC Freiburg",
       "away": "RB Leipzig",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -115,7 +115,7 @@
       "start": "2026-11-29T16:15Z",
       "home": "Toulouse",
       "away": "Stade Rennais",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -124,7 +124,7 @@
       "start": "2026-11-29T16:30Z",
       "home": "Arsenal",
       "away": "Manchester City",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -133,7 +133,7 @@
       "start": "2026-11-29T16:30Z",
       "home": "TSG Hoffenheim",
       "away": "FC Augsburg",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
