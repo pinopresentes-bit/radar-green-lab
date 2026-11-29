@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 41
+    "future_games": 39
   },
-  "generated_at_utc": "2026-11-28T23:38:05.287229+00:00",
+  "generated_at_utc": "2026-11-29T00:56:17.002815+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -223,7 +223,7 @@
       "start": "2026-11-28T21:30Z",
       "home": "Philadelphia Union",
       "away": "New England Revolution",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -250,7 +250,7 @@
       "start": "2026-11-28T23:30Z",
       "home": "FC Cincinnati",
       "away": "Nashville SC",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -259,7 +259,7 @@
       "start": "2026-11-29T00:00Z",
       "home": "Botafogo",
       "away": "Bahia",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
