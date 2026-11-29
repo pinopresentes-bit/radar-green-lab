@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 37
+    "future_games": 35
   },
-  "generated_at_utc": "2026-11-29T19:50:25.937185+00:00",
+  "generated_at_utc": "2026-11-29T20:45:18.908081+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -160,7 +160,7 @@
       "start": "2026-11-29T18:30Z",
       "home": "Borussia Dortmund",
       "away": "Bayer Leverkusen",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -205,7 +205,7 @@
       "start": "2026-11-29T20:00Z",
       "home": "Real Sociedad",
       "away": "Sevilla",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
@@ -214,7 +214,7 @@
       "start": "2026-11-29T20:00Z",
       "home": "Rosario Central",
       "away": "Barracas Central",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
