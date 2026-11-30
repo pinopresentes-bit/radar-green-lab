@@ -4,9 +4,9 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 30
+    "future_games": 29
   },
-  "generated_at_utc": "2026-11-30T01:02:40.847798+00:00",
+  "generated_at_utc": "2026-11-30T02:37:50.006031+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -38,20 +38,20 @@
       "source": "ESPN (não oficial)"
     },
     {
-      "id": "401876393",
-      "league": "fra.1",
-      "start": "2026-11-29T14:00Z",
-      "home": "AJ Auxerre",
-      "away": "Marseille",
-      "state": "post",
-      "source": "ESPN (não oficial)"
-    },
-    {
       "id": "401874992",
       "league": "ita.1",
       "start": "2026-11-29T14:00Z",
       "home": "Sassuolo",
       "away": "Napoli",
+      "state": "post",
+      "source": "ESPN (não oficial)"
+    },
+    {
+      "id": "401876393",
+      "league": "fra.1",
+      "start": "2026-11-29T14:00Z",
+      "home": "AJ Auxerre",
+      "away": "Marseille",
       "state": "post",
       "source": "ESPN (não oficial)"
     },
@@ -182,20 +182,20 @@
       "source": "ESPN (não oficial)"
     },
     {
-      "id": "401876389",
-      "league": "fra.1",
-      "start": "2026-11-29T19:45Z",
-      "home": "Lyon",
-      "away": "AS Monaco",
-      "state": "post",
-      "source": "ESPN (não oficial)"
-    },
-    {
       "id": "401874994",
       "league": "ita.1",
       "start": "2026-11-29T19:45Z",
       "home": "Como",
       "away": "Juventus",
+      "state": "post",
+      "source": "ESPN (não oficial)"
+    },
+    {
+      "id": "401876389",
+      "league": "fra.1",
+      "start": "2026-11-29T19:45Z",
+      "home": "Lyon",
+      "away": "AS Monaco",
       "state": "post",
       "source": "ESPN (não oficial)"
     },
@@ -259,7 +259,7 @@
       "start": "2026-11-29T23:30Z",
       "home": "Boca Juniors",
       "away": "Gimnasia La Plata",
-      "state": "in",
+      "state": "post",
       "source": "ESPN (não oficial)"
     },
     {
@@ -268,7 +268,7 @@
       "start": "2026-11-30T01:07Z",
       "home": "Guadalajara",
       "away": "Pachuca",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN (não oficial)"
     },
     {
