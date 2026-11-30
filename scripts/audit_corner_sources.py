@@ -52,8 +52,8 @@ def team_corner_totals(data):
             continue
         values = [corner_value(side.get("statistics") or side.get("stats")) for side in sides]
         if all(v is not None for v in values):
-            return values, label
-    return None, None
+            return values, label, [{"teamId": str((side.get("team") or {}).get("id") or "") or None, "homeAway": side.get("homeAway"), "corners": value} for side, value in zip(sides, values)]
+    return None, None, None
 
 
 def corner_events(feed):
@@ -114,12 +114,13 @@ for (league, event), game in list(candidates.items())[:60]:
     try:
         data = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={event}")
         report["gamesChecked"] += 1
-        totals, location = team_corner_totals(data)
+        totals, location, team_totals = team_corner_totals(data)
         entry["statLocation"] = location
         entry["boxscoreTeamCount"] = len((data.get("boxscore") or {}).get("teams") or [])
         entry["headerTeamCount"] = len((data.get("header", {}).get("competitions") or [{}])[0].get("competitors") or [])
         if totals is not None:
             entry["total"] = sum(totals)
+            entry["teamCorners"] = team_totals
             entry["status"] = "total_only"
             report["totalCornersAvailable"] += 1
             feeds = (data.get("plays"), data.get("keyEvents"),
