@@ -110,7 +110,7 @@ for league in leagues:
 report["historicalGamesFound"] = len(candidates)
 for (league, event), game in list(candidates.items())[:60]:
     entry = {"id": event, "league": league, "total": None, "firstHalf": None,
-             "secondHalf": None, "status": "unavailable"}
+             "secondHalf": None, "first10": None, "status": "unavailable"}
     try:
         data = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={event}")
         report["gamesChecked"] += 1
@@ -126,6 +126,12 @@ for (league, event), game in list(candidates.items())[:60]:
             feeds = (data.get("plays"), data.get("keyEvents"),
                      (data.get("details") or {}).get("plays"),
                      (data.get("details") or {}).get("keyEvents"))
+            # Verified zero team totals imply zero corners in every interval.
+            # Missing event feeds alone never imply zero.
+            if entry["total"] == 0:
+                entry.update(firstHalf=0, secondHalf=0, first10=0, status="periods_verified")
+                report["periodCornersVerified"] += 1
+                feeds = ()
             for feed in feeds:
                 corners = corner_events(feed)
                 if not corners or len(corners) != entry["total"]:
