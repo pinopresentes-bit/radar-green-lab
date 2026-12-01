@@ -10,7 +10,7 @@ BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
 LEAGUES = ["bra.1", "bra.2", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
            "uefa.champions", "uefa.europa", "conmebol.libertadores",
            "conmebol.sudamericana", "fifa.world", "fifa.friendly",
-           "concacaf.nations.league", "uefa.nations", "usa.1", "mex.1", "arg.1", "uru.1"]
+           "concacaf.nations.league", "uefa.nations", "usa.1", "mex.1", "arg.1", "uru.1", "afc.champions", "afc.cup", "jpn.1", "kor.1", "chn.1", "aus.1", "ind.1", "tha.1", "mas.1", "idn.1", "vie.1", "sau.1"]
 TZ = ZoneInfo("America/Sao_Paulo")
 now = dt.datetime.now(dt.timezone.utc)
 dates = [(now.astimezone(TZ) + dt.timedelta(days=i)).strftime("%Y%m%d") for i in range(4)]
@@ -48,7 +48,24 @@ with ThreadPoolExecutor(max_workers=6) as pool:
         for game in found:
             if game["id"] and game["home"] and game["away"]:
                 games[game["league"] + ":" + game["id"]] = game
-future_games = [g for g in games.values() if g["state"] == "pre" and g["start"]]
+def kickoff(game):
+    try:
+        return dt.datetime.fromisoformat(game["start"].replace("Z", "+00:00"))
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+for game in games.values():
+    start = kickoff(game)
+    if start is None:
+        game["agenda_status"] = "horário indisponível"
+    elif start > now:
+        game["agenda_status"] = "em estudo" if game["state"] == "pre" else "status divergente — reconfirmar"
+        game["minutes_to_start"] = int((start - now).total_seconds() / 60)
+        game["validation_deadline"] = (start - dt.timedelta(minutes=20)).isoformat()
+        game["corner10_status"] = "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    else:
+        game["agenda_status"] = "fora da janela pré-jogo"
+future_games = [g for g in games.values() if kickoff(g) is not None and kickoff(g) > now and g["state"] == "pre"]
 result = {"coverage": {"days": 4, "leagues": len(LEAGUES), "requests": len(LEAGUES) * len(dates), "failed": len(errors), "future_games": len(future_games)}, "generated_at_utc": now.isoformat(), "timezone": "America/Sao_Paulo",
           "source": "ESPN scoreboard (não oficial)", "games": sorted(games.values(), key=lambda g: g["start"] or ""),
           "failed_requests": errors, "lineups_officially_confirmed": False,
