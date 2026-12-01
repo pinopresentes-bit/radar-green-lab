@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-01-v86">
+<meta name="green-lab-build" content="2026-12-01-v87">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Radar Green Lab PRO</title>
@@ -121,7 +121,7 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v86";
+const APP_BUILD="2026-12-01-v87";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
@@ -1020,23 +1020,39 @@ function getCornerTotals(summary,teamId){
  }
  return null;
 }
+function cornerPeriods(summary,total){
+ if(!Number.isInteger(total)||total<0)return null;
+ const plays=summary?.plays;
+ if(!Array.isArray(plays)||!plays.length)return null;
+ const corners=plays.filter(p=>/^(corner|corner kick|corner awarded)$/i.test(String(p?.type?.text||"").trim()));
+ if(corners.length!==total)return null;
+ const seen=new Set();let first=0,ten=0;
+ for(const p of corners){
+  if(p.id==null||seen.has(String(p.id)))return null;seen.add(String(p.id));
+  const period=Number(p.period?.number),clock=String(p.clock?.displayValue||"");
+  if(![1,2].includes(period)||!/^\d{1,3}:\d{2}$/.test(clock))return null;
+  const [m,sec]=clock.split(":").map(Number);if(sec>=60)return null;
+  if(period===1){first++;if(m*60+sec<600)ten++;}
+ }
+ return {first,ten};
+}
 async function lastCorners(game,team,matches){
  // Search up to ten distinct completed matches to find five real, validated boxscores.
  // Missing data is never interpreted as zero corners.
  const candidates=[...new Map(matches.filter(m=>m?.id).map(m=>[String(m.id),m])).values()].slice(0,10);
  const data=await Promise.all(candidates.map(m=>{
   const key=game.code+":"+m.id+":"+team.id;
-  if(!cornerStudyCache.has(key))cornerStudyCache.set(key,getEventSummary(m.code||game.code,m.id).then(s=>{const result=s?getCornerTotals(s,team.id):null;if(result===null)cornerStudyCache.delete(key);return result}).catch(()=>{cornerStudyCache.delete(key);return null}));
+  if(!cornerStudyCache.has(key))cornerStudyCache.set(key,getEventSummary(m.code||game.code,m.id).then(s=>{const result=s?getCornerTotals(s,team.id):null;if(result===null)cornerStudyCache.delete(key);return result?{...result,periods:cornerPeriods(s,result.total)}:null}).catch(()=>{cornerStudyCache.delete(key);return null}));
   return cornerStudyCache.get(key);
  }));
- return data.filter(Boolean).slice(0,5);
+ return data.filter(Boolean);
 }
 function cornerMarketPanel(){
  let str='<div class="panel"><h3>🚩 Radar de escanteios • pré-jogo</h3><p>Tipos disponíveis para estudo. Os números são obtidos dos últimos jogos somente quando a fonte publica escanteios de cada equipe.</p>';
  str+='<div class="market-check"><div class="market-top"><b>🚩 Total de escanteios na partida</b><span class="market-state" id="corner-total-status">Buscando</span></div><p id="corner-total-data">Conferindo escanteios totais 6,5 • 7,5 • 8,5 • 9,5 • 10,5, feitos/cedidos e mando; sem amostra confiável, NÃO VALIDADO.</p></div>';
  str+='<div class="market-check"><div class="market-top"><b>🏟️ Escanteios por equipe</b><span class="market-state" id="corner-team-status">Buscando</span></div><p id="corner-team-data">Consultando os escanteios cobrados por cada equipe nos jogos anteriores...</p></div>';
- str+=marketRow("⏱️","Escanteios no 1º tempo","Linhas: mais de 2,5 / 3,5 / 4,5. SEM DADO CONFIÁVEL — NÃO VALIDADO até comprovar 5–10 jogos com eventos reais do primeiro tempo, separados por equipe e mando; jamais dividir escanteios totais por dois.","Dados pendentes");
- str+=marketRow("⚡","Escanteio nos primeiros 10 minutos","Exemplo: pelo menos um escanteio nos 10 minutos iniciais. Exige registro do minuto de cada escanteio.","Dados pendentes");
+ str+='<div class="market-check"><div class="market-top"><b>Escanteios no 1º tempo</b><span class="market-state" id="corner-first-status">Buscando</span></div><p id="corner-first-data">Verificando eventos com minuto e total reconciliado.</p></div>';
+ str+='<div class="market-check"><div class="market-top"><b>Escanteio nos primeiros 10 minutos</b><span class="market-state" id="corner-ten-status">Buscando</span></div><p id="corner-ten-data">Verificando eventos com minuto e total reconciliado.</p></div>';
  str+='<div class="market-check"><div class="market-top"><b>⚖️ Quem cobra mais escanteios?</b><span class="market-state" id="corner-most-status">Buscando</span></div><p id="corner-most-data">Comparando frequência histórica de liderança em escanteios de cada equipe...</p></div>';
  str+=marketRow("📐","Handicap de escanteios","Exemplos: equipe +1,5 ou -1,5. Exige análise da diferença de escanteios entre equipes e disponibilidade da linha.","Análise futura");
  str+='<p class="mini-disclaimer">As frequências vêm de amostras curtas e não representam chance real nem odd justa. Não há sinal de aposta confirmado.</p></div>';
@@ -1051,6 +1067,13 @@ async function updateCornerPanel(game,a,b){
   if(label)label.textContent=status;
   if(node)node.textContent=message;
  };
+ const periodStudy=(field,lines)=>{
+ const h=home.filter(x=>x.periods),a=away.filter(x=>x.periods);
+ if(h.length<5||a.length<5){set(field,"Dados insuficientes",game.home.name+" "+h.length+"/5 • "+game.away.name+" "+a.length+"/5 jogos com eventos reconciliados. Sem estimar minutos a partir do total.");return;}
+ const rows=lines.map(n=>{const x=h.filter(v=>v.periods[field]>=n).length,y=a.filter(v=>v.periods[field]>=n).length;return n+"+ : "+x+"/"+h.length+" • "+y+"/"+a.length+" (frequência histórica)";});
+ set(field,"Estudo histórico",game.home.name+" / "+game.away.name+" — "+rows.join(" | "));
+ };
+ periodStudy("first",[3,4,5]);periodStudy("ten",[1,2]);
  const ready=home.length>=5&&away.length>=5;
  if(!ready){
   const message="Escanteios totais verificados na ESPN: "+game.home.name+" "+home.length+"/5 jogos necessários; "+game.away.name+" "+away.length+"/5. O radar procura até 10 partidas anteriores disponíveis por equipe, mas esta fonte não forneceu amostra suficiente. Dado ausente não é zero; não gerar sinal.";
