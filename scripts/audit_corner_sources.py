@@ -4,6 +4,7 @@ import json
 import pathlib
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path("data")
 ROOT.mkdir(exist_ok=True)
@@ -93,9 +94,10 @@ for game in games:
     else:
         report["scheduledSkipped"] += 1
 
+audit_today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
 for league in leagues:
     for days_ago in (1, 2, 3, 4, 5, 6, 7):
-        date = (datetime.now(timezone.utc) - timedelta(days=days_ago)).strftime("%Y%m%d")
+        date = (audit_today - timedelta(days=days_ago)).strftime("%Y%m%d")
         try:
             board = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard?dates={date}&limit=100")
             for event in board.get("events", []):
