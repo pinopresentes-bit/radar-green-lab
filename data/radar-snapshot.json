@@ -4,39 +4,12 @@
     "leagues": 19,
     "requests": 76,
     "failed": 0,
-    "future_games": 28
+    "future_games": 32
   },
-  "generated_at_utc": "2026-12-01T02:35:15.745600+00:00",
+  "generated_at_utc": "2026-12-01T04:57:05.460660+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
-    {
-      "id": "401875095",
-      "league": "ita.1",
-      "start": "2026-11-30T17:30Z",
-      "home": "Lecce",
-      "away": "Atalanta",
-      "state": "post",
-      "source": "ESPN (não oficial)"
-    },
-    {
-      "id": "401875019",
-      "league": "ita.1",
-      "start": "2026-11-30T19:45Z",
-      "home": "Cagliari",
-      "away": "AC Milan",
-      "state": "post",
-      "source": "ESPN (não oficial)"
-    },
-    {
-      "id": "401882792",
-      "league": "esp.1",
-      "start": "2026-11-30T20:00Z",
-      "home": "Espanyol",
-      "away": "Getafe",
-      "state": "post",
-      "source": "ESPN (não oficial)"
-    },
     {
       "id": "401879221",
       "league": "eng.1",
@@ -331,6 +304,42 @@
       "start": "2026-12-04T03:00Z",
       "home": "Monterrey",
       "away": "Guadalajara",
+      "state": "pre",
+      "source": "ESPN (não oficial)"
+    },
+    {
+      "id": "401884718",
+      "league": "ger.1",
+      "start": "2026-12-04T19:30Z",
+      "home": "Bayern Munich",
+      "away": "SC Paderborn 07",
+      "state": "pre",
+      "source": "ESPN (não oficial)"
+    },
+    {
+      "id": "401874984",
+      "league": "ita.1",
+      "start": "2026-12-04T19:45Z",
+      "home": "Bologna",
+      "away": "AS Roma",
+      "state": "pre",
+      "source": "ESPN (não oficial)"
+    },
+    {
+      "id": "401876378",
+      "league": "fra.1",
+      "start": "2026-12-04T19:45Z",
+      "home": "Toulouse",
+      "away": "Paris Saint-Germain",
+      "state": "pre",
+      "source": "ESPN (não oficial)"
+    },
+    {
+      "id": "401882786",
+      "league": "esp.1",
+      "start": "2026-12-04T20:00Z",
+      "home": "Alavés",
+      "away": "Espanyol",
       "state": "pre",
       "source": "ESPN (não oficial)"
     }
