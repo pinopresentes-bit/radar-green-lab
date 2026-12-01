@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-01-v78">
+<meta name="green-lab-build" content="2026-12-01-v82">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Radar Green Lab PRO</title>
@@ -121,7 +121,7 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v81";
+const APP_BUILD="2026-12-01-v82";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
@@ -159,11 +159,11 @@ const typ=e.status?.type||{},status=typ.state==="in"?"live":typ.state==="post"||
 const t=c=>{const sourceName=c.team?.shortDisplayName||c.team?.displayName||"Equipe";return {id:String(c.team?.id||""),name:teamNameBR(sourceName),sourceName,logo:c.team?.logo||"",abbr:c.team?.abbreviation||"",score:c.score??"—"};};
 return {id:String(e.id),code,label,home:t(home),away:t(away),start:e.date||e.competitions[0].date,status,detail:typ.shortDetail||typ.detail||""}}
 async function api(url){let error;for(let attempt=0;attempt<2;attempt++){const c=new AbortController(),timer=setTimeout(()=>c.abort(),16000);try{const r=await fetch(url,{cache:"no-store",signal:c.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}catch(e){error=e}finally{clearTimeout(timer)}if(attempt===0)await new Promise(resolve=>setTimeout(resolve,650))}throw error}
-async function load(){if(state.busy)return;state.busy=true;$("refresh").disabled=true;$("refresh").textContent="Buscando...";$("notice").innerHTML='<div class="notice">🔎 Consultando competições e placares.</div>';const date=state.date;const now=new Date();const rolling=date===ymd(now);const end=new Date(now.getTime()+86400000);const queryDates=date.replace(/-/g,"")+(rolling?"-"+ymd(end).replace(/-/g,""):"");let all=[];state.success=0;state.fails=0;
-for(let i=0;i<LEAGUES.length;i+=5){await Promise.allSettled(LEAGUES.slice(i,i+5).map(async ([code,label])=>{try{const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/scoreboard?dates="+queryDates+"&limit=200";const json=await api(url);if(!Array.isArray(json?.events))throw Error("Agenda sem lista de eventos");const leagueGames=[];json.events.forEach(e=>{const g=parseGame(e,code,label);if(g&&(ymd(new Date(g.start))===date|| (rolling&&new Date(g.start)>=now&&new Date(g.start)<=end)))leagueGames.push(g)});all.push(...leagueGames);state.success++}catch{state.fails++}}));}
+async function load(){if(state.busy)return;state.busy=true;$("refresh").disabled=true;$("refresh").textContent="Buscando...";$("notice").innerHTML='<div class="notice">🔎 Consultando competições e placares.</div>';const date=state.date;const now=new Date();const rolling=date===ymd(now);const end=new Date(now.getTime()+86400000);const queryDates=date.replace(/-/g,"")+(rolling?"-"+ymd(end).replace(/-/g,""):"");let all=[];state.success=0;state.fails=0;state.partialDays=false;
+for(let i=0;i<LEAGUES.length;i+=5){await Promise.allSettled(LEAGUES.slice(i,i+5).map(async ([code,label])=>{try{const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/scoreboard?dates="+queryDates+"&limit=200";let json;try{json=await api(url);if(!Array.isArray(json?.events))throw Error("Agenda sem lista de eventos")}catch(err){if(!rolling)throw err;const days=[date,ymd(end)];const results=await Promise.allSettled(days.map(d=>api(url.replace("dates="+queryDates,"dates="+d.replace(/-/g,"")))));const valid=results.filter(x=>x.status==="fulfilled"&&Array.isArray(x.value?.events));if(!valid.length)throw err;if(valid.length<days.length)state.partialDays=true;json={events:valid.flatMap(x=>x.value.events)}}const leagueGames=[];json.events.forEach(e=>{const g=parseGame(e,code,label);if(g&&(ymd(new Date(g.start))===date|| (rolling&&new Date(g.start)>=now&&new Date(g.start)<=end)))leagueGames.push(g)});all.push(...leagueGames);state.success++}catch{state.fails++}}));}
 state.busy=false;$("refresh").disabled=false;$("refresh").textContent="⟳ Atualizar jogos";if(date!==state.date){load();return}
 state.games=[...new Map(all.map(g=>[g.code+"-"+g.id,g])).values()].sort((a,b)=>new Date(a.start)-new Date(b.start));state.loaded=true;$("checked").textContent=clock(new Date());
-const msg=state.success===0?"Não foi possível acessar a fonte de placares. Tente mais tarde ou verifique sua internet.":"Consultar fontes: "+state.success+" de "+LEAGUES.length+" competições. "+(state.fails?"Parte das ligas não respondeu.":"Cobertura limitada às ligas consultadas.")+" Dados podem estar atrasados.";
+const msg=state.success===0?"Fonte de placares indisponível nesta consulta. Zero registros recebidos não significa ausência de partidas.":"Consultar fontes: "+state.success+" de "+LEAGUES.length+" competições. "+((state.fails||state.partialDays)?"Parte das ligas ou datas não respondeu.":"Cobertura limitada às ligas consultadas.")+" Dados podem estar atrasados.";
 $("notice").innerHTML='<div class="notice'+(state.success?"":" error")+'">'+esc(msg)+'</div>';render();checkSignals();renderPreGame();renderHighlights();monitorUpcomingLineups();if(state.success>0)lastFetchAt=Date.now();const opened=state.games.find(g=>g.code+"-"+g.id===active);if(opened)updateExtraMatchData(opened)}
 
 function statNumber(row,names){
