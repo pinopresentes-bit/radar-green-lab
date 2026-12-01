@@ -1,15 +1,84 @@
 {
   "coverage": {
     "days": 4,
-    "leagues": 19,
-    "requests": 76,
-    "failed": 0,
-    "future_games": 32
+    "leagues": 31,
+    "requests": 124,
+    "failed": 16,
+    "future_games": 49
   },
-  "generated_at_utc": "2026-12-01T07:16:36.222871+00:00",
+  "generated_at_utc": "2026-12-01T10:10:19.589156+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
+    {
+      "id": "401912594",
+      "league": "afc.champions",
+      "start": "2026-12-01T10:00Z",
+      "home": "Kashiwa Reysol",
+      "away": "Cong An Ha Noi",
+      "state": "in",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "fora da janela pré-jogo"
+    },
+    {
+      "id": "401912583",
+      "league": "afc.champions",
+      "start": "2026-12-01T10:00Z",
+      "home": "Pohang Steelers",
+      "away": "Shanghai Port FC",
+      "state": "in",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "fora da janela pré-jogo"
+    },
+    {
+      "id": "401912595",
+      "league": "afc.champions",
+      "start": "2026-12-01T10:00Z",
+      "home": "Vissel Kobe",
+      "away": "Newcastle Jets",
+      "state": "in",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "fora da janela pré-jogo"
+    },
+    {
+      "id": "401912593",
+      "league": "afc.champions",
+      "start": "2026-12-01T12:15Z",
+      "home": "Beijing Guoan",
+      "away": "Ratchaburi FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 124,
+      "validation_deadline": "2026-12-01T11:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912581",
+      "league": "afc.champions",
+      "start": "2026-12-01T12:15Z",
+      "home": "Buriram United",
+      "away": "Kyoto Sanga",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 124,
+      "validation_deadline": "2026-12-01T11:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912582",
+      "league": "afc.champions",
+      "start": "2026-12-01T12:15Z",
+      "home": "Johor Darul Ta'zim",
+      "away": "Daejeon Hana Citizen FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 124,
+      "validation_deadline": "2026-12-01T11:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
     {
       "id": "401879221",
       "league": "eng.1",
@@ -17,7 +86,63 @@
       "home": "Coventry City",
       "away": "Ipswich Town",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 589,
+      "validation_deadline": "2026-12-01T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912592",
+      "league": "afc.champions",
+      "start": "2026-12-02T10:00Z",
+      "home": "Jeonbuk Hyundai Motors",
+      "away": "Gamba Osaka",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1429,
+      "validation_deadline": "2026-12-02T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912738",
+      "league": "afc.cup",
+      "start": "2026-12-02T10:00Z",
+      "home": "FC Seoul",
+      "away": "Melbourne Victory",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1429,
+      "validation_deadline": "2026-12-02T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912739",
+      "league": "afc.cup",
+      "start": "2026-12-02T10:00Z",
+      "home": "The Cong-Viettel FC",
+      "away": "Persib Bandung",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1429,
+      "validation_deadline": "2026-12-02T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912591",
+      "league": "afc.champions",
+      "start": "2026-12-02T12:15Z",
+      "home": "Port FC",
+      "away": "Kashima Antlers",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1564,
+      "validation_deadline": "2026-12-02T11:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401882698",
@@ -26,7 +151,11 @@
       "home": "Real Sociedad",
       "away": "Real Madrid",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1909,
+      "validation_deadline": "2026-12-02T17:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401879222",
@@ -35,7 +164,11 @@
       "home": "Chelsea",
       "away": "Crystal Palace",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1999,
+      "validation_deadline": "2026-12-02T19:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401879220",
@@ -44,7 +177,11 @@
       "home": "Hull City",
       "away": "Nottingham Forest",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1999,
+      "validation_deadline": "2026-12-02T19:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401879219",
@@ -53,7 +190,11 @@
       "home": "Liverpool",
       "away": "Sunderland",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1999,
+      "validation_deadline": "2026-12-02T19:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401879218",
@@ -62,7 +203,11 @@
       "home": "Manchester City",
       "away": "Leeds United",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1999,
+      "validation_deadline": "2026-12-02T19:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401879223",
@@ -71,7 +216,11 @@
       "home": "AFC Bournemouth",
       "away": "Brighton & Hove Albion",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2044,
+      "validation_deadline": "2026-12-02T19:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401878751",
@@ -80,7 +229,11 @@
       "home": "Aston Villa",
       "away": "Everton",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2044,
+      "validation_deadline": "2026-12-02T19:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401878750",
@@ -89,7 +242,11 @@
       "home": "Brentford",
       "away": "Arsenal",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2044,
+      "validation_deadline": "2026-12-02T19:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401879217",
@@ -98,7 +255,11 @@
       "home": "Newcastle United",
       "away": "Manchester United",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2044,
+      "validation_deadline": "2026-12-02T19:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401882700",
@@ -107,7 +268,11 @@
       "home": "Barcelona",
       "away": "Atlético Madrid",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2059,
+      "validation_deadline": "2026-12-02T20:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933719",
@@ -116,7 +281,11 @@
       "home": "New England Revolution",
       "away": "Philadelphia Union",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2269,
+      "validation_deadline": "2026-12-02T23:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841338",
@@ -125,7 +294,11 @@
       "home": "Athletico-PR",
       "away": "São Paulo",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841339",
@@ -134,7 +307,11 @@
       "home": "Bahia",
       "away": "Atlético-MG",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841340",
@@ -143,7 +320,11 @@
       "home": "Cruzeiro",
       "away": "Internacional",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841341",
@@ -152,7 +333,11 @@
       "home": "Flamengo",
       "away": "Chapecoense",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841347",
@@ -161,7 +346,11 @@
       "home": "Grêmio",
       "away": "Mirassol",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841343",
@@ -170,7 +359,11 @@
       "home": "Palmeiras",
       "away": "Coritiba",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841344",
@@ -179,7 +372,11 @@
       "home": "Red Bull Bragantino",
       "away": "Fluminense",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841345",
@@ -188,7 +385,11 @@
       "home": "Remo",
       "away": "Corinthians",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841346",
@@ -197,7 +398,11 @@
       "home": "Santos",
       "away": "Botafogo",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401841342",
@@ -206,7 +411,11 @@
       "home": "Vasco da Gama",
       "away": "Vitória",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933720",
@@ -215,7 +424,11 @@
       "home": "Inter Miami CF",
       "away": "Columbus Crew",
       "state": "post",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "status divergente — reconfirmar",
+      "minutes_to_start": 2299,
+      "validation_deadline": "2026-12-03T00:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933718",
@@ -224,7 +437,11 @@
       "home": "Chicago Fire FC",
       "away": "Charlotte FC",
       "state": "post",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "status divergente — reconfirmar",
+      "minutes_to_start": 2329,
+      "validation_deadline": "2026-12-03T00:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933716",
@@ -233,7 +450,11 @@
       "home": "FC Dallas",
       "away": "Portland Timbers",
       "state": "post",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "status divergente — reconfirmar",
+      "minutes_to_start": 2329,
+      "validation_deadline": "2026-12-03T00:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933736",
@@ -242,7 +463,11 @@
       "home": "Nashville SC",
       "away": "FC Cincinnati",
       "state": "post",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "status divergente — reconfirmar",
+      "minutes_to_start": 2329,
+      "validation_deadline": "2026-12-03T00:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933735",
@@ -251,7 +476,11 @@
       "home": "St. Louis CITY SC",
       "away": "LAFC",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2359,
+      "validation_deadline": "2026-12-03T01:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933717",
@@ -260,7 +489,11 @@
       "home": "Vancouver Whitecaps",
       "away": "Real Salt Lake",
       "state": "post",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "status divergente — reconfirmar",
+      "minutes_to_start": 2389,
+      "validation_deadline": "2026-12-03T01:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401931984",
@@ -269,7 +502,11 @@
       "home": "Toluca",
       "away": "Cruz Azul",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2389,
+      "validation_deadline": "2026-12-03T01:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401933715",
@@ -278,7 +515,89 @@
       "home": "San Jose Earthquakes",
       "away": "Houston Dynamo FC",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2449,
+      "validation_deadline": "2026-12-03T02:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912736",
+      "league": "afc.cup",
+      "start": "2026-12-03T10:00Z",
+      "home": "Adelaide United FC",
+      "away": "BG Pathum United",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2869,
+      "validation_deadline": "2026-12-03T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912737",
+      "league": "afc.cup",
+      "start": "2026-12-03T10:00Z",
+      "home": "Lion City Sailors FC",
+      "away": "Tai Po FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2869,
+      "validation_deadline": "2026-12-03T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912735",
+      "league": "afc.cup",
+      "start": "2026-12-03T10:00Z",
+      "home": "Machida Zelvia",
+      "away": "Tampines Rovers FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2869,
+      "validation_deadline": "2026-12-03T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912734",
+      "league": "afc.cup",
+      "start": "2026-12-03T10:00Z",
+      "home": "Shanghai Shenhua FC",
+      "away": "PKR Svay Rieng",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 2869,
+      "validation_deadline": "2026-12-03T09:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912733",
+      "league": "afc.cup",
+      "start": "2026-12-03T12:15Z",
+      "home": "Kitchee SC",
+      "away": "Kuching City",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 3004,
+      "validation_deadline": "2026-12-03T11:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912732",
+      "league": "afc.cup",
+      "start": "2026-12-03T12:15Z",
+      "home": "Phnom Penh Crown FC",
+      "away": "Gangwon FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 3004,
+      "validation_deadline": "2026-12-03T11:55:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401878749",
@@ -287,7 +606,11 @@
       "home": "Tottenham Hotspur",
       "away": "Fulham",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 3469,
+      "validation_deadline": "2026-12-03T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401936535",
@@ -296,7 +619,11 @@
       "home": "Liverpool",
       "away": "Peñarol",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 3649,
+      "validation_deadline": "2026-12-03T22:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401931999",
@@ -305,7 +632,50 @@
       "home": "Monterrey",
       "away": "Guadalajara",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 3889,
+      "validation_deadline": "2026-12-04T02:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401877522",
+      "league": "jpn.1",
+      "start": "2026-12-04T09:30Z",
+      "home": "FC Tokyo",
+      "away": "Kawasaki Frontale",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4279,
+      "validation_deadline": "2026-12-04T09:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401925401",
+      "league": "ind.1",
+      "start": "2026-12-04T11:30Z",
+      "home": "Odisha FC",
+      "away": "Bengaluru FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4399,
+      "validation_deadline": "2026-12-04T11:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401925400",
+      "league": "ind.1",
+      "start": "2026-12-04T14:00Z",
+      "home": "East Bengal FC",
+      "away": "Punjab FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4549,
+      "validation_deadline": "2026-12-04T13:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401884718",
@@ -314,16 +684,11 @@
       "home": "Bayern Munich",
       "away": "SC Paderborn 07",
       "state": "pre",
-      "source": "ESPN (não oficial)"
-    },
-    {
-      "id": "401874984",
-      "league": "ita.1",
-      "start": "2026-12-04T19:45Z",
-      "home": "Bologna",
-      "away": "AS Roma",
-      "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4879,
+      "validation_deadline": "2026-12-04T19:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401876378",
@@ -332,7 +697,24 @@
       "home": "Toulouse",
       "away": "Paris Saint-Germain",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4894,
+      "validation_deadline": "2026-12-04T19:25:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401874984",
+      "league": "ita.1",
+      "start": "2026-12-04T19:45Z",
+      "home": "Bologna",
+      "away": "AS Roma",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4894,
+      "validation_deadline": "2026-12-04T19:25:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
       "id": "401882786",
@@ -341,10 +723,108 @@
       "home": "Alavés",
       "away": "Espanyol",
       "state": "pre",
-      "source": "ESPN (não oficial)"
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4909,
+      "validation_deadline": "2026-12-04T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401877514",
+      "league": "jpn.1",
+      "start": "2026-12-05T04:00Z",
+      "home": "JEF United Ichihara-Chiba",
+      "away": "Kashima Antlers",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5389,
+      "validation_deadline": "2026-12-05T03:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     }
   ],
-  "failed_requests": [],
+  "failed_requests": [
+    {
+      "league": "kor.1",
+      "date": "20261202",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
+      "date": "20261201",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
+      "date": "20261203",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
+      "date": "20261204",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
+      "date": "20261201",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
+      "date": "20261202",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
+      "date": "20261204",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
+      "date": "20261203",
+      "error": "HTTPError"
+    },
+    {
+      "league": "vie.1",
+      "date": "20261201",
+      "error": "HTTPError"
+    },
+    {
+      "league": "vie.1",
+      "date": "20261202",
+      "error": "HTTPError"
+    },
+    {
+      "league": "vie.1",
+      "date": "20261204",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261202",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261203",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261201",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261204",
+      "error": "HTTPError"
+    },
+    {
+      "league": "vie.1",
+      "date": "20261203",
+      "error": "HTTPError"
+    }
+  ],
   "lineups_officially_confirmed": false,
   "odds_available": false,
   "warning": "Sem cotações e sem validação oficial de titulares; não constitui sinal de aposta."
