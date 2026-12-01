@@ -11,6 +11,12 @@ ROOT.mkdir(exist_ok=True)
 source = json.loads((ROOT / "latest.json").read_text(encoding="utf-8"))
 games = source.get("games", [])
 leagues = list(dict.fromkeys(g.get("league") for g in games if g.get("league")))
+# Keep recently audited leagues when the current fixture list is sparse.
+try:
+    previous = json.loads((ROOT / "corner-source-audit.json").read_text(encoding="utf-8"))
+    leagues = list(dict.fromkeys(leagues + [m["league"] for m in previous.get("matches", []) if isinstance(m, dict) and m.get("league")]))[:19]
+except (OSError, ValueError, TypeError, AttributeError):
+    pass
 report = {"checkedAt": datetime.now(timezone.utc).isoformat(), "source": "ESPN public unofficial API",
           "gamesChecked": 0, "totalCornersAvailable": 0, "periodCornersVerified": 0,
           "scheduledSkipped": 0, "historicalGamesFound": 0, "errors": [], "matches": []}
