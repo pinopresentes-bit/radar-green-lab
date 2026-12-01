@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-01-v87">
+<meta name="green-lab-build" content="2026-12-01-v88">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Radar Green Lab PRO</title>
@@ -121,7 +121,7 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v87";
+const APP_BUILD="2026-12-01-v88";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
@@ -824,7 +824,16 @@ async function leagueSchedule(g){
   }
   return historyCache.get(key);
 }
-async function teamHistory(g,t){
+const sharedTeamHistory=new Map();
+function teamHistory(g,t){
+ const key=g.code+":"+g.id+":"+t.id;
+ const old=sharedTeamHistory.get(key);
+ if(old)return old;
+ const task=fetchTeamHistory(g,t).then(rows=>{if(rows.length<10)sharedTeamHistory.delete(key);return rows},err=>{sharedTeamHistory.delete(key);throw err});
+ sharedTeamHistory.set(key,task);
+ return task;
+}
+async function fetchTeamHistory(g,t){
   if(!t.id)return [];
   const year=new Date(g.start).getUTCFullYear();
   const cutoff=new Date(new Date(g.start).getTime()-365*86400000);
