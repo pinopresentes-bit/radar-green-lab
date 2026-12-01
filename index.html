@@ -121,7 +121,7 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v79";
+const APP_BUILD="2026-12-01-v80";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
@@ -826,6 +826,19 @@ async function teamHistory(g,t){
   }
   if(found.size<10){
     try{add(await leagueSchedule(g))}catch{}
+  }
+  // Domestic cups: merge recent league fixtures using exact team IDs and preserve competition for summaries.
+  const cupLeagues={"ger.dfb_pokal":["ger.1","ger.2","ger.3"],"ita.coppa_italia":["ita.1","ita.2"],"esp.copa_del_rey":["esp.1","esp.2","esp.3"],"eng.fa":["eng.1","eng.2","eng.3","eng.4"],"eng.league_cup":["eng.1","eng.2","eng.3","eng.4"],"fra.coupe_de_france":["fra.1","fra.2"],"ned.cup":["ned.1","ned.2"]};
+  if(cupLeagues[g.code]){
+    await Promise.all(cupLeagues[g.code].map(async code=>{
+      try{
+        const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?season="+year;
+        const response=await api(url);
+        for(const m of matchHistory(response.events,g,t)){
+          if(new Date(m.date)>=cutoff&&!found.has(m.id))found.set(m.id,{...m,code});
+        }
+      }catch{}
+    }));
   }
   // Supplement continental club schedules using exact ESPN team IDs.
   const continental=["uefa.champions","uefa.europa","uefa.europa.conf","conmebol.libertadores","conmebol.sudamericana","afc.champions","afc.cup"];
