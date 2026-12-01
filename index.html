@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-01-v84">
+<meta name="green-lab-build" content="2026-12-01-v85">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Radar Green Lab PRO</title>
@@ -121,7 +121,7 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v84";
+const APP_BUILD="2026-12-01-v85";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
@@ -796,12 +796,31 @@ function matchHistory(events,g,team){
 }
 const historyCache=new Map();
 async function leagueSchedule(g){
-  const begin=new Date(new Date(g.start).getTime()-75*86400000);
-  const dates=ymd(begin).replace(/-/g,"")+"-"+ymd(new Date(g.start)).replace(/-/g,"");
+  const end=new Date(g.start);
+  const begin=new Date(end.getTime()-75*86400000);
+  const fmt=d=>ymd(d).replace(/-/g,"");
+  const dates=fmt(begin)+"-"+fmt(end);
   const key=g.code+":"+dates;
   if(!historyCache.has(key)){
-    const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/scoreboard?dates="+dates+"&limit=300";
-    historyCache.set(key,api(url).then(j=>j.events||[]).catch(()=>{historyCache.delete(key);return []}));
+    const base="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/scoreboard?dates=";
+    const request=async range=>{const j=await api(base+range+"&limit=300");if(!Array.isArray(j.events))throw Error("Histórico indisponível");return j.events};
+    const task=(async()=>{
+      try{const events=await request(dates);if(events.length&&events.length<300)return events}catch{}
+      const ranges=[];
+      for(let offset=1;offset<=75;offset+=7){
+        const a=new Date(end.getTime()-Math.min(offset+6,75)*86400000);
+        const b=new Date(end.getTime()-offset*86400000);
+        ranges.push(fmt(a)+"-"+fmt(b));
+      }
+      const found=new Map();let failed=false;
+      for(let i=0;i<ranges.length;i+=3){
+        const results=await Promise.allSettled(ranges.slice(i,i+3).map(request));
+        for(const result of results){if(result.status==="fulfilled"){for(const e of result.value)if(e.id)found.set(String(e.id),e)}else failed=true}
+      }
+      if(failed||!found.size)historyCache.delete(key);
+      return [...found.values()];
+    })();
+    historyCache.set(key,task);
   }
   return historyCache.get(key);
 }
