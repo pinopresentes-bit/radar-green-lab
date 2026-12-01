@@ -65,12 +65,12 @@ def corner_events(feed):
         if not isinstance(event, dict):
             continue
         event_type = event.get("type")
-        labels = [event.get("description"), event.get("text")]
+        labels = []  # Narrative mentions alone do not establish a corner event.
         if isinstance(event_type, dict):
             labels += [event_type.get(k) for k in ("text", "name", "slug")]
         else:
             labels.append(event_type)
-        if any("corner" in str(label).lower() for label in labels if label):
+        if any(str(label).strip().lower().replace("_", " ").replace("-", " ") in ("corner", "corner kick", "cornerkick") for label in labels if label):
             result.append(event)
     return result
 
