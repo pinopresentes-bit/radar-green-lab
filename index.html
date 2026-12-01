@@ -121,7 +121,7 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v80";
+const APP_BUILD="2026-12-01-v81";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
@@ -159,8 +159,8 @@ const typ=e.status?.type||{},status=typ.state==="in"?"live":typ.state==="post"||
 const t=c=>{const sourceName=c.team?.shortDisplayName||c.team?.displayName||"Equipe";return {id:String(c.team?.id||""),name:teamNameBR(sourceName),sourceName,logo:c.team?.logo||"",abbr:c.team?.abbreviation||"",score:c.score??"—"};};
 return {id:String(e.id),code,label,home:t(home),away:t(away),start:e.date||e.competitions[0].date,status,detail:typ.shortDetail||typ.detail||""}}
 async function api(url){let error;for(let attempt=0;attempt<2;attempt++){const c=new AbortController(),timer=setTimeout(()=>c.abort(),16000);try{const r=await fetch(url,{cache:"no-store",signal:c.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}catch(e){error=e}finally{clearTimeout(timer)}if(attempt===0)await new Promise(resolve=>setTimeout(resolve,650))}throw error}
-async function load(){if(state.busy)return;state.busy=true;$("refresh").disabled=true;$("refresh").textContent="Buscando...";$("notice").innerHTML='<div class="notice">🔎 Consultando competições e placares.</div>';const date=state.date;let all=[];state.success=0;state.fails=0;
-for(let i=0;i<LEAGUES.length;i+=5){await Promise.allSettled(LEAGUES.slice(i,i+5).map(async ([code,label])=>{try{const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/scoreboard?dates="+date.replace(/-/g,"")+"&limit=200";const json=await api(url);if(!Array.isArray(json?.events))throw Error("Agenda sem lista de eventos");const leagueGames=[];json.events.forEach(e=>{const g=parseGame(e,code,label);if(g&&ymd(new Date(g.start))===date)leagueGames.push(g)});all.push(...leagueGames);state.success++}catch{state.fails++}}));}
+async function load(){if(state.busy)return;state.busy=true;$("refresh").disabled=true;$("refresh").textContent="Buscando...";$("notice").innerHTML='<div class="notice">🔎 Consultando competições e placares.</div>';const date=state.date;const now=new Date();const rolling=date===ymd(now);const end=new Date(now.getTime()+86400000);const queryDates=date.replace(/-/g,"")+(rolling?"-"+ymd(end).replace(/-/g,""):"");let all=[];state.success=0;state.fails=0;
+for(let i=0;i<LEAGUES.length;i+=5){await Promise.allSettled(LEAGUES.slice(i,i+5).map(async ([code,label])=>{try{const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/scoreboard?dates="+queryDates+"&limit=200";const json=await api(url);if(!Array.isArray(json?.events))throw Error("Agenda sem lista de eventos");const leagueGames=[];json.events.forEach(e=>{const g=parseGame(e,code,label);if(g&&(ymd(new Date(g.start))===date|| (rolling&&new Date(g.start)>=now&&new Date(g.start)<=end)))leagueGames.push(g)});all.push(...leagueGames);state.success++}catch{state.fails++}}));}
 state.busy=false;$("refresh").disabled=false;$("refresh").textContent="⟳ Atualizar jogos";if(date!==state.date){load();return}
 state.games=[...new Map(all.map(g=>[g.code+"-"+g.id,g])).values()].sort((a,b)=>new Date(a.start)-new Date(b.start));state.loaded=true;$("checked").textContent=clock(new Date());
 const msg=state.success===0?"Não foi possível acessar a fonte de placares. Tente mais tarde ou verifique sua internet.":"Consultar fontes: "+state.success+" de "+LEAGUES.length+" competições. "+(state.fails?"Parte das ligas não respondeu.":"Cobertura limitada às ligas consultadas.")+" Dados podem estar atrasados.";
