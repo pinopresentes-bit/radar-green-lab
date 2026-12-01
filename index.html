@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-01-v88">
+<meta name="green-lab-build" content="2026-12-01-v89">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -122,13 +122,13 @@ const savedStudyDay=(()=>{try{const x=localStorage.getItem("gl-selected-day");re
 const initialRadarDate=ymd(new Date());
 const state={date:initialRadarDate,filter:"upcoming",league:"all",games:[],loaded:false,busy:false,success:0,fails:0,favs};
 let lastFetchAt=0, lastVisibleDay=state.date;
-const APP_BUILD="2026-12-01-v88";
+const APP_BUILD="2026-12-01-v89";
  $("verifiedSchedule").hidden=ymd(new Date())!=="2026-11-19";
 let lastBuildCheck=0;
 $("day").value=state.date;$("appVersion").textContent="v"+APP_BUILD.split("-v").pop();
 $("today").onclick=()=>setDay(ymd(new Date()));
 $("day").onchange=e=>{if(e.target.value)setDay(e.target.value)};
-$("refresh").onclick=()=>{pregameStudyCache.clear();lineupCheckCache.clear();pregameBatch="";pregameBatchToken++;load()};
+$("refresh").onclick=()=>{if(state.busy)return;for(const [key,data] of pregameStudyCache){if(data.error||data.hCount<10||data.aCount<10||Date.now()-(data.checkedAt||0)>1800000)pregameStudyCache.delete(key)}pregameBatch="";pregameBatchToken++;load()};
 function setDay(x){try{localStorage.setItem("gl-selected-day",x)}catch{}liveQuickResults=[];lastLiveSignalAt=0;state.date=x;$("day").value=x;state.games=[];state.loaded=false;pregameBatch="";pregameBatchToken++;render();renderPreCards();load()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===state.filter));
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{state.filter=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("on",t===b));render()});
@@ -755,7 +755,7 @@ async function runPregameQueue(matches,token){
      try{
        const [h,a]=await Promise.race([Promise.all([teamHistory(g,g.home),teamHistory(g,g.away)]),new Promise((_,reject)=>setTimeout(()=>reject(Error("Tempo limite de 30 segundos para histórico")),30000))]);
        if(token!==pregameBatchToken)return;
-       pregameStudyCache.set(key,{hCount:h.length,aCount:a.length,findings:pregameStudies(h,a)});
+       pregameStudyCache.set(key,{checkedAt:Date.now(),hCount:h.length,aCount:a.length,findings:pregameStudies(h,a)});
      }catch(e){if(token!==pregameBatchToken)return;pregameStudyCache.set(key,{error:true,reason:String(e?.message||"Fonte indisponível"),hCount:0,aCount:0,findings:[]})}
      if(token===pregameBatchToken)renderPreCards();
    }
