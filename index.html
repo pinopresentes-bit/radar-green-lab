@@ -807,7 +807,7 @@ async function leagueSchedule(g){
     const base="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/scoreboard?dates=";
     const request=async range=>{const j=await api(base+range+"&limit=300");if(!Array.isArray(j.events))throw Error("Histórico indisponível");return j.events};
     const task=(async()=>{
-      try{const events=await request(dates);if(events.length<300){if(!events.length)historyCache.delete(key);return events}}catch{}
+      try{const events=await request(dates);if(events.length>0&&events.length<300)return events}catch{}
       const ranges=[];
       for(let offset=1;offset<=75;offset+=7){
         const a=new Date(end.getTime()-Math.min(offset+6,75)*86400000);
@@ -854,6 +854,10 @@ async function fetchTeamHistory(g,t){
       const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?fixture=false&season="+season;
       add((await api(url)).events);
     }catch{}
+  }
+  if(found.size<10){
+    // The provider default season may differ from the calendar year.
+    try{const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?fixture=false";add((await api(url)).events)}catch{}
   }
   if(found.size<10){
     try{add(await leagueSchedule(g))}catch{}
