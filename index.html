@@ -39,6 +39,7 @@ footer{color:#89ab91;font-size:11px;line-height:1.65;border-top:1px solid var(--
 .market-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .market-top b{color:#e9d096;font-size:12px;line-height:1.35}
 .market-state{font-size:10px;font-weight:800;white-space:nowrap;border-radius:10px;color:#c4ddcb;background:#244331;padding:5px 7px}
+.market-state.corner-historical{background:#fef08a;color:#166534}
 .market-check p{font-size:11px;line-height:1.5;margin:7px 0 0;color:#bed1c1}
 .panel .mini-disclaimer{font-size:10px;color:#a1bca7}
 .today-highlights{margin:16px 0;border:1px solid #355b43;border-radius:15px;padding:14px;background:#12291c}.today-highlights h2{margin:4px 0;font-size:19px}.today-highlights>.muted{font-size:11px}.highlight-games{display:grid;gap:8px;margin-top:12px}.highlight-game{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #365943;border-radius:10px;background:#0d2115;padding:11px}.highlight-game b{font-size:12px;display:block;line-height:1.5}.highlight-game small{color:#ebce85;font-size:11px}.highlight-game button{color:#122518;background:#88eeb2;border:0;border-radius:8px;padding:9px;font-weight:800;font-size:11px;white-space:nowrap}
@@ -1075,7 +1076,7 @@ async function updateCornerPanel(game,a,b){
  if(active!==key)return;
  const set=(suffix,status,message)=>{
   const label=$("corner-"+suffix+"-status"),node=$("corner-"+suffix+"-data");
-  if(label)label.textContent=status;
+  if(label){label.textContent=status;label.classList.toggle("corner-historical",status.startsWith("Estudo histórico"));}
   if(node)node.textContent=message;
  };
  const periodStudy=(field,lines)=>{
