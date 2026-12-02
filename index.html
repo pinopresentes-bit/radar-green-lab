@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-01-v89">
+<meta name="green-lab-build" content="2026-12-02-v90">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -752,12 +752,12 @@ async function runPregameQueue(matches,token){
  const worker=async()=>{
    while(token===pregameBatchToken&&index<matches.length){
      const g=matches[index++],key=preKey(g);
-     if(pregameStudyCache.has(key))continue;
+     if(pregameStudyCache.has(key)){const cached=pregameStudyCache.get(key);if(!cached.error&&cached.hCount>=5&&cached.aCount>=5)continue;if(Date.now()-(cached.checkedAt||0)<60000)continue;}
      try{
-       const [h,a]=await Promise.race([Promise.all([teamHistory(g,g.home),teamHistory(g,g.away)]),new Promise((_,reject)=>setTimeout(()=>reject(Error("Tempo limite de 30 segundos para histórico")),30000))]);
+       const [h,a]=await Promise.race([Promise.all([teamHistory(g,g.home),teamHistory(g,g.away)]),new Promise((_,reject)=>setTimeout(()=>reject(Error("Tempo limite de 120 segundos para histórico")),120000))]);
        if(token!==pregameBatchToken)return;
        pregameStudyCache.set(key,{checkedAt:Date.now(),hCount:h.length,aCount:a.length,findings:pregameStudies(h,a)});
-     }catch(e){if(token!==pregameBatchToken)return;pregameStudyCache.set(key,{error:true,reason:String(e?.message||"Fonte indisponível"),hCount:0,aCount:0,findings:[]})}
+     }catch(e){if(token!==pregameBatchToken)return;pregameStudyCache.set(key,{checkedAt:Date.now(),error:true,reason:String(e?.message||"Fonte indisponível"),hCount:0,aCount:0,findings:[]})}
      if(token===pregameBatchToken)renderPreCards();
    }
  };
@@ -875,7 +875,7 @@ async function fetchTeamHistory(g,t){
       const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?fixture=false&season="+year;
       count=merge((await api(url)).events);
     }catch{}
-    if(count<5){
+    if(count<5&&found.size<10){
       try{merge(await leagueSchedule(club))}catch{}
     }
   });
