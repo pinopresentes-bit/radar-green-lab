@@ -785,11 +785,11 @@ function parseResultScore(raw){
 }
 function matchHistory(events,g,team){
   return (events||[]).filter(e=>e?.date&&new Date(e.date)<new Date(g.start)&&String(e.id)!==g.id)
-  .filter(e=>e.status?.type?.completed||e.status?.type?.state==="post"||e.competitions?.[0]?.status?.type?.completed)
+  .filter(e=>e.status?.type?.completed||e.status?.type?.state==="post"||e.competitions?.[0]?.status?.type?.completed||e.competitions?.[0]?.status?.type?.state==="post")
   .map(e=>{
     const sides=e.competitions?.[0]?.competitors||[];
-    const me=sides.find(c=>String(c.team?.id)===team.id);
-    const opponent=sides.find(c=>String(c.team?.id)!==team.id);
+    const me=sides.find(c=>String(c.team?.id)===String(team.id));
+    const opponent=sides.find(c=>String(c.team?.id)!==String(team.id));
     if(!me||!opponent)return null;
     const a=parseResultScore(me.score),b=parseResultScore(opponent.score);
     if(!Number.isFinite(a)||!Number.isFinite(b))return null;
@@ -807,7 +807,7 @@ async function leagueSchedule(g){
     const base="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/scoreboard?dates=";
     const request=async range=>{const j=await api(base+range+"&limit=300");if(!Array.isArray(j.events))throw Error("Histórico indisponível");return j.events};
     const task=(async()=>{
-      try{const events=await request(dates);if(events.length&&events.length<300)return events}catch{}
+      try{const events=await request(dates);if(events.length<300){if(!events.length)historyCache.delete(key);return events}}catch{}
       const ranges=[];
       for(let offset=1;offset<=75;offset+=7){
         const a=new Date(end.getTime()-Math.min(offset+6,75)*86400000);
@@ -851,26 +851,34 @@ async function fetchTeamHistory(g,t){
   for(const season of [year,year-1]){
     if(found.size>=10)break;
     try{
-      const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?season="+season;
+      const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?fixture=false&season="+season;
       add((await api(url)).events);
     }catch{}
   }
   if(found.size<10){
     try{add(await leagueSchedule(g))}catch{}
   }
-  // Domestic cups: merge recent league fixtures using exact team IDs and preserve competition for summaries.
+  // Cup and national-team fixtures often have too little history in this competition.
   const cupLeagues={"ger.dfb_pokal":["ger.1","ger.2","ger.3"],"ita.coppa_italia":["ita.1","ita.2"],"esp.copa_del_rey":["esp.1","esp.2","esp.3"],"eng.fa":["eng.1","eng.2","eng.3","eng.4"],"eng.league_cup":["eng.1","eng.2","eng.3","eng.4"],"fra.coupe_de_france":["fra.1","fra.2"],"ned.cup":["ned.1","ned.2"]};
-  if(cupLeagues[g.code]){
-    await Promise.all(cupLeagues[g.code].map(async code=>{
-      try{
-        const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?season="+year;
-        const response=await api(url);
-        for(const m of matchHistory(response.events,g,t)){
-          if(new Date(m.date)>=cutoff&&!found.has(m.id))found.set(m.id,{...m,code});
-        }
-      }catch{}
-    }));
-  }
+  const related=g.code==="fifa.friendly.w"
+    ? ["fifa.wwc","uefa.womens.nations","fifa.wwq.uefa","uefa.weuro"]
+    : (cupLeagues[g.code]||[]);
+  await mapWithLimit(related,2,async code=>{
+    const club={...g,code};
+    const merge=events=>{
+      const rows=matchHistory(events,club,t).filter(m=>new Date(m.date)>=cutoff);
+      for(const m of rows)if(!found.has(m.id))found.set(m.id,{...m,code});
+      return rows.length;
+    };
+    let count=0;
+    try{
+      const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?fixture=false&season="+year;
+      count=merge((await api(url)).events);
+    }catch{}
+    if(count<5){
+      try{merge(await leagueSchedule(club))}catch{}
+    }
+  });
   // Supplement continental club schedules using exact ESPN team IDs.
   const continental=["uefa.champions","uefa.europa","uefa.europa.conf","conmebol.libertadores","conmebol.sudamericana","afc.champions","afc.cup"];
   if(found.size<10&&continental.includes(g.code)){
@@ -1315,7 +1323,7 @@ window.addEventListener("online",()=>{
 });
 render();load();verifyVersion(true);
 </script>
-<script src="./signal-builder-v13.js?v=source-fix-20261123"></script>
+<script src="./signal-builder-v13.js?v=estudo-20261202"></script>
 <script src="./corners-v10.js?v=source-status-fix-20261126"></script>
 <script src="./audit-lab-v33.js?v=33"></script>
 <script>
