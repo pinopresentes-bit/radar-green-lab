@@ -5,10 +5,10 @@ const section=document.createElement("section");section.className="signalhub";se
 section.innerHTML='<div class="signalhead"><div><span class="eyebrow">🧩 GREEN LAB • SINAL MONTADO</span><h2>Qual mercado analisar?</h2></div><span class="signalstatus" id="assembledStatus">Montando</span></div><p>Gols, escanteios, ambas marcam e jogadores em um só lugar. <strong>Sem aposta validada e sem odds verificadas.</strong></p><label id="assembledPicker" hidden>Escolher jogo<select id="assembledGame" style="width:100%;font-size:16px"></select></label><div id="assembledContent"><div class="empty">Analisando histórico...</div></div>';
 (document.getElementById("finalHub")||document.getElementById("notice"))?.insertAdjacentElement("afterend",section);
 const style=document.createElement("style");
-style.textContent='#assembledContent .am-card{background:#10291b;border:1px solid #467958;border-radius:12px;padding:13px;margin:10px 0}#assembledContent .am-card h3{font-size:15px;color:#e5d39d;line-height:1.5;margin:6px 0}#assembledContent .am-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#assembledContent .am-row{border-top:1px solid #3d6046;padding:9px 0;display:flex;flex-direction:column;gap:4px}#assembledContent .am-row strong{font-size:11px;color:#f3f8ee}#assembledContent .am-value{font-size:12px;font-weight:850;color:#9afaaf;line-height:1.5}#assembledContent .am-value.off{color:#bbcfbd}#assembledContent .am-row small{font-size:10px;line-height:1.5;color:#b8cfbd}#assembledContent .am-cta{background:#7febae;color:#0b2517;font-size:12px;font-weight:850;border:0;border-radius:8px;padding:11px;margin-top:11px}#assembledContent .am-warning{border:1px solid #746b3d;border-radius:8px;background:#293422;padding:9px;font-size:11px;color:#f7d9a1;line-height:1.5;margin:10px 0}#assembledContent .am-footer{font-size:10px;color:#b5cfba;line-height:1.5;margin-top:9px}@media(max-width:460px){#assembledContent .am-rows{grid-template-columns:1fr}}';
+style.textContent='#assembledContent .am-card{background:#10291b;border:1px solid #467958;border-radius:12px;padding:13px;margin:10px 0}#assembledContent .am-card h3{font-size:15px;color:#e5d39d;line-height:1.5;margin:6px 0}#assembledContent .am-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#assembledContent .am-row{border-top:1px solid #3d6046;padding:9px 0;display:flex;flex-direction:column;gap:4px}#assembledContent .am-row strong{font-size:11px;color:#f3f8ee}#assembledContent .am-value{font-size:12px;font-weight:850;color:#9afaaf;line-height:1.5}#assembledContent .am-value.preliminary{color:#ffdb72}#assembledContent .am-value.off{color:#bbcfbd}#assembledContent .am-row small{font-size:10px;line-height:1.5;color:#b8cfbd}#assembledContent .am-cta{background:#7febae;color:#0b2517;font-size:12px;font-weight:850;border:0;border-radius:8px;padding:11px;margin-top:11px}#assembledContent .am-warning{border:1px solid #746b3d;border-radius:8px;background:#293422;padding:9px;font-size:11px;color:#f7d9a1;line-height:1.5;margin:10px 0}#assembledContent .am-footer{font-size:10px;color:#b5cfba;line-height:1.5;margin-top:9px}@media(max-width:460px){#assembledContent .am-rows{grid-template-columns:1fr}}';
 document.head.append(style);
 const studies=new Map(),rosters=new Map();
-const toRow=(name,value,reason,yes)=>'<div class="am-row"><strong>'+esc(name)+'</strong><span class="am-value'+(yes?'':' off')+'">'+esc(value)+'</span><small>'+esc(reason)+'</small></div>';
+const toRow=(name,value,reason,yes)=>'<div class="am-row"><strong>'+esc(name)+'</strong><span class="am-value'+(yes?' preliminary':' off')+'">'+esc(value)+'</span><small>'+esc(reason)+'</small></div>';
 const picker=document.getElementById("assembledGame");
 let selectedKey="", menu="";
 picker.addEventListener("change",()=>{selectedKey=picker.value;render()});
@@ -30,7 +30,7 @@ function hMarket(h,a,rule,min,market){
  const p=h.filter(rule).length,q=a.filter(rule).length,ready=h.length>=5&&a.length>=5;
  const thresholdH=Math.max(min,Math.ceil(h.length*0.7)),thresholdA=Math.max(min,Math.ceil(a.length*0.7));
  const ok=ready&&p>=thresholdH&&q>=thresholdA;
- return {ok,value:ok?"🟡 "+market:ready?"⚪ Critério não atingido":"⏳ Histórico insuficiente",explain:p+"/"+h.length+" jogos do mandante e "+q+"/"+a.length+" do visitante. Não é probabilidade de acerto."};
+ return {ok,value:ok?"🟡 "+market:ready?"⚪ Critério não atingido":"⏳ Histórico insuficiente",explain:!h.length||!a.length?"Histórico disponível de "+h.length+" jogos do mandante e "+a.length+" do visitante. São necessários ao menos 5 por equipe.":p+"/"+h.length+" jogos do mandante e "+q+"/"+a.length+" do visitante. Não é probabilidade de acerto."};
 }
 function cornerPick(h,a,type,lines){
  if(h.length<5||a.length<5)return null;
@@ -85,6 +85,7 @@ function render(){
  if(!g){status.textContent="Sem pré-jogo";out.innerHTML='<div class="empty">Nenhuma partida futura entre as competições consultadas. Confira os estudos ao vivo abaixo.</div>';return}
  const key=preKey(g),d=studies.get(key);
  if(!d||(!d.pending&&d.retryAt&&Date.now()>=d.retryAt))loadStudy(g);
+ if(!d?.done&&!d?.home){status.textContent="Buscando histórico";out.innerHTML='<div class="am-card"><h3>'+esc(g.home.name)+" × "+esc(g.away.name)+'</h3><p>⏳ Buscando os últimos jogos das duas equipes.</p></div>';return}
  const h=d?.home||[],a=d?.away||[],r=rosters.get(key);
  const one=hMarket(h,a,x=>x.total>=2,4,"Mais de 1,5 gols");
  const two=hMarket(h,a,x=>x.total>=3,4,"Mais de 2,5 gols");
@@ -121,15 +122,17 @@ function render(){
   {ok:two.ok,market:"Mais de 2,5 gols",detail:two.explain},
   {ok:both.ok,market:"Ambas marcam: SIM",detail:both.explain},
   {ok:!!cf,market:cf?.label+" (1º tempo)",detail:cf?.info},
-  {ok:!!ct,market:ct?.label+" (jogo)",detail:ct?.info}
+  {ok:!!ct,market:ct?.label+" (jogo)",detail:ct?.info},
+  {ok:under.ok,market:"Menos de 3,5 gols",detail:under.explain},
+  {ok:bothNo.ok,market:"Ambas marcam: NÃO",detail:bothNo.explain}
  ].filter(x=>x.ok);
  const selected=options[0]||null;
  const coverage=d?.done?'<div class="am-warning">📚 Cobertura de dados: histórico de gols '+esc(h.length)+' jogos (mandante) e '+esc(a.length)+' jogos (visitante); escanteios totais '+esc(d.hCorners?.length||0)+' e '+esc(d.aCorners?.length||0)+'; escanteios 1º tempo com registros verificáveis '+esc(d.hHalves?.length||0)+' e '+esc(d.aHalves?.length||0)+'. Quando não houver cobertura por período, nenhum sinal de 1º tempo será calculado. Estatísticas ausentes não são zero. Fonte: registros ESPN; conferir em fonte oficial.</div>':'';
- const review=selected?'<div class="am-warning"><strong>📋 CANDIDATO PARA CONFERÊNCIA — NÃO VALIDADO</strong><br>'+esc(selected.market)+'<br>'+esc(selected.detail)+'<br>Próximo passo: conferir titulares oficiais e odd atual na casa. Histórico de 5 jogos não comprova vantagem; sem cotação verificada, não há avaliação de valor.</div>':'';
+ const review=selected?'<div class="am-warning"><strong>🟡 ESTUDO PRELIMINAR</strong><br>'+esc(selected.market)+'<br>'+esc(selected.detail)+'<br>Próximo passo: conferir titulares oficiais e odd atual na casa. Histórico de 5 jogos não comprova vantagem; sem cotação verificada, não há avaliação de valor.</div>':'';
  status.textContent=d?.done?"11 mercados estudados · 0 sinais validados":"Consultando 11 mercados";
  out.innerHTML='<div class="am-card"><small>📅 '+esc(dateTime(g.start))+' · '+esc(g.label)+'</small><h3>'+esc(g.home.name)+' × '+esc(g.away.name)+'</h3>'+
  '<div class="am-warning">⏱️ Partida e horário obtidos da agenda consultada. Confirme a programação e os titulares na fonte oficial antes de qualquer decisão. A ESPN não confirma escalação oficial. Estudos históricos não são sinais validados.</div>'+ 
-  '<div class="am-warning">'+(has?"🟡 Mercados em observação estatística. Nenhuma aposta está validada.":"⚪ Ainda faltam dados para um sinal fundamentado.")+'</div>'+
+  '<div class="am-warning">'+(has?"🟡 Mercados em observação estatística. Nenhuma aposta está validada.":(d?.done?(h.length>=5&&a.length>=5?"⚪ Nenhuma linha atingiu o critério de estudo.":"⚪ Histórico insuficiente para indicar uma linha."):"⏳ Conferindo as fichas das partidas."))+'</div>'+
  review+coverage+'<div class="am-rows">'+
  toRow("⚽ Gols: 1,5",one.value,one.explain,one.ok)+
  toRow("⚽ Gols: 2,5",two.value,two.explain,two.ok)+
