@@ -1328,7 +1328,7 @@ render();load();verifyVersion(true);
   edition.append(title, report);
   function mesmaPartida(cabecalho, partida) {
     const normalizar = valor => valor.toLowerCase().replace(/\s+[x×]\s+/g, " × ").trim();
-    return Boolean(partida) && normalizar(cabecalho).split(/\s+·\s+/).includes(normalizar(partida));
+    return Boolean(partida) && normalizar(cabecalho).split(/\s*[·•|]\s*/).includes(normalizar(partida));
   }
   let blocos = [];
   function filtrarEdicao() {
@@ -1343,7 +1343,7 @@ render();load();verifyVersion(true);
     for (const row of document.querySelectorAll("#assembledContent .am-row")) {
       const nome = row.firstElementChild?.textContent || "";
       const mercado = ["ESCANTEIOS 1º TEMPO", "ESCANTEIOS TOTAL"].find(m => nome.includes(m)) || (nome.includes("Chute no gol") ? "JOGADORES" : "");
-      const linha = mercado && bloco && bloco.find(l => l.startsWith(mercado + " ·"));
+      const linha = mercado && bloco && bloco.find(l => l.split(/\s*[·•|]\s*/, 1)[0] === mercado);
       let nota = row.querySelector(".boletim-mercado");
       if (!linha) { nota?.remove(); row.classList.remove("com-boletim"); continue; }
       row.classList.add("com-boletim");
@@ -1358,7 +1358,7 @@ render();load();verifyVersion(true);
     body.textContent = texto;
     blocos = [];
     for (const linha of texto.split(/\r?\n/)) {
-      if (/^\d{1,2}[h:]\d{2}\s+·\s+.+\s+[×x]\s+/.test(linha)) blocos.push([linha]);
+      if (/^\d{1,2}[h:]\d{2}\s*[·•|]\s*.+\s+[×x]\s+/.test(linha)) blocos.push([linha]);
       else if (blocos.length) blocos[blocos.length - 1].push(linha);
     }
     const picker = document.getElementById("assembledPicker");
