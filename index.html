@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Lab">
 <meta name="description" content="Radar Green Lab PRO: agenda, resultados e estudo estatístico de futebol.">
-<meta name="green-lab-build" content="2026-12-02-v90">
+<meta name="green-lab-build" content="2026-12-02-v91">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -783,6 +783,22 @@ function parseResultScore(raw){
   const value=typeof raw==="object"?(raw.value??raw.displayValue):raw;
   return value==null||value===""?NaN:Number(value);
 }
+function verifiedFirstHalf(sides,total){
+ if(!Array.isArray(sides)||sides.length!==2||!Number.isInteger(total)||total<0)return null;
+ const rows=sides.map(side=>{
+  const lines=side?.linescores;
+  if(!Array.isArray(lines)||lines.length!==2)return null;
+  const nums=lines.map((l,i)=>{
+   if(l?.period!=null&&Number(l.period)!==i+1)return null;
+   const v=l?.value;
+   return typeof v==="number"&&Number.isInteger(v)&&v>=0?v:null;
+  });
+  if(nums.some(v=>v===null))return null;
+  return nums;
+ });
+ if(rows.some(v=>v===null)||rows.flat().reduce((a,b)=>a+b,0)!==total)return null;
+ return rows[0][0]+rows[1][0];
+}
 function matchHistory(events,g,team){
   return (events||[]).filter(e=>e?.date&&new Date(e.date)<new Date(g.start)&&String(e.id)!==g.id)
   .filter(e=>e.status?.type?.completed||e.status?.type?.state==="post"||e.competitions?.[0]?.status?.type?.completed||e.competitions?.[0]?.status?.type?.state==="post")
@@ -793,7 +809,7 @@ function matchHistory(events,g,team){
     if(!me||!opponent)return null;
     const a=parseResultScore(me.score),b=parseResultScore(opponent.score);
     if(!Number.isFinite(a)||!Number.isFinite(b))return null;
-    return {id:String(e.id),date:e.date,a,b,total:a+b,btts:a>0&&b>0};
+    return {id:String(e.id),date:e.date,a,b,total:a+b,firstHalf:verifiedFirstHalf(sides,a+b),btts:a>0&&b>0};
   }).filter(Boolean).sort((x,y)=>new Date(y.date)-new Date(x.date));
 }
 const historyCache=new Map();
@@ -956,12 +972,15 @@ function halfFromClock(play){
 function goalHalfFromSummary(summary,match){
  // Never mistake a shot or attempt for a scored goal.
  if(match.total===0)return 0;
- const pools=[summary?.scoringPlays,summary?.keyEvents,summary?.plays,summary?.details?.scoringPlays];
+ if(Number.isInteger(match.firstHalf)&&match.firstHalf>=0&&match.firstHalf<=match.total)return match.firstHalf;
+ const interval=verifiedFirstHalf(summary?.header?.competitions?.[0]?.competitors,match.total);
+ if(interval!==null)return interval;
+ const pools=[summary?.scoringPlays,summary?.keyEvents,summary?.plays,summary?.details?.scoringPlays,summary?.header?.competitions?.[0]?.details,summary?.commentary];
  for(const pool of pools){
   if(!Array.isArray(pool))continue;
   const goals=pool.filter(p=>{
    const slug=String(p?.type?.slug??p?.type?.text??p?.type?.name??"").toLowerCase();
-   return p?.scoringPlay===true||/^(goal(?:$|-)|own-goal|penalty-goal)/.test(slug);
+   return p?.scoringPlay===true||p?.scoringPlay===1||/^(goal(?:$|-)|own-goal|penalty-goal)/.test(slug);
   });
   // Guard against partial event feeds, duplicate events and unknown halves.
   if(goals.length!==match.total)continue;
@@ -1001,6 +1020,7 @@ async function firstHalfGoalMatches(game,matches){
  const sample=matches.slice(0,10);
  const per=await Promise.all(sample.map(async m=>{
   if(m.total===0)return 0;
+  if(Number.isInteger(m.firstHalf)&&m.firstHalf>=0&&m.firstHalf<=m.total)return m.firstHalf;
   const key=(m.code||game.code)+":"+m.id;
   if(!periodStudyCache.has(key)){
    periodStudyCache.set(key,getEventSummary(m.code||game.code,m.id).then(v=>{const result=v?goalHalfFromSummary(v,m):null;if(result===null)periodStudyCache.delete(key);return result}).catch(()=>{periodStudyCache.delete(key);return null}));
