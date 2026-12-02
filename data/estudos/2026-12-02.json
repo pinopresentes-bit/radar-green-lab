@@ -1,0 +1,181 @@
+[
+  {
+    "start": "2026-12-02T10:00:00-03:00",
+    "code": "fifa.friendly.w",
+    "label": "Amistosos femininos",
+    "home": "Kosovo",
+    "away": "Israel",
+    "h": [
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "a": [
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "sources": [
+      "https://www.tntsports.co.uk/football/women-s-friendlies/2026/kosovo-israel_mtc22085599/live-stats.shtml",
+      "https://scoresbypaul.com/pt-br/match/1653467/kosovo-w-israel-w"
+    ]
+  },
+  {
+    "start": "2026-12-02T14:00:00-03:00",
+    "code": "ger.dfb_pokal",
+    "label": "DFB Pokal",
+    "home": "Leverkusen",
+    "away": "RB Leipzig",
+    "h": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "a": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "sources": [
+      "https://www.accurena.com/match/1648351-bayer-leverkusen-vs-rb-leipzig"
+    ]
+  },
+  {
+    "start": "2026-12-02T14:00:00-03:00",
+    "code": "ger.dfb_pokal",
+    "label": "DFB Pokal",
+    "home": "Kaiserslautern",
+    "away": "Freiburg",
+    "h": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "a": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "sources": [
+      "https://www.accurena.com/match/1648357-1-fc-kaiserslautern-vs-sc-freiburg"
+    ]
+  }
+]
