@@ -973,11 +973,24 @@ function goalHalfFromSummary(summary,match){
 }
 
 const eventSummaryCache=new Map();
+// Bound concurrent historical summary requests across all panels.
+function createSummaryQueue(limit){
+ let running=0;
+ const pending=[];
+ const drain=()=>{
+  while(running<limit&&pending.length){
+   const job=pending.shift();running++;
+   Promise.resolve().then(job.run).then(job.resolve,job.reject).finally(()=>{running--;drain()});
+  }
+ };
+ return run=>new Promise((resolve,reject)=>{pending.push({run,resolve,reject});drain()});
+}
+const queueSummary=createSummaryQueue(4);
 function getEventSummary(code,eventId){
  const key=code+":"+eventId;
  if(!eventSummaryCache.has(key)){
   const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(code)+"/summary?event="+encodeURIComponent(eventId);
-  eventSummaryCache.set(key,api(url).catch(()=>{eventSummaryCache.delete(key);return null}));
+  eventSummaryCache.set(key,queueSummary(()=>api(url)).catch(()=>{eventSummaryCache.delete(key);return null}));
  }
  return eventSummaryCache.get(key);
 }
