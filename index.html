@@ -965,6 +965,8 @@ function goalHalfFromSummary(summary,match){
   });
   // Guard against partial event feeds, duplicate events and unknown halves.
   if(goals.length!==match.total)continue;
+  const ids=goals.map(p=>p.id==null?null:String(p.id)).filter(id=>id!==null);
+  if(new Set(ids).size!==ids.length)continue;
   const halves=goals.map(halfFromClock);
   if(halves.some(v=>v===null))continue;
   return halves.filter(v=>v===1).length;
