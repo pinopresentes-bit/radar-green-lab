@@ -1044,7 +1044,7 @@ function cornerPeriods(summary,total){
   const [m,sec]=clock.split(":").map(Number);if(sec>=60)return null;
   if(period===1){first++;if(m*60+sec<600)ten++;}
  }
- return {first,ten};
+ return {first,second:total-first,ten};
 }
 async function lastCorners(game,team,matches){
  // Search up to ten distinct completed matches to find five real, validated boxscores.
@@ -1062,6 +1062,7 @@ function cornerMarketPanel(){
  str+='<div class="market-check"><div class="market-top"><b>🚩 Total de escanteios na partida</b><span class="market-state" id="corner-total-status">Buscando</span></div><p id="corner-total-data">Conferindo escanteios totais 6,5 • 7,5 • 8,5 • 9,5 • 10,5, feitos/cedidos e mando; sem amostra confiável, NÃO VALIDADO.</p></div>';
  str+='<div class="market-check"><div class="market-top"><b>🏟️ Escanteios por equipe</b><span class="market-state" id="corner-team-status">Buscando</span></div><p id="corner-team-data">Consultando os escanteios cobrados por cada equipe nos jogos anteriores...</p></div>';
  str+='<div class="market-check"><div class="market-top"><b>Escanteios no 1º tempo</b><span class="market-state" id="corner-first-status">Buscando</span></div><p id="corner-first-data">Verificando eventos com minuto e total reconciliado.</p></div>';
+ str+='<div class="market-check"><div class="market-top"><b>Escanteios no 2º tempo</b><span class="market-state" id="corner-second-status">Buscando</span></div><p id="corner-second-data">Verificando eventos com minuto e total reconciliado.</p></div>';
  str+='<div class="market-check"><div class="market-top"><b>Escanteio nos primeiros 10 minutos</b><span class="market-state" id="corner-ten-status">Buscando</span></div><p id="corner-ten-data">Verificando eventos com minuto e total reconciliado.</p></div>';
  str+='<div class="market-check"><div class="market-top"><b>⚖️ Quem cobra mais escanteios?</b><span class="market-state" id="corner-most-status">Buscando</span></div><p id="corner-most-data">Comparando frequência histórica de liderança em escanteios de cada equipe...</p></div>';
  str+=marketRow("📐","Handicap de escanteios","Exemplos: equipe +1,5 ou -1,5. Exige análise da diferença de escanteios entre equipes e disponibilidade da linha.","Análise futura");
@@ -1083,7 +1084,7 @@ async function updateCornerPanel(game,a,b){
  const rows=lines.map(n=>{const x=h.filter(v=>v.periods[field]>=n).length,y=a.filter(v=>v.periods[field]>=n).length;return n+"+ : "+x+"/"+h.length+" • "+y+"/"+a.length+" (frequência histórica)";});
  set(field,"Estudo histórico",game.home.name+" / "+game.away.name+" — "+rows.join(" | "));
  };
- periodStudy("first",[3,4,5]);periodStudy("ten",[1,2]);
+ periodStudy("first",[3,4,5]);periodStudy("second",[3,4,5]);periodStudy("ten",[1,2]);
  const ready=home.length>=5&&away.length>=5;
  if(!ready){
   const message="Escanteios totais verificados na ESPN: "+game.home.name+" "+home.length+"/5 jogos necessários; "+game.away.name+" "+away.length+"/5. O radar procura até 10 partidas anteriores disponíveis por equipe, mas esta fonte não forneceu amostra suficiente. Dado ausente não é zero; não gerar sinal.";
