@@ -1003,12 +1003,12 @@ async function updateFirstHalfPanel(game,h,a){
  const st=$("half-status"),p=$("half-study");
  if(!st||!p)return;
  if(home.found<5||away.found<5){
-  st.textContent="Dados insuficientes";
+  st.textContent=home.found===0||away.found===0?"Dados ausentes":"Amostra insuficiente";
   p.textContent="Minutos dos gols disponíveis para "+home.found+"/"+home.total+" jogos de "+game.home.name+" e "+away.found+"/"+away.total+" de "+game.away.name+". Sem sinal de 1º tempo.";
   return;
  }
  const meets=home.found>=5&&away.found>=5&&home.yes/home.found>=.75&&away.yes/away.found>=.75;
- st.textContent=meets?"Em observação":"Histórico consultado";
+ st.textContent=meets?"Em observação":"Filtro não atingido";
  p.textContent="Gol no 1º tempo: "+game.home.name+" "+home.yes+"/"+home.found+"; "+game.away.name+" "+away.yes+"/"+away.found+" dos jogos com dados completos. "+(meets?"Critério histórico atingido; ainda faltam escalações e odd para avaliar a entrada.":"Sem sinal validado pelo filtro histórico.")+" Amostra curta.";
 }
 
@@ -1079,7 +1079,7 @@ async function updateCornerPanel(game,a,b){
  };
  const periodStudy=(field,lines)=>{
  const h=home.filter(x=>x.periods),a=away.filter(x=>x.periods);
- if(h.length<5||a.length<5){set(field,"Dados insuficientes",game.home.name+" "+h.length+"/5 • "+game.away.name+" "+a.length+"/5 jogos com eventos reconciliados. Sem estimar minutos a partir do total.");return;}
+ if(h.length<5||a.length<5){set(field,h.length===0||a.length===0?"Dados ausentes":"Amostra insuficiente",game.home.name+" "+h.length+"/5 • "+game.away.name+" "+a.length+"/5 jogos com eventos reconciliados. Sem estimar minutos a partir do total.");return;}
  const rows=lines.map(n=>{const x=h.filter(v=>v.periods[field]>=n).length,y=a.filter(v=>v.periods[field]>=n).length;return n+"+ : "+x+"/"+h.length+" • "+y+"/"+a.length+" (frequência histórica)";});
  set(field,"Estudo histórico",game.home.name+" / "+game.away.name+" — "+rows.join(" | "));
  };
@@ -1087,7 +1087,7 @@ async function updateCornerPanel(game,a,b){
  const ready=home.length>=5&&away.length>=5;
  if(!ready){
   const message="Escanteios totais verificados na ESPN: "+game.home.name+" "+home.length+"/5 jogos necessários; "+game.away.name+" "+away.length+"/5. O radar procura até 10 partidas anteriores disponíveis por equipe, mas esta fonte não forneceu amostra suficiente. Dado ausente não é zero; não gerar sinal.";
-  ["total","team","most"].forEach(x=>set(x,"SEM DADO CONFIÁVEL — NÃO VALIDADO",message));
+  ["total","team","most"].forEach(x=>set(x,home.length===0||away.length===0?"Dados ausentes":"Amostra insuficiente",message));
   return;
  }
  const mean=(items,field)=>items.reduce((x,r)=>x+r[field],0)/items.length;
