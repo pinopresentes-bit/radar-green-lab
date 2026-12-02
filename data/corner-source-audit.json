@@ -1,13 +1,37 @@
 {
-  "checkedAt": "2026-12-02T00:57:36.998714+00:00",
+  "checkedAt": "2026-12-02T03:37:04.997817+00:00",
   "source": "ESPN public unofficial API",
-  "gamesChecked": 10,
-  "totalCornersAvailable": 10,
+  "gamesChecked": 11,
+  "totalCornersAvailable": 11,
   "periodCornersVerified": 0,
   "scheduledSkipped": 1,
-  "historicalGamesFound": 10,
+  "historicalGamesFound": 11,
   "errors": [],
   "matches": [
+    {
+      "id": "401879221",
+      "league": "eng.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "388",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "373",
+          "homeAway": "away",
+          "corners": 7
+        }
+      ]
+    },
     {
       "id": "401879229",
       "league": "eng.1",
