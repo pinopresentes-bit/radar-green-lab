@@ -49,11 +49,14 @@ function minutePeriod(p){
  return null;
 }
 function firstCorners(s,tot){
- if(!s||tot===null)return null;
+ if(!s||!Number.isInteger(tot)||tot<=0)return null;
  for(const list of [s?.plays,s?.keyEvents,s?.details?.plays,s?.details?.keyEvents,s?.commentary?.plays,s?.commentary?.events,s?.commentary?.items,s?.commentary,s?.details?.commentary,s?.details?.commentary?.plays]){
   if(!Array.isArray(list))continue;
-  const found=list.filter(p=>/corner(?:-|\s*)kick|(?:^|\s)corner(?:\s|$)/.test([p?.type?.text,p?.type?.slug,p?.type?.name,typeof p?.type==='string'?p.type:'',p?.description,p?.text].filter(Boolean).join(" ").toLowerCase()));
+  const found=list.filter(p=>[p?.type?.slug,p?.type?.text,p?.type?.name,typeof p?.type==="string"?p.type:""].some(v=>typeof v==="string"&&/^corner(?:[\s_-]?kick)?$/i.test(v.trim())));
   if(found.length!==tot)continue;
+  const ids=found.map(p=>p?.id??p?.playId);
+  if(ids.some(v=>!(typeof v==="string"&&v.trim()!==""||typeof v==="number"&&Number.isFinite(v))))continue;
+  if(new Set(ids.map(v=>String(v).trim())).size!==found.length)continue;
   const halves=found.map(minutePeriod);
   if(halves.some(x=>x!==1&&x!==2))continue;
   return halves.filter(x=>x===1).length;
