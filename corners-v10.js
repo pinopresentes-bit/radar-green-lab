@@ -32,6 +32,7 @@
   // Sem eventos verificáveis, não transformar ausência de dados em zero.
   if(total===0)return null;
   const feeds=[summary?.plays,summary?.keyEvents,summary?.details?.plays,summary?.details?.keyEvents,summary?.commentary?.plays,summary?.commentary?.events,summary?.commentary?.items,summary?.commentary,summary?.details?.commentary,summary?.details?.commentary?.plays];
+  let fallback=null;
   for(const feed of feeds){
    if(!Array.isArray(feed))continue;
    const events=feed.filter(p=>{
@@ -43,9 +44,11 @@
    if(!validCornerIds(events))continue;
    const parts=events.map(periodForCorner);
    if(parts.some(p=>p!==1&&p!==2))continue;
-   return {first:parts.filter(x=>x===1).length,second:parts.filter(x=>x===2).length,ten:tenCount(events,parts)};
+   const candidate={first:parts.filter(x=>x===1).length,second:parts.filter(x=>x===2).length,ten:tenCount(events,parts)};
+   if(!fallback)fallback=candidate;
+   if(candidate.first===fallback.first&&candidate.second===fallback.second&&candidate.ten!==null)return candidate;
   }
-  return null;
+  return fallback;
  }
  function matchVenue(raw,team){
   const sides=raw?.competitions?.[0]?.competitors||[];
