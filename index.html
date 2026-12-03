@@ -1068,7 +1068,9 @@ function getCornerTotals(summary,teamId){
  const pools=[summary?.boxscore?.teams,summary?.header?.competitions?.[0]?.competitors,summary?.competitions?.[0]?.competitors];
  const aliases=["cornerKicks","corner kicks","cornerkick","corners","CK","escanteios"];
  for(const teams of pools){
-  if(!Array.isArray(teams)||teams.length<2)continue;
+  if(!Array.isArray(teams)||teams.length!==2)continue;
+  const ids=teams.map(t=>t?.team?.id??t?.id);
+  if(ids.some(id=>id==null||String(id).trim()==="")||String(ids[0])===String(ids[1]))continue;
   const own=teams.find(t=>String(t?.team?.id??t?.id)===String(teamId));
   const other=teams.find(t=>String(t?.team?.id??t?.id)!==String(teamId));
   if(!own||!other)continue;
