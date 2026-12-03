@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T05:59:58.141805+00:00",
+  "checkedAt": "2026-12-03T08:58:53.958087+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 60,
   "totalCornersAvailable": 59,
@@ -8,187 +8,6 @@
   "historicalGamesFound": 69,
   "errors": [],
   "matches": [
-    {
-      "id": "401936333",
-      "league": "uru.1",
-      "total": null,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "unavailable",
-      "statLocation": null,
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "reason": "ESPN summary has no verifiable two-team corner totals"
-    },
-    {
-      "id": "401931984",
-      "league": "mex.1",
-      "total": 4,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "223",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "218",
-          "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401931983",
-      "league": "mex.1",
-      "total": 9,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "219",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "234",
-          "homeAway": "away",
-          "corners": 6
-        }
-      ]
-    },
-    {
-      "id": "401932000",
-      "league": "mex.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "218",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "228",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401931997",
-      "league": "mex.1",
-      "total": 20,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "216",
-          "homeAway": "home",
-          "corners": 10
-        },
-        {
-          "teamId": "223",
-          "homeAway": "away",
-          "corners": 10
-        }
-      ]
-    },
-    {
-      "id": "401931996",
-      "league": "mex.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "227",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "220",
-          "homeAway": "away",
-          "corners": 7
-        }
-      ]
-    },
-    {
-      "id": "401931982",
-      "league": "mex.1",
-      "total": 7,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "234",
-          "homeAway": "home",
-          "corners": 6
-        },
-        {
-          "teamId": "219",
-          "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401931995",
-      "league": "mex.1",
-      "total": 9,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "228",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "218",
-          "homeAway": "away",
-          "corners": 4
-        }
-      ]
-    },
     {
       "id": "401879222",
       "league": "eng.1",
@@ -644,6 +463,187 @@
           "corners": 2
         }
       ]
+    },
+    {
+      "id": "401931984",
+      "league": "mex.1",
+      "total": 4,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "223",
+          "homeAway": "home",
+          "corners": 3
+        },
+        {
+          "teamId": "218",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401931983",
+      "league": "mex.1",
+      "total": 9,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "219",
+          "homeAway": "home",
+          "corners": 3
+        },
+        {
+          "teamId": "234",
+          "homeAway": "away",
+          "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401932000",
+      "league": "mex.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "218",
+          "homeAway": "home",
+          "corners": 8
+        },
+        {
+          "teamId": "228",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401931997",
+      "league": "mex.1",
+      "total": 20,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "216",
+          "homeAway": "home",
+          "corners": 10
+        },
+        {
+          "teamId": "223",
+          "homeAway": "away",
+          "corners": 10
+        }
+      ]
+    },
+    {
+      "id": "401931996",
+      "league": "mex.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "227",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "220",
+          "homeAway": "away",
+          "corners": 7
+        }
+      ]
+    },
+    {
+      "id": "401931982",
+      "league": "mex.1",
+      "total": 7,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "234",
+          "homeAway": "home",
+          "corners": 6
+        },
+        {
+          "teamId": "219",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401931995",
+      "league": "mex.1",
+      "total": 9,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "228",
+          "homeAway": "home",
+          "corners": 5
+        },
+        {
+          "teamId": "218",
+          "homeAway": "away",
+          "corners": 4
+        }
+      ]
+    },
+    {
+      "id": "401936333",
+      "league": "uru.1",
+      "total": null,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "unavailable",
+      "statLocation": null,
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "reason": "ESPN summary has no verifiable two-team corner totals"
     },
     {
       "id": "401841338",
