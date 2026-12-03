@@ -96,7 +96,7 @@
  function historyRows(game,team,result){
   let markup='<div class="corner-row"><strong>'+esc(team.name)+'</strong> · '+result.available.length+'/'+result.checked+' partidas com escanteios publicados (até 10)</div>';
   if(!result.available.length)return markup+'<div class="corner-row">Esta competição não disponibilizou registros completos para a amostra.</div>';
-  markup+=result.available.map(x=>'<div class="corner-row"><strong>'+esc(dateTime(x.date))+' · '+esc(x.venue)+' contra '+esc(x.opponentName)+'</strong><div>Cobrados: '+x.own+' · Cedidos: '+x.opponent+' · Total: '+x.total+' · 1ºT: '+(x.first===null?"—":x.first)+' · 2ºT: '+(x.second===null?"—":x.second)+'</div><small>— significa divisão não comprovada</small> · <a target="_blank" rel="noopener noreferrer" href="'+esc(summaryUrl({...game,code:x.code||game.code},x.id))+'">Fonte ESPN</a></div>').join("");
+  markup+=result.available.map(x=>'<div class="corner-row"><strong>'+esc(dateTime(x.date))+' · '+esc(x.venue)+' contra '+esc(x.opponentName)+'</strong><div>Cobrados: '+x.own+' · Cedidos: '+x.opponent+' · Total: '+x.total+' · 10 min: '+(Number.isInteger(x.ten)?x.ten:"—")+' · 1ºT: '+(x.first===null?"—":x.first)+' · 2ºT: '+(x.second===null?"—":x.second)+'</div><small>— significa divisão não comprovada</small> · <a target="_blank" rel="noopener noreferrer" href="'+esc(summaryUrl({...game,code:x.code||game.code},x.id))+'">Fonte ESPN</a></div>').join("");
   return markup;
  }
  function panel(){
