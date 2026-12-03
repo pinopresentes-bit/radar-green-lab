@@ -30,7 +30,7 @@ function hMarket(h,a,rule,min,market){
  const p=h.filter(rule).length,q=a.filter(rule).length,ready=h.length>=5&&a.length>=5;
  const thresholdH=Math.max(min,Math.ceil(h.length*0.7)),thresholdA=Math.max(min,Math.ceil(a.length*0.7));
  const ok=ready&&p>=thresholdH&&q>=thresholdA;
- return {ok,value:ok?"🟡 "+market:ready?"⚪ Critério não atingido":"⏳ Histórico insuficiente",explain:!h.length||!a.length?"Histórico disponível de "+h.length+" jogos do mandante e "+a.length+" do visitante. São necessários ao menos 5 por equipe.":p+"/"+h.length+" jogos do mandante e "+q+"/"+a.length+" do visitante. Não é probabilidade de acerto."};
+ return {ok,value:ok?"🟡 "+market:ready?"⚪ Critério não atingido":!h.length||!a.length?"🔴 Dados ausentes":"🔴 Amostra insuficiente",explain:!ready?"Histórico disponível de "+h.length+" jogos do mandante e "+a.length+" do visitante. São necessários ao menos 5 por equipe.":p+"/"+h.length+" jogos do mandante e "+q+"/"+a.length+" do visitante. Não é probabilidade de acerto."};
 }
 function cornerPick(h,a,type,lines){
  if(h.length<5||a.length<5)return null;
