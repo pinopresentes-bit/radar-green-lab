@@ -22,6 +22,11 @@
  if(ids.some(v=>!(typeof v==="string"&&v.trim()!==""||typeof v==="number"&&Number.isFinite(v))))return false;
  return new Set(ids.map(v=>String(v).trim())).size===events.length;
 }
+ function tenCount(events,parts){
+ const clocks=events.map(p=>String(p?.clock?.displayValue??""));
+ if(clocks.some((c,i)=>parts[i]===1&&(!/^\d{1,3}:\d{2}$/.test(c)||Number(c.split(":")[1])>=60)))return null;
+ return clocks.filter((c,i)=>{if(parts[i]!==1)return false;const [m,s]=c.split(":").map(Number);return m*60+s<600}).length;
+}
  function splitCornerPeriods(summary,total){
   // Total zero não comprova a existência de uma linha do tempo completa.
   // Sem eventos verificáveis, não transformar ausência de dados em zero.
@@ -38,7 +43,7 @@
    if(!validCornerIds(events))continue;
    const parts=events.map(periodForCorner);
    if(parts.some(p=>p!==1&&p!==2))continue;
-   return {first:parts.filter(x=>x===1).length,second:parts.filter(x=>x===2).length};
+   return {first:parts.filter(x=>x===1).length,second:parts.filter(x=>x===2).length,ten:tenCount(events,parts)};
   }
   return null;
  }
@@ -69,7 +74,7 @@
    const total=payload?getCornerTotals(payload,team.id):null;
    if(!total)return null;
    const split=splitCornerPeriods(payload,total.total);
-   return {...match,...total,first:split?.first??null,second:split?.second??null};
+   return {...match,...total,first:split?.first??null,second:split?.second??null,ten:split?.ten??null};
   })().catch(()=>null).then(row=>{if(row===null||row.first===null||row.second===null)fetched.delete(key);return row}));
   return fetched.get(key);
  }
@@ -97,6 +102,7 @@
  function panel(){
   let h='<div class="panel" id="cornersPanel"><h3>🚩 Escanteios • histórico de até 10 jogos</h3><p>Para 1º e 2º tempos, só mostrar valores quando todos os eventos de canto e seus períodos forem verificáveis. Não dividir por dois o total da partida.</p>';
   const boxes=[
+   ["ten","🚩 Escanteios nos primeiros 10 minutos"],
    ["first","⏱️ Escanteios no 1º tempo"],
    ["second","⏱️ Escanteios no 2º tempo"],
    ["total","🚩 Escanteios em 90 minutos"],
@@ -113,7 +119,7 @@
  async function update(game){
   const key=preKey(game),set=(id,status,message)=>{
    const badge=$("corner-"+id+"-status"),text=$("corner-"+id+"-data");
-   if(badge)badge.textContent=status;
+   if(badge){badge.textContent=status;badge.classList.toggle("corner-historical",["Histórico disponível","Recorte disponível","Eventos conferidos","Estudo histórico — NÃO VALIDADO"].includes(status));}
    if(text)text.textContent=message;
   };
   const [h,a]=await Promise.all([inspectTeam(game,game.home),inspectTeam(game,game.away)]);
@@ -123,7 +129,7 @@
   if($("corner-source"))$("corner-source").textContent="Consultado em "+dateTime(new Date())+" (Brasília). Fonte: ESPN não oficial, links para as partidas acima. Nenhuma outra base foi checada automaticamente.";
   const coverage=game.home.name+" "+H.length+"/"+h.checked+"; "+game.away.name+" "+A.length+"/"+a.checked+". ";
   if(!H.length||!A.length){
-   ["first","second","total","team","venue","most"].forEach(s=>set(s,"Dados ausentes — NÃO VALIDADO",coverage+"Pelo menos uma equipe ficou sem partidas com totais confirmados."));
+   ["ten","first","second","total","team","venue","most"].forEach(s=>set(s,"Dados ausentes — NÃO VALIDADO",coverage+"Pelo menos uma equipe ficou sem partidas com totais confirmados."));
    return;
   }
   const quality=H.length>=5&&A.length>=5?"Histórico disponível":"Amostra curta — NÃO VALIDADO";
@@ -132,6 +138,9 @@
   const homeAtHome=H.filter(x=>x.venue==="casa"),awayAway=A.filter(x=>x.venue==="fora");
   set("venue",homeAtHome.length>=3&&awayAway.length>=3?"Recorte disponível":!homeAtHome.length||!awayAway.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO",byTeam(game.home.name+" em casa",homeAtHome)+". "+byTeam(game.away.name+" fora",awayAway)+".");
   set("most",quality,game.home.name+" liderou em cantos "+H.filter(x=>x.own>x.opponent).length+"/"+H.length+" jogos; "+game.away.name+" liderou "+A.filter(x=>x.own>x.opponent).length+"/"+A.length+". Empates não contam como liderança.");
+  const ht=H.filter(r=>Number.isInteger(r.ten)),at=A.filter(r=>Number.isInteger(r.ten));
+  const tenReady=ht.length>=5&&at.length>=5;
+  set("ten",tenReady?"Estudo histórico — NÃO VALIDADO":!ht.length||!at.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO",game.home.name+" "+ht.length+"/5; "+game.away.name+" "+at.length+"/5 jogos com relógio verificável. "+(tenReady?study(game.home.name,ht,"ten",[0.5,1.5])+". "+study(game.away.name,at,"ten",[0.5,1.5])+". Frequências, não previsões.":"Sem estimar minutos a partir dos totais."));
   for(const field of ["first","second"]){
    const home=H.filter(r=>Number.isInteger(r[field])),away=A.filter(r=>Number.isInteger(r[field]));
    const state=home.length>=5&&away.length>=5?"Eventos conferidos":!home.length||!away.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO";
