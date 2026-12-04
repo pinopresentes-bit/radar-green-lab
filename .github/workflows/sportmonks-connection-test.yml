@@ -1,0 +1,35 @@
+name: Sportmonks connection test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sportmonks-connection-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify authentication without exposing token
+        env:
+          SPORTMONKS_API_KEY: ${{ secrets.SPORTMONKS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.error, json
+          token = os.environ.get("SPORTMONKS_API_KEY", "").strip()
+          if not token:
+              raise SystemExit("Secret missing")
+          req = urllib.request.Request("https://api.sportmonks.com/v3/football/leagues", headers={"Authorization": token, "Accept": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  payload = json.load(response)
+                  data = payload.get("data")
+                  if not isinstance(data, list):
+                      raise SystemExit("Unexpected response schema")
+                  print("Authentication OK; leagues returned:", len(data))
+          except urllib.error.HTTPError as e:
+              raise SystemExit("Sportmonks HTTP status: " + str(e.code)) from None
+          except Exception:
+              raise SystemExit("Sportmonks request failed") from None
+          PY
