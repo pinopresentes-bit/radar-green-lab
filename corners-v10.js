@@ -6,7 +6,7 @@
  const fmt=x=>x===null?"—":Number(x).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
  const med=a=>{if(!a.length)return null;const v=[...a].sort((x,y)=>x-y);const k=Math.floor(v.length/2);return v.length%2?v[k]:(v[k-1]+v[k])/2};
- const freq=(rows,field,lines)=>lines.map(v=>"mais de "+fmt(v)+": "+rows.filter(r=>r[field]>v).length+"/"+rows.length).join(" · ");
+ const freq=(rows,field,lines)=>lines.map(v=>"mais de "+fmt(v)+": "+rows.filter(r=>r[field]>v).length+"/"+rows.length+(field==="first"?" · menos de "+fmt(v)+": "+rows.filter(r=>r[field]<v).length+"/"+rows.length:"")).join(" · ");
  const summaryUrl=(g,id)=>"https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/summary?event="+encodeURIComponent(id);
  const seasonUrl=(g,t)=>"https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(g.code)+"/teams/"+encodeURIComponent(t.id)+"/schedule?season="+new Date(g.start).getUTCFullYear();
  const historyCache=new Map();
