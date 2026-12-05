@@ -523,6 +523,19 @@ renderLineupMonitor();
 
 // Market labels below are derived only from the same published ESPN snapshots used by the other panels.
 // This is a readable shortlist of hypotheses, NOT a probability estimate or a bet recommendation.
+function preStudyEmptyMessage(games){
+ const counts={pending:0,failed:0,missing:0,short:0,filtered:0,other:0};
+ for(const g of games){
+  const key=preKey(g),d=pregameStudyCache.get(key);
+  if(!pregameStudyCache.has(key)){counts.pending++;continue;}
+  if(!d||d.error){counts.failed++;continue;}
+  if(!Number.isInteger(d.hCount)||!Number.isInteger(d.aCount)||d.hCount<=0||d.aCount<=0){counts.missing++;continue;}
+  if(d.hCount<5||d.aCount<5){counts.short++;continue;}
+  if(Array.isArray(d.findings)&&d.findings.length===0)counts.filtered++;else counts.other++;
+ }
+ const labels={pending:"Aguardando histórico",failed:"Falha na consulta",missing:"Dados ausentes",short:"Amostra insuficiente",filtered:"Filtro histórico não atingido",other:"Histórico sem classificação conclusiva"};
+ return games.length?Object.keys(counts).filter(k=>counts[k]).map(k=>labels[k]+": "+counts[k]+". ").join(""):"Nenhuma partida futura na seleção. ";
+}
 function renderFinalHub(){
  const box=$("finalList"),status=$("finalStatus"),foot=$("finalFoot");
  if(!box)return;
@@ -535,7 +548,7 @@ function renderFinalHub(){
  }).filter(x=>x.findings.length).sort((a,b)=>{const now=Date.now(),ta=new Date(a.g.start).getTime()-now,tb=new Date(b.g.start).getTime()-now;const pa=ta>=0&&ta<=7200000?0:ta>=0&&ta<=21600000?1:2,pb=tb>=0&&tb<=7200000?0:tb>=0&&tb<=21600000?1:2;return pa-pb||b.score-a.score||ta-tb;});
  window.greenLabPriorityKey=studied.length?preKey(studied[0].g):null;
  status.textContent=studied.length?studied.length+" jogos em estudo":"Sem tendência";
- if(!studied.length){box.innerHTML='<div class="empty">'+(pending.length?"Analisando históricos de "+pending.length+" jogos. ":"Nenhum mercado passou no filtro histórico desta data. "+(failed.length?failed.length+" consulta(s) falharam ou excederam o tempo. ":""))+'Nenhuma entrada validada.</div>'}
+ if(!studied.length){box.innerHTML='<div class="empty">'+preStudyEmptyMessage(games)+'Nenhuma entrada validada.</div>'}
  else{
   box.innerHTML=studied.slice(0,3).map(({g,findings})=>{
    const l=lineupCheckCache.get(preKey(g)),roster=l&&!l.error&&!l.duplicate&&l.home===11&&l.away===11;
@@ -703,8 +716,7 @@ function studyPriority(f){return f.name==="Mais de 1,5 gols"?4:f.name==="Mais de
  for(const record of studied){const key=preKey(record.g);if(used.has(key))continue;used.add(key);unique.push(record);if(unique.length>=6)break}
  counter.textContent=unique.length?unique.length+" em estudo":"Nenhum pré-sinal";
  if(!unique.length){
-  const pending=preCandidates().filter(g=>!pregameStudyCache.has(preKey(g))).length;
-  list.innerHTML='<div class="empty">'+(pending?"Aguardando histórico de "+pending+" confrontos. ":"Nenhum mercado atingiu o filtro histórico nas partidas analisadas. ")+'Sem entrada confirmada.</div>';
+  list.innerHTML='<div class="empty">'+preStudyEmptyMessage(preCandidates())+'Sem entrada confirmada.</div>';
   return;
  }
  list.innerHTML=unique.map(({g,f})=>'<div class="signalitem"><h3>🟡 ESTUDO PRÉ-JOGO • '+esc(dateTime(g.start))+'</h3><div class="market">'+esc(g.home.name)+' × '+esc(g.away.name)+'</div><div class="facts"><b>'+esc(f.name)+'</b> · '+esc(g.home.name)+' '+f.home+'/5 · '+esc(g.away.name)+' '+f.away+'/5</div><p>Amostra histórica curta. Escalações e cotação ainda não verificadas.</p><button class="sigbutton" data-study="'+esc(preKey(g))+'">Ver análise</button></div>').join("");
