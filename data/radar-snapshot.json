@@ -4,365 +4,12 @@
     "leagues": 31,
     "requests": 124,
     "failed": 16,
-    "future_games": 53
+    "future_games": 71
   },
-  "generated_at_utc": "2026-12-06T02:49:41.290878+00:00",
+  "generated_at_utc": "2026-12-06T03:53:34.734371+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
-    {
-      "id": "401877513",
-      "league": "jpn.1",
-      "start": "2026-12-05T05:00Z",
-      "home": "Tokyo Verdy 1969",
-      "away": "Kyoto Sanga",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877515",
-      "league": "jpn.1",
-      "start": "2026-12-05T05:00Z",
-      "home": "Urawa Red Diamonds",
-      "away": "Nagoya Grampus",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877520",
-      "league": "jpn.1",
-      "start": "2026-12-05T06:00Z",
-      "home": "Cerezo Osaka",
-      "away": "Mito Hollyhock",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877509",
-      "league": "jpn.1",
-      "start": "2026-12-05T06:00Z",
-      "home": "V-Varen Nagasaki",
-      "away": "Shimizu S-Pulse",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401892130",
-      "league": "aus.1",
-      "start": "2026-12-05T08:40Z",
-      "home": "Western Sydney Wanderers FC",
-      "away": "Perth Glory FC",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401925399",
-      "league": "ind.1",
-      "start": "2026-12-05T11:30Z",
-      "home": "FC GOA",
-      "away": "Mumbai City FC",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879213",
-      "league": "eng.1",
-      "start": "2026-12-05T12:30Z",
-      "home": "Chelsea",
-      "away": "Liverpool",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882780",
-      "league": "esp.1",
-      "start": "2026-12-05T13:00Z",
-      "home": "Racing Santander",
-      "away": "Deportivo",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401874975",
-      "league": "ita.1",
-      "start": "2026-12-05T14:00Z",
-      "home": "Monza",
-      "away": "Como",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401925398",
-      "league": "ind.1",
-      "start": "2026-12-05T14:00Z",
-      "home": "Inter Kashi",
-      "away": "Mohun Bagan Super Giant",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884712",
-      "league": "ger.1",
-      "start": "2026-12-05T14:30Z",
-      "home": "1. FC Union Berlin",
-      "away": "Hamburg SV",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884716",
-      "league": "ger.1",
-      "start": "2026-12-05T14:30Z",
-      "home": "Bayer Leverkusen",
-      "away": "Borussia Mönchengladbach",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884713",
-      "league": "ger.1",
-      "start": "2026-12-05T14:30Z",
-      "home": "FC Augsburg",
-      "away": "FC Cologne",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884717",
-      "league": "ger.1",
-      "start": "2026-12-05T14:30Z",
-      "home": "RB Leipzig",
-      "away": "Mainz",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884715",
-      "league": "ger.1",
-      "start": "2026-12-05T14:30Z",
-      "home": "SC Freiburg",
-      "away": "TSG Hoffenheim",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879216",
-      "league": "eng.1",
-      "start": "2026-12-05T15:00Z",
-      "home": "AFC Bournemouth",
-      "away": "Hull City",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879215",
-      "league": "eng.1",
-      "start": "2026-12-05T15:00Z",
-      "home": "Aston Villa",
-      "away": "Crystal Palace",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879211",
-      "league": "eng.1",
-      "start": "2026-12-05T15:00Z",
-      "home": "Leeds United",
-      "away": "Ipswich Town",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882779",
-      "league": "esp.1",
-      "start": "2026-12-05T15:15Z",
-      "home": "Rayo Vallecano",
-      "away": "Levante",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876384",
-      "league": "fra.1",
-      "start": "2026-12-05T16:15Z",
-      "home": "Lille",
-      "away": "AJ Auxerre",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879210",
-      "league": "eng.1",
-      "start": "2026-12-05T16:35Z",
-      "home": "Manchester United",
-      "away": "Coventry City",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401875023",
-      "league": "ita.1",
-      "start": "2026-12-05T17:00Z",
-      "home": "Frosinone",
-      "away": "Internazionale",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401878747",
-      "league": "eng.1",
-      "start": "2026-12-05T17:30Z",
-      "home": "Nottingham Forest",
-      "away": "Brighton & Hove Albion",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882777",
-      "league": "esp.1",
-      "start": "2026-12-05T17:30Z",
-      "home": "Villarreal",
-      "away": "Real Sociedad",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884714",
-      "league": "ger.1",
-      "start": "2026-12-05T17:30Z",
-      "home": "Eintracht Frankfurt",
-      "away": "Werder Bremen",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401874788",
-      "league": "ita.1",
-      "start": "2026-12-05T19:45Z",
-      "home": "Napoli",
-      "away": "Lecce",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876382",
-      "league": "fra.1",
-      "start": "2026-12-05T19:45Z",
-      "home": "AS Monaco",
-      "away": "Angers",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876385",
-      "league": "fra.1",
-      "start": "2026-12-05T19:45Z",
-      "home": "Lens",
-      "away": "Le Havre AC",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876381",
-      "league": "fra.1",
-      "start": "2026-12-05T19:45Z",
-      "home": "Paris FC",
-      "away": "Le Mans",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876379",
-      "league": "fra.1",
-      "start": "2026-12-05T19:45Z",
-      "home": "Strasbourg",
-      "away": "Lorient",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879214",
-      "league": "eng.1",
-      "start": "2026-12-05T20:00Z",
-      "home": "Brentford",
-      "away": "Manchester City",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882783",
-      "league": "esp.1",
-      "start": "2026-12-05T20:00Z",
-      "home": "Barcelona",
-      "away": "Celta Vigo",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401937601",
-      "league": "usa.1",
-      "start": "2026-12-06T00:30Z",
-      "home": "New England Revolution",
-      "away": "Columbus Crew",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401892131",
-      "league": "aus.1",
-      "start": "2026-12-06T02:00Z",
-      "home": "Wellington Phoenix",
-      "away": "Adelaide United FC",
-      "state": "in",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401931985",
-      "league": "mex.1",
-      "start": "2026-12-06T03:00Z",
-      "home": "Cruz Azul",
-      "away": "Toluca",
-      "state": "pre",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "em estudo",
-      "minutes_to_start": 10,
-      "validation_deadline": "2026-12-06T02:40:00+00:00",
-      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
-    },
     {
       "id": "401877510",
       "league": "jpn.1",
@@ -372,7 +19,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 130,
+      "minutes_to_start": 66,
       "validation_deadline": "2026-12-06T04:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -385,7 +32,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 190,
+      "minutes_to_start": 126,
       "validation_deadline": "2026-12-06T05:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -398,7 +45,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 190,
+      "minutes_to_start": 126,
       "validation_deadline": "2026-12-06T05:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -411,7 +58,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 250,
+      "minutes_to_start": 186,
       "validation_deadline": "2026-12-06T06:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -424,7 +71,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 250,
+      "minutes_to_start": 186,
       "validation_deadline": "2026-12-06T06:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -437,7 +84,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 520,
+      "minutes_to_start": 456,
       "validation_deadline": "2026-12-06T11:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -450,7 +97,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 520,
+      "minutes_to_start": 456,
       "validation_deadline": "2026-12-06T11:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -463,7 +110,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 610,
+      "minutes_to_start": 546,
       "validation_deadline": "2026-12-06T12:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -476,7 +123,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 670,
+      "minutes_to_start": 606,
       "validation_deadline": "2026-12-06T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -489,7 +136,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 670,
+      "minutes_to_start": 606,
       "validation_deadline": "2026-12-06T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -502,7 +149,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 670,
+      "minutes_to_start": 606,
       "validation_deadline": "2026-12-06T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -515,7 +162,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 670,
+      "minutes_to_start": 606,
       "validation_deadline": "2026-12-06T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -528,7 +175,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 670,
+      "minutes_to_start": 606,
       "validation_deadline": "2026-12-06T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -541,7 +188,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 700,
+      "minutes_to_start": 636,
       "validation_deadline": "2026-12-06T14:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -554,7 +201,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 745,
+      "minutes_to_start": 681,
       "validation_deadline": "2026-12-06T14:55:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -567,7 +214,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 805,
+      "minutes_to_start": 741,
       "validation_deadline": "2026-12-06T15:55:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -580,7 +227,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 820,
+      "minutes_to_start": 756,
       "validation_deadline": "2026-12-06T16:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -593,7 +240,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 820,
+      "minutes_to_start": 756,
       "validation_deadline": "2026-12-06T16:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -606,7 +253,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 850,
+      "minutes_to_start": 786,
       "validation_deadline": "2026-12-06T16:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -619,7 +266,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 850,
+      "minutes_to_start": 786,
       "validation_deadline": "2026-12-06T16:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -632,7 +279,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 880,
+      "minutes_to_start": 816,
       "validation_deadline": "2026-12-06T17:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -645,7 +292,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1015,
+      "minutes_to_start": 951,
       "validation_deadline": "2026-12-06T19:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -658,7 +305,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1015,
+      "minutes_to_start": 951,
       "validation_deadline": "2026-12-06T19:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -671,7 +318,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1030,
+      "minutes_to_start": 966,
       "validation_deadline": "2026-12-06T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -684,21 +331,8 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1060,
+      "minutes_to_start": 996,
       "validation_deadline": "2026-12-06T20:10:00+00:00",
-      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
-    },
-    {
-      "id": "401937453",
-      "league": "arg.1",
-      "start": "2026-12-06T22:00Z",
-      "home": "River Plate",
-      "away": "Independiente",
-      "state": "pre",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "em estudo",
-      "minutes_to_start": 1150,
-      "validation_deadline": "2026-12-06T21:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
     {
@@ -710,7 +344,20 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1150,
+      "minutes_to_start": 1086,
+      "validation_deadline": "2026-12-06T21:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401937453",
+      "league": "arg.1",
+      "start": "2026-12-06T22:00Z",
+      "home": "River Plate",
+      "away": "Independiente",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 1086,
       "validation_deadline": "2026-12-06T21:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -723,7 +370,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1240,
+      "minutes_to_start": 1176,
       "validation_deadline": "2026-12-06T23:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -736,7 +383,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1330,
+      "minutes_to_start": 1266,
       "validation_deadline": "2026-12-07T00:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -749,7 +396,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1397,
+      "minutes_to_start": 1333,
       "validation_deadline": "2026-12-07T01:47:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -762,7 +409,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2095,
+      "minutes_to_start": 2031,
       "validation_deadline": "2026-12-07T13:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -775,7 +422,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2230,
+      "minutes_to_start": 2166,
       "validation_deadline": "2026-12-07T15:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -788,7 +435,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2230,
+      "minutes_to_start": 2166,
       "validation_deadline": "2026-12-07T15:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -801,7 +448,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2320,
+      "minutes_to_start": 2256,
       "validation_deadline": "2026-12-07T17:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -814,7 +461,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2365,
+      "minutes_to_start": 2301,
       "validation_deadline": "2026-12-07T17:55:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -827,7 +474,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2365,
+      "minutes_to_start": 2301,
       "validation_deadline": "2026-12-07T17:55:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -840,7 +487,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2365,
+      "minutes_to_start": 2301,
       "validation_deadline": "2026-12-07T17:55:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -853,7 +500,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2455,
+      "minutes_to_start": 2391,
       "validation_deadline": "2026-12-07T19:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -866,7 +513,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2470,
+      "minutes_to_start": 2406,
       "validation_deadline": "2026-12-07T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -879,7 +526,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3670,
+      "minutes_to_start": 3606,
       "validation_deadline": "2026-12-08T15:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -892,7 +539,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3670,
+      "minutes_to_start": 3606,
       "validation_deadline": "2026-12-08T15:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -905,7 +552,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3670,
+      "minutes_to_start": 3606,
       "validation_deadline": "2026-12-08T15:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -918,7 +565,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3775,
+      "minutes_to_start": 3711,
       "validation_deadline": "2026-12-08T17:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -931,7 +578,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3775,
+      "minutes_to_start": 3711,
       "validation_deadline": "2026-12-08T17:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -944,7 +591,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3805,
+      "minutes_to_start": 3741,
       "validation_deadline": "2026-12-08T17:55:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -957,7 +604,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -970,7 +617,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -983,7 +630,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -996,7 +643,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -1009,7 +656,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -1022,7 +669,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -1035,40 +682,277 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3910,
+      "minutes_to_start": 3846,
       "validation_deadline": "2026-12-08T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401925395",
+      "league": "ind.1",
+      "start": "2026-12-09T11:30Z",
+      "home": "Odisha FC",
+      "away": "FC GOA",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4776,
+      "validation_deadline": "2026-12-09T11:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912688",
+      "league": "afc.cup",
+      "start": "2026-12-09T13:45Z",
+      "home": "Arkadag FK",
+      "away": "Al Jazira Club",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4911,
+      "validation_deadline": "2026-12-09T13:25:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912729",
+      "league": "afc.cup",
+      "start": "2026-12-09T13:45Z",
+      "home": "Gol Gohar Sirjan FC",
+      "away": "Al-Muharraq SC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4911,
+      "validation_deadline": "2026-12-09T13:25:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401925394",
+      "league": "ind.1",
+      "start": "2026-12-09T14:00Z",
+      "home": "Mohun Bagan Super Giant",
+      "away": "Bengaluru FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4926,
+      "validation_deadline": "2026-12-09T13:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912686",
+      "league": "afc.cup",
+      "start": "2026-12-09T16:00Z",
+      "home": "Al Wahda FC",
+      "away": "FC Nasaf",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5046,
+      "validation_deadline": "2026-12-09T15:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912687",
+      "league": "afc.cup",
+      "start": "2026-12-09T16:00Z",
+      "home": "Al-Khaldiya SC",
+      "away": "Kuwait SC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5046,
+      "validation_deadline": "2026-12-09T15:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912685",
+      "league": "afc.cup",
+      "start": "2026-12-09T16:00Z",
+      "home": "Al-Nahda Club",
+      "away": "Al-Faisaly SC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5046,
+      "validation_deadline": "2026-12-09T15:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401912684",
+      "league": "afc.cup",
+      "start": "2026-12-09T16:00Z",
+      "home": "Al-Rayyan SC",
+      "away": "Al Taawoun",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5046,
+      "validation_deadline": "2026-12-09T15:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915283",
+      "league": "uefa.champions",
+      "start": "2026-12-09T17:45Z",
+      "home": "Real Betis",
+      "away": "Como",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5151,
+      "validation_deadline": "2026-12-09T17:25:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915282",
+      "league": "uefa.champions",
+      "start": "2026-12-09T17:45Z",
+      "home": "Slovan Bratislava",
+      "away": "Shakhtar Donetsk",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5151,
+      "validation_deadline": "2026-12-09T17:25:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401882849",
+      "league": "esp.1",
+      "start": "2026-12-09T19:00Z",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5226,
+      "validation_deadline": "2026-12-09T18:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915367",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915368",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "Borussia Dortmund",
+      "away": "Internazionale",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915281",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "LASK Linz",
+      "away": "Fenerbahce",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915370",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "Lens",
+      "away": "Bodo/Glimt",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915369",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915366",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "PSV Eindhoven",
+      "away": "Atlético Madrid",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401915365",
+      "league": "uefa.champions",
+      "start": "2026-12-09T20:00Z",
+      "home": "VfB Stuttgart",
+      "away": "Lille",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5286,
+      "validation_deadline": "2026-12-09T19:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401936213",
+      "league": "fifa.friendly",
+      "start": "2026-12-09T23:00Z",
+      "home": "Peru",
+      "away": "Panama",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 5466,
+      "validation_deadline": "2026-12-09T22:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     }
   ],
   "failed_requests": [
     {
       "league": "kor.1",
-      "date": "20261205",
-      "error": "HTTPError"
-    },
-    {
-      "league": "kor.1",
       "date": "20261206",
       "error": "HTTPError"
     },
     {
       "league": "kor.1",
+      "date": "20261208",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
       "date": "20261207",
       "error": "HTTPError"
     },
     {
       "league": "kor.1",
-      "date": "20261208",
-      "error": "HTTPError"
-    },
-    {
-      "league": "mas.1",
-      "date": "20261207",
-      "error": "HTTPError"
-    },
-    {
-      "league": "mas.1",
-      "date": "20261205",
+      "date": "20261209",
       "error": "HTTPError"
     },
     {
@@ -1078,12 +962,22 @@
     },
     {
       "league": "mas.1",
+      "date": "20261207",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
+      "date": "20261209",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
       "date": "20261208",
       "error": "HTTPError"
     },
     {
       "league": "vie.1",
-      "date": "20261205",
+      "date": "20261206",
       "error": "HTTPError"
     },
     {
@@ -1098,27 +992,27 @@
     },
     {
       "league": "sau.1",
-      "date": "20261207",
+      "date": "20261206",
       "error": "HTTPError"
     },
     {
       "league": "sau.1",
-      "date": "20261206",
+      "date": "20261207",
       "error": "HTTPError"
     },
     {
       "league": "vie.1",
-      "date": "20261206",
+      "date": "20261209",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261209",
       "error": "HTTPError"
     },
     {
       "league": "sau.1",
       "date": "20261208",
-      "error": "HTTPError"
-    },
-    {
-      "league": "sau.1",
-      "date": "20261205",
       "error": "HTTPError"
     }
   ],
