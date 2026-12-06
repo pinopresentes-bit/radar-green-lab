@@ -38,7 +38,9 @@ async function checkSnapshot(){
   const time=new Date(data.generated_at_utc),age=Date.now()-time.getTime();
   const fresh=Number.isFinite(age)&&age>=0&&age<90*60000;
   el("auditStatus").textContent=fresh?"Coleta recente":"Coleta atrasada";
-  el("auditInfo").textContent="Última coleta: "+time.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" (Brasília) · "+(data.games?.length||0)+" partidas · "+(data.failed_requests?.length||0)+" falhas. Fonte ESPN não oficial. Sem odds verificadas e sem confirmação oficial dos titulares.";
+  const failed=(d)=>Number.isInteger(d.coverage?.failed)&&d.coverage.failed>=0?d.coverage.failed:Array.isArray(d.failed_requests)?d.failed_requests.length:null;
+  const failureCount=failed(data);
+  el("auditInfo").textContent="Última coleta: "+time.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" (Brasília) · "+(data.games?.length||0)+" partidas · "+(failureCount===null?"falhas não informadas":failureCount+" falhas")+". Fonte ESPN não oficial. Sem odds verificadas e sem confirmação oficial dos titulares.";
  }catch{el("auditStatus").textContent="Fonte indisponível";el("auditInfo").textContent="Não foi possível consultar o snapshot automático. O radar principal continua independente."}
 }
 render();checkSnapshot();setInterval(()=>{if(!document.hidden)checkSnapshot()},300000);
