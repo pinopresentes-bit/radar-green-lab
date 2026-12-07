@@ -95,6 +95,7 @@ function render(){
  const both=hMarket(h,a,x=>x.btts,3,"Ambas marcam: SIM");
  const hg=d?.hFirstGoals||[],ag=d?.aFirstGoals||[];
  const firstGoal=hMarket(hg,ag,x=>x.firstGoals>0,4,"Gol no 1º tempo (+0,5)");
+ const extraGoals=[["Gols FT +0,5",hMarket(h,a,x=>x.total>=1,4,"Mais de 0,5 gol")],["Gols HT +1,5",hMarket(hg,ag,x=>x.firstGoals>=2,4,"Mais de 1,5 gols HT")],["Gols HT +2,5",hMarket(hg,ag,x=>x.firstGoals>=3,4,"Mais de 2,5 gols HT")]];
  const bothNo=hMarket(h,a,x=>!x.btts,3,"Ambas marcam: NÃO");
  // BTTS SIM/NÃO são alternativas excludentes: não destacar ambas como sinais simultâneos.
  const bttsConflict=both.ok&&bothNo.ok;
@@ -118,7 +119,7 @@ function render(){
    p?p[kind].hits+"/"+p[kind].n+" jogos com pelo menos 1 "+(kind==="shot"?"chute no alvo":kind==="goal"?"gol":"assistência")+"; "+p[kind].total+" no total da amostra. Frequência observada, não garantia. Jogador listado pela ESPN; escalação oficial e odd ainda exigem conferência.":
    r?.home?.starters?.length===11&&r?.away?.starters?.length===11?"A ESPN listou 11 jogadores de cada lado, mas não há 5+ fichas individuais com estatística suficiente para este mercado. Escalação ESPN não é confirmação oficial.":"A ESPN ainda não listou 11 titulares de cada lado, ou não há histórico individual verificável de 5+ jogos. Conferir fonte oficial; o app não importa escalações das notificações.",!!p);
  };
- const has=one.ok||two.ok||both.ok||bothNo.ok||under.ok||firstGoal.ok||!!ct||!!cf||["goal","shot","assist"].some(kind=>!!pickPlayer(d,r,kind));
+ const has=extraGoals.some(([,m])=>m.ok)||one.ok||two.ok||both.ok||bothNo.ok||under.ok||firstGoal.ok||!!ct||!!cf||["goal","shot","assist"].some(kind=>!!pickPlayer(d,r,kind));
  const options=[
   {ok:one.ok,market:"Mais de 1,5 gols",detail:one.explain},
   {ok:firstGoal.ok,market:"Gol no 1º tempo (+0,5)",detail:firstGoal.explain},
@@ -132,11 +133,12 @@ function render(){
  const selected=options[0]||null;
  const coverage=d?.done?'<div class="am-warning">📚 Cobertura de dados: histórico de gols '+esc(h.length)+' jogos (mandante) e '+esc(a.length)+' jogos (visitante); escanteios totais '+esc(d.hCorners?.length||0)+' e '+esc(d.aCorners?.length||0)+'; escanteios 1º tempo com registros verificáveis '+esc(d.hHalves?.length||0)+' e '+esc(d.aHalves?.length||0)+'. Quando não houver cobertura por período, nenhum sinal de 1º tempo será calculado. Estatísticas ausentes não são zero. Fonte: registros ESPN; conferir em fonte oficial.</div>':'';
  const review=selected?'<div class="am-warning"><strong>🟡 ESTUDO PRELIMINAR</strong><br>'+esc(selected.market)+'<br>'+esc(selected.detail)+'<br>Próximo passo: conferir titulares oficiais e odd atual na casa. Histórico de 5 jogos não comprova vantagem; sem cotação verificada, não há avaliação de valor.</div>':'';
- status.textContent=d?.done?"11 mercados estudados · 0 sinais validados":"Consultando 11 mercados";
+ status.textContent=d?.done?"14 mercados estudados · 0 sinais validados":"Consultando 14 mercados";
  out.innerHTML='<div class="am-card"><small>📅 '+esc(dateTime(g.start))+' · '+esc(g.label)+'</small><h3>'+esc(g.home.name)+' × '+esc(g.away.name)+'</h3>'+
  '<div class="am-warning">⏱️ Partida e horário obtidos da agenda consultada. Confirme a programação e os titulares na fonte oficial antes de qualquer decisão. A ESPN não confirma escalação oficial. Estudos históricos não são sinais validados.</div>'+ 
   '<div class="am-warning">'+(has?"🟡 Mercados em observação estatística. Nenhuma aposta está validada.":(d?.done?(h.length>=5&&a.length>=5?"⚪ Nenhuma linha atingiu o critério de estudo.":"⚪ Histórico insuficiente para indicar uma linha."):"⏳ Conferindo as fichas das partidas."))+'</div>'+
  review+coverage+'<div class="am-rows">'+
+ extraGoals.map(([label,m])=>toRow(label,m.value,m.explain,m.ok)).join("")+
  toRow("⚽ Gols: 1,5",one.value,one.explain,one.ok)+
  toRow("⚽ Gols: 2,5",two.value,two.explain,two.ok)+
  toRow("⏱️ Gol no 1º tempo: +0,5",firstGoal.value,firstGoal.explain,firstGoal.ok)+
