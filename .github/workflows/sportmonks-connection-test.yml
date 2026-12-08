@@ -77,6 +77,24 @@ jobs:
                       print("Statistic metadata HTTP status:", tid, e.code)
                   except Exception:
                       print("Statistic metadata unavailable:", tid)
+              valid = 0
+              missing = 0
+              invalid = 0
+              for f in fixtures:
+                  corners = [s for s in (f.get("statistics") or []) if s.get("type_id") == 34]
+                  if not corners:
+                      missing += 1
+                      continue
+                  values = [s.get("data", {}).get("value") if isinstance(s.get("data"), dict) else None for s in corners]
+                  teams = [s.get("participant_id") for s in corners]
+                  locations = {s.get("location") for s in corners}
+                  if len(corners) != 2 or None in teams or len(set(teams)) != 2 or locations != {"home", "away"} or not all(type(v) is int and v >= 0 for v in values):
+                      invalid += 1
+                      continue
+                  valid += 1
+                  print("Validated corner total structure:", f.get("id"), [(s.get("location"), s.get("data", {}).get("value")) for s in corners])
+              print("Corner total audit:", {"valid": valid, "missing": missing, "invalid": invalid})
+              print("Corner period and minute coverage remains unverified")
               print("No corner coverage inferred from these counts.")
           except urllib.error.HTTPError as e:
               raise SystemExit("Fixture endpoint HTTP status: " + str(e.code)) from None
