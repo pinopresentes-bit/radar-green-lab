@@ -154,5 +154,16 @@ jobs:
                   except Exception:
                       counts[include + ":request_or_schema_error"] += 1
           print("Period and timeline probe:", len(sample), dict(counts))
+          # Resolve timeline types before interpreting any minute as a corner.
+          for tid in (126, 132791, 132792, 1514, 48995, 569, 570):
+              req = urllib.request.Request(f"https://api.sportmonks.com/v3/core/types/{tid}", headers={"Authorization": token, "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=5) as response:
+                      t = json.load(response).get("data", {})
+                  print("Timeline type metadata:", tid, t.get("name"), t.get("developer_name"))
+              except urllib.error.HTTPError as e:
+                  print("Timeline metadata HTTP:", tid, e.code)
+              except Exception:
+                  print("Timeline metadata unavailable:", tid)
           print("First ten minutes not validated by this probe.")
           PY
