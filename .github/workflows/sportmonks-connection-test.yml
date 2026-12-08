@@ -46,6 +46,25 @@ jobs:
               for key in ("events", "statistics", "periods"):
                   print(key, "nonempty lists:", sum(isinstance(f.get(key), list) and bool(f[key]) for f in fixtures))
               print("Event type IDs:", sorted({str(e.get("type_id")) for f in fixtures for e in (f.get("events") or []) if isinstance(e, dict)}))
+              from collections import Counter
+              for key in ("events", "statistics", "periods"):
+                  rows = [e for f in fixtures for e in (f.get(key) or []) if isinstance(e, dict)]
+                  print(key, "type frequencies:", dict(Counter(str(e.get("type_id")) for e in rows)))
+                  print(key, "field names:", sorted({k for e in rows for k in e}))
+              print("Fixture state frequencies:", dict(Counter(str(f.get("state_id")) for f in fixtures)))
+              # Resolve observed type IDs through the provider's core metadata endpoint.
+              ids = {e.get("type_id") for f in fixtures for key in ("events", "statistics", "periods") for e in (f.get(key) or []) if isinstance(e, dict) and isinstance(e.get("type_id"), int)}
+              req = urllib.request.Request("https://api.sportmonks.com/v3/core/types", headers={"Authorization": token, "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      types = json.load(response).get("data", [])
+                  for t in types:
+                      if isinstance(t, dict) and t.get("id") in ids:
+                          print("Observed type metadata:", t.get("id"), t.get("name"), t.get("developer_name"))
+              except urllib.error.HTTPError as e:
+                  print("Type metadata HTTP status:", e.code)
+              except Exception:
+                  print("Type metadata unavailable")
               print("No corner coverage inferred from these counts.")
           except urllib.error.HTTPError as e:
               raise SystemExit("Fixture endpoint HTTP status: " + str(e.code)) from None
