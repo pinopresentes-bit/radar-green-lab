@@ -144,6 +144,28 @@ for (league, event), game in list(candidates.items())[:60]:
                 corners = corner_events(feed)
                 if not corners or len(corners) != entry["total"]:
                     continue
+                # Require distinct event IDs and reconcile each team, not only the sum.
+                ids = [str(p.get("id") or "").strip() for p in corners]
+                if not all(ids) or len(set(ids)) != len(ids):
+                    continue
+                expected = {t["teamId"]: t["corners"] for t in team_totals if t["teamId"]}
+                if len(expected) != 2:
+                    continue
+                actual = dict.fromkeys(expected, 0)
+                for p in corners:
+                    team = p.get("team") or {}
+                    team_id = str(team.get("id") or "") if isinstance(team, dict) else ""
+                    if team_id not in actual:
+                        break
+                    actual[team_id] += 1
+                else:
+                    if actual == expected:
+                        # Only a complete, reconciled feed may reach period validation.
+                        pass
+                    else:
+                        continue
+                if actual != expected:
+                    continue
                 periods = [event_period(p) for p in corners]
                 if all(n in (1, 2) for n in periods):
                     entry["firstHalf"] = periods.count(1)
