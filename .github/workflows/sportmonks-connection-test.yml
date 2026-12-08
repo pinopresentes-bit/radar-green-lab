@@ -9,7 +9,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
       - name: Verify authentication without exposing token
         env:
@@ -65,6 +65,18 @@ jobs:
                   print("Type metadata HTTP status:", e.code)
               except Exception:
                   print("Type metadata unavailable")
+              # Query each observed statistic type directly, avoiding metadata pagination.
+              stat_ids = sorted({s.get("type_id") for f in fixtures for s in (f.get("statistics") or []) if isinstance(s, dict) and isinstance(s.get("type_id"), int)})
+              for tid in stat_ids:
+                  req = urllib.request.Request(f"https://api.sportmonks.com/v3/core/types/{tid}", headers={"Authorization": token, "Accept": "application/json"})
+                  try:
+                      with urllib.request.urlopen(req, timeout=5) as response:
+                          t = json.load(response).get("data", {})
+                      print("Statistic metadata:", tid, t.get("name"), t.get("developer_name"))
+                  except urllib.error.HTTPError as e:
+                      print("Statistic metadata HTTP status:", tid, e.code)
+                  except Exception:
+                      print("Statistic metadata unavailable:", tid)
               print("No corner coverage inferred from these counts.")
           except urllib.error.HTTPError as e:
               raise SystemExit("Fixture endpoint HTTP status: " + str(e.code)) from None
