@@ -159,17 +159,26 @@ for (league, event), game in list(candidates.items())[:60]:
                         break
                     actual[team_id] += 1
                 else:
-                    if actual == expected:
-                        # Only a complete, reconciled feed may reach period validation.
-                        pass
-                    else:
-                        continue
+                    team_id = None
+                if team_id is not None:
+                    continue
                 if actual != expected:
                     continue
                 periods = [event_period(p) for p in corners]
                 if all(n in (1, 2) for n in periods):
                     entry["firstHalf"] = periods.count(1)
                     entry["secondHalf"] = periods.count(2)
+                    # ESPN clock display is elapsed match time; reject ambiguous formats.
+                    clocks = [p.get("clock") for p in corners]
+                    seconds = []
+                    for clock in clocks:
+                        value = clock.get("value") if isinstance(clock, dict) else None
+                        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 7200:
+                            seconds = []
+                            break
+                        seconds.append(value)
+                    if len(seconds) == len(corners) and all((n == 1 and t < 3600) or (n == 2 and t >= 2700) for n, t in zip(periods, seconds)):
+                        entry["first10"] = sum(n == 1 and t < 600 for n, t in zip(periods, seconds))
                     entry["status"] = "periods_verified"
                     report["periodCornersVerified"] += 1
                     break
