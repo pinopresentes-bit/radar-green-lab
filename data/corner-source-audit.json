@@ -1,18 +1,12 @@
 {
-  "checkedAt": "2026-12-09T00:46:14.378025+00:00",
+  "checkedAt": "2026-12-09T02:10:50.477365+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 60,
   "totalCornersAvailable": 60,
   "periodCornersVerified": 0,
   "scheduledSkipped": 9,
   "historicalGamesFound": 60,
-  "errors": [
-    {
-      "league": "ita.1",
-      "date": "20261203",
-      "error": "URLError"
-    }
-  ],
+  "errors": [],
   "matches": [
     {
       "id": "401882778",
