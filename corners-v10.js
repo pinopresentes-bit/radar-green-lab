@@ -143,7 +143,7 @@
   set("most",quality,game.home.name+" liderou em cantos "+H.filter(x=>x.own>x.opponent).length+"/"+H.length+" jogos; "+game.away.name+" liderou "+A.filter(x=>x.own>x.opponent).length+"/"+A.length+". Empates não contam como liderança.");
   const ht=H.filter(r=>Number.isInteger(r.ten)),at=A.filter(r=>Number.isInteger(r.ten));
   const tenReady=ht.length>=5&&at.length>=5;
-  set("ten",tenReady?"Estudo histórico — NÃO VALIDADO":!ht.length||!at.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO",game.home.name+" "+ht.length+"/5; "+game.away.name+" "+at.length+"/5 jogos com relógio verificável. "+(tenReady?study(game.home.name,ht,"ten",[0.5,1.5,2.5])+". "+study(game.away.name,at,"ten",[0.5,1.5,2.5])+". Frequências, não previsões.":"Sem estimar minutos a partir dos totais."));
+  set("ten",tenReady?"Estudo histórico — NÃO VALIDADO":!ht.length||!at.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO",game.home.name+" "+ht.length+"/"+h.checked+"; "+game.away.name+" "+at.length+"/"+a.checked+" jogos com relógio verificável (mínimo de 5 por equipe). "+(tenReady?study(game.home.name,ht,"ten",[0.5,1.5,2.5])+". "+study(game.away.name,at,"ten",[0.5,1.5,2.5])+". Frequências, não previsões.":"Sem estimar minutos a partir dos totais."));
   for(const field of ["first","second"]){
    const home=H.filter(r=>Number.isInteger(r[field])),away=A.filter(r=>Number.isInteger(r[field]));
    const state=home.length>=5&&away.length>=5?"Eventos conferidos":!home.length||!away.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO";
