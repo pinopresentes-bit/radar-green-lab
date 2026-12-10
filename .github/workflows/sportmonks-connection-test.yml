@@ -165,5 +165,51 @@ jobs:
                   print("Timeline metadata HTTP:", tid, e.code)
               except Exception:
                   print("Timeline metadata unavailable:", tid)
-          print("First ten minutes not validated by this probe.")
+          # Validate actual corner timeline rows against fixture totals and both period totals.
+          timeline_audit = Counter()
+          for f in sample:
+              req = urllib.request.Request(f"https://api.sportmonks.com/v3/football/fixtures/{f['id']}?include=timeline", headers={"Authorization": token, "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=8) as response:
+                      match = json.load(response).get("data", {})
+                  rows = match.get("timeline") if isinstance(match, dict) and match.get("id") == f["id"] else None
+                  if not isinstance(rows, list):
+                      timeline_audit["missing_timeline"] += 1
+                      continue
+                  corners = [e for e in rows if isinstance(e, dict) and e.get("type_id") == 126]
+                  if not corners:
+                      timeline_audit["no_corner_events"] += 1
+                      continue
+                  ids = [e.get("id") for e in corners]
+                  if any(type(x) is not int for x in ids) or len(set(ids)) != len(ids):
+                      timeline_audit["invalid_or_duplicate_ids"] += 1
+                      continue
+                  if any(type(e.get("participant_id")) is not int or e.get("period_id") not in (1, 2) or type(e.get("minute")) is not int for e in corners):
+                      timeline_audit["missing_team_period_or_minute"] += 1
+                      continue
+                  total_map = corner_map(f.get("statistics"))
+                  period_rows = match.get("periods") or []
+                  period_map = {p.get("type_id"): corner_map(p.get("statistics")) for p in period_rows if isinstance(p, dict)}
+                  event_map = {team: {1: 0, 2: 0} for team in (total_map or {})}
+                  valid = total_map is not None and set(period_map) == {1, 2} and all(period_map.get(p) is not None for p in (1, 2))
+                  for e in corners:
+                      team = e["participant_id"]
+                      if team not in event_map:
+                          valid = False
+                          break
+                      event_map[team][e["period_id"]] += 1
+                  if not valid or any(event_map[t][1] + event_map[t][2] != total_map[t] or event_map[t][1] != period_map[1][t] or event_map[t][2] != period_map[2][t] for t in total_map):
+                      timeline_audit["reconciliation_mismatch"] += 1
+                      continue
+                  timeline_audit["fully_reconciled_fixtures"] += 1
+                  timeline_audit["unique_corner_events"] += len(corners)
+                  # Integer minute 10 is deliberately excluded: the feed has no seconds field.
+                  timeline_audit["corner_events_before_minute_10"] += sum(e["period_id"] == 1 and e["minute"] < 10 for e in corners)
+                  timeline_audit["minute_10_ambiguous_excluded"] += sum(e["period_id"] == 1 and e["minute"] == 10 for e in corners)
+              except urllib.error.HTTPError as e:
+                  timeline_audit["timeline_http_" + str(e.code)] += 1
+              except Exception:
+                  timeline_audit["timeline_request_or_schema_error"] += 1
+          print("Verified corner timeline audit:", dict(timeline_audit))
+          print("Minute 10 is excluded from <10:00 until source provides second-level event time.")
           PY
