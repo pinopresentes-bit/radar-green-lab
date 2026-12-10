@@ -198,7 +198,7 @@ jobs:
                       "event_period_ids": dict(direct_ids),
                       "event_detailed_period_ids": dict(detailed_ids),
                       "resolved_periods": dict(Counter(str(resolved) for resolved in (
-                          e.get("period_id") if e.get("period_id") in (1, 2) else detail_to_period.get(e.get("detailed_period_id"))
+                          e.get("period_id") if e.get("period_id") in (1, 2) else period_type_by_id.get(e.get("period_id")) if period_type_by_id.get(e.get("period_id")) in (1, 2) else period_type_by_id.get(e.get("detailed_period_id"))
                           for e in corners)))
                   })
                   def resolved_period(event):
