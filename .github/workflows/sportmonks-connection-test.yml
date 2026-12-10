@@ -184,8 +184,19 @@ jobs:
                   if any(type(x) is not int for x in ids) or len(set(ids)) != len(ids):
                       timeline_audit["invalid_or_duplicate_ids"] += 1
                       continue
-                  if any(type(e.get("participant_id")) is not int or e.get("period_id") not in (1, 2) or type(e.get("minute")) is not int for e in corners):
-                      timeline_audit["missing_team_period_or_minute"] += 1
+                  missing = Counter()
+                  for e in corners:
+                      if type(e.get("participant_id")) is not int:
+                          missing["missing_team"] += 1
+                      if e.get("period_id") not in (1, 2):
+                          missing["missing_period"] += 1
+                      if type(e.get("minute")) is not int:
+                          missing["missing_minute"] += 1
+                  if missing:
+                      timeline_audit["fixtures_with_incomplete_event_fields"] += 1
+                      for field, count in missing.items():
+                          timeline_audit[field] += count
+                      timeline_audit["corner_rows_rejected_for_incomplete_fields"] += len(corners)
                       continue
                   total_map = corner_map(f.get("statistics"))
                   period_rows = match.get("periods") or []
