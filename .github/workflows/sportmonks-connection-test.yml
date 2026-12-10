@@ -185,7 +185,7 @@ jobs:
                       timeline_audit["invalid_or_duplicate_ids"] += 1
                       continue
                   period_rows = match.get("periods") or []
-                  detail_to_period = {p.get("id"): p.get("type_id") for p in period_rows
+                  period_type_by_id = {p.get("id"): p.get("type_id") for p in period_rows
                                       if isinstance(p, dict) and type(p.get("id")) is int
                                       and p.get("type_id") in (1, 2)}
                   # Emit identifier distributions without exposing credentials or raw payloads.
@@ -205,7 +205,15 @@ jobs:
                       direct = event.get("period_id")
                       if direct in (1, 2):
                           return direct
-                      return detail_to_period.get(event.get("detailed_period_id"))
+                      # Sportmonks timeline period_id is the period-row ID (e.g. 7277069),
+                      # not the period type (1=first half, 2=second half).
+                      resolved = period_type_by_id.get(direct)
+                      if resolved in (1, 2):
+                          return resolved
+                      # Keep a guarded fallback for feeds where detailed_period_id itself
+                      # references a period row; never infer from minute alone.
+                      detailed = period_type_by_id.get(event.get("detailed_period_id"))
+                      return detailed if detailed in (1, 2) else None
                   missing = Counter()
                   for e in corners:
                       if type(e.get("participant_id")) is not int:
