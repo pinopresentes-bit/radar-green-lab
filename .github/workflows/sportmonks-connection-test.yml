@@ -188,6 +188,19 @@ jobs:
                   detail_to_period = {p.get("id"): p.get("type_id") for p in period_rows
                                       if isinstance(p, dict) and type(p.get("id")) is int
                                       and p.get("type_id") in (1, 2)}
+                  # Emit identifier distributions without exposing credentials or raw payloads.
+                  timeline_audit["period_row_ids"] += 0
+                  period_row_ids = sorted(p.get("id") for p in period_rows if isinstance(p, dict) and type(p.get("id")) is int)
+                  direct_ids = Counter(str(e.get("period_id")) for e in corners)
+                  detailed_ids = Counter(str(e.get("detailed_period_id")) for e in corners)
+                  print("Corner period identifier diagnostics:", f["id"], {
+                      "period_row_ids": period_row_ids,
+                      "event_period_ids": dict(direct_ids),
+                      "event_detailed_period_ids": dict(detailed_ids),
+                      "resolved_periods": dict(Counter(str(resolved) for resolved in (
+                          e.get("period_id") if e.get("period_id") in (1, 2) else detail_to_period.get(e.get("detailed_period_id"))
+                          for e in corners)))
+                  })
                   def resolved_period(event):
                       direct = event.get("period_id")
                       if direct in (1, 2):
