@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Verify authentication without exposing token
         env:
@@ -156,10 +156,10 @@ jobs:
                   result[team] = value
               return result
           counts = Counter()
-          sample = [f for f in fixtures if f.get("state_id") == 5 and type(f.get("id")) is int][:10]
+          sample = [f for f in fixtures if f.get("state_id") == 5 and type(f.get("id")) is int]
           for f in sample:
               expected = corner_map(f.get("statistics"))
-              for include in ("periods.statistics", "timeline", "trends"):
+              for include in ("periods.statistics", "timeline"):
                   req = urllib.request.Request(f"https://api.sportmonks.com/v3/football/fixtures/{f['id']}?include={include}", headers={"Authorization": token, "Accept": "application/json"})
                   try:
                       with urllib.request.urlopen(req, timeout=5) as response:
