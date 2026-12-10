@@ -1,6 +1,9 @@
 name: Sportmonks connection test
 on:
   workflow_dispatch:
+  schedule:
+    # Coleta diária às 06:17 no horário de Brasília (09:17 UTC).
+    - cron: '17 9 * * *'
   push:
     paths:
       - '.github/workflows/sportmonks-connection-test.yml'
