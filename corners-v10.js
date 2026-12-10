@@ -78,7 +78,7 @@
    if(!total)return null;
    const split=splitCornerPeriods(payload,total.total);
    return {...match,...total,first:split?.first??null,second:split?.second??null,ten:split?.ten??null};
-  })().catch(()=>null).then(row=>{if(row===null||row.first===null||row.second===null||row.ten===null)fetched.delete(key);return row}));
+  })().catch(()=>null).then(row=>{if(row===null)fetched.delete(key);return row}));
   return fetched.get(key);
  }
  async function inspectTeam(game,team){
