@@ -38,7 +38,7 @@ jobs:
           from datetime import date, timedelta
           start = date.today() - timedelta(days=10)
           end = date.today() - timedelta(days=1)
-          url = f"https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}?include=events;statistics;periods;state;participants"
+          url = f"https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}?include=events;statistics;periods.statistics;timeline;state;participants"
           req = urllib.request.Request(url, headers={"Authorization": token, "Accept": "application/json"})
           try:
               fixtures = []
@@ -139,81 +139,22 @@ jobs:
               raise SystemExit("Fixture endpoint HTTP status: " + str(e.code)) from None
           except Exception:
               raise SystemExit("Fixture request failed") from None
-          # Probe documented nested period statistics and independent time-series includes.
-          from collections import Counter
-          def corner_map(rows):
-              if not isinstance(rows, list):
-                  return None
-              selected = [s for s in rows if isinstance(s, dict) and s.get("type_id") == 34]
-              if len(selected) != 2:
-                  return None
-              result = {}
-              for s in selected:
-                  team = s.get("participant_id")
-                  value = s.get("data", {}).get("value") if isinstance(s.get("data"), dict) else None
-                  if type(team) is not int or team in result or type(value) is not int or value < 0:
-                      return None
-                  result[team] = value
-              return result
+          # Nested includes arrive with the paginated fixture response. Avoid one request
+          # per match: that pattern triggered HTTP 429 and biased the sample.
           counts = Counter()
           sample = [f for f in fixtures if f.get("state_id") == 5 and type(f.get("id")) is int]
-          for f in sample:
-              expected = corner_map(f.get("statistics"))
-              for include in ("periods.statistics", "timeline"):
-                  req = urllib.request.Request(f"https://api.sportmonks.com/v3/football/fixtures/{f['id']}?include={include}", headers={"Authorization": token, "Accept": "application/json"})
-                  try:
-                      with urllib.request.urlopen(req, timeout=5) as response:
-                          match = json.load(response).get("data", {})
-                      if not isinstance(match, dict) or match.get("id") != f["id"]:
-                          counts[include + ":invalid_fixture"] += 1
-                          continue
-                      if include == "periods.statistics":
-                          periods = match.get("periods") or []
-                          if len(periods) != 2 or {p.get("type_id") for p in periods} != {1, 2}:
-                              counts["periods:invalid_periods"] += 1
-                              continue
-                          halves = {p["type_id"]: corner_map(p.get("statistics")) for p in periods}
-                          print("Period corner availability:", f["id"], {k: v is not None for k, v in halves.items()})
-                          if expected is None or any(v is None for v in halves.values()):
-                              counts["periods:missing"] += 1
-                          elif all(set(v) == set(expected) for v in halves.values()) and all(halves[1][t] + halves[2][t] == expected[t] for t in expected):
-                              counts["periods:reconciled"] += 1
-                          else:
-                              counts["periods:mismatch"] += 1
-                      else:
-                          rows = match.get(include)
-                          if not isinstance(rows, list) or not rows:
-                              counts[include + ":missing"] += 1
-                              continue
-                          records = [s for s in rows if isinstance(s, dict)]
-                          print("Time-series schema:", include, f["id"], "types:", sorted({str(s.get("type_id")) for s in records}), "fields:", sorted({k for s in records for k in s}))
-                          counts[include + ":nonempty"] += 1
-                  except urllib.error.HTTPError as e:
-                      counts[include + ":HTTP_" + str(e.code)] += 1
-                  except Exception:
-                      counts[include + ":request_or_schema_error"] += 1
-          print("Period and timeline probe:", len(sample), dict(counts))
-          # Resolve timeline types before interpreting any minute as a corner.
-          for tid in (126, 132791, 132792, 1514, 48995, 569, 570):
-              req = urllib.request.Request(f"https://api.sportmonks.com/v3/core/types/{tid}", headers={"Authorization": token, "Accept": "application/json"})
-              try:
-                  with urllib.request.urlopen(req, timeout=5) as response:
-                      t = json.load(response).get("data", {})
-                  print("Timeline type metadata:", tid, t.get("name"), t.get("developer_name"))
-              except urllib.error.HTTPError as e:
-                  print("Timeline metadata HTTP:", tid, e.code)
-              except Exception:
-                  print("Timeline metadata unavailable:", tid)
+          counts["periods:embedded"] = sum(isinstance(f.get("periods"), list) and bool(f["periods"]) for f in sample)
+          counts["timeline:embedded"] = sum(isinstance(f.get("timeline"), list) for f in sample)
+          print("Embedded period and timeline coverage:", len(sample), dict(counts))
+          # Sportmonks timeline event type 126 was independently resolved as CORNER.
           # Validate actual corner timeline rows against fixture totals and both period totals.
           timeline_audit = Counter()
           from collections import defaultdict
           team_history = defaultdict(lambda: {"matches": 0, "for_1h": 0, "against_1h": 0, "for_2h": 0, "against_2h": 0, "for_ft": 0, "against_ft": 0, "for_first10": 0, "against_first10": 0})
           team_names = {}
           for f in sample:
-              req = urllib.request.Request(f"https://api.sportmonks.com/v3/football/fixtures/{f['id']}?include=timeline;periods.statistics", headers={"Authorization": token, "Accept": "application/json"})
               try:
-                  with urllib.request.urlopen(req, timeout=8) as response:
-                      match = json.load(response).get("data", {})
+                  match = f
                   rows = match.get("timeline") if isinstance(match, dict) and match.get("id") == f["id"] else None
                   if not isinstance(rows, list):
                       timeline_audit["missing_timeline"] += 1
