@@ -22,11 +22,28 @@
  if(ids.some(v=>!(typeof v==="string"&&v.trim()!==""||typeof v==="number"&&Number.isFinite(v))))return false;
  return new Set(ids.map(v=>String(v).trim())).size===events.length;
 }
+ function cornerClockClass(raw){
+  const c=String(raw??"").trim().replace(/[’′]/g,"'");
+  const exact=c.match(/^(\d{1,3}):(\d{2})$/);
+  if(exact){const m=Number(exact[1]),s=Number(exact[2]);return s<60?(m*60+s<600?1:0):null;}
+  // Relógios sem segundos: somente minutos inequivocamente antes/depois do limite.
+  // 10' é ambíguo (convenção de minuto do fornecedor).
+  const minute=c.match(/^(\d{1,3})'$/);
+  if(minute){const m=Number(minute[1]);return m<10?1:m>10?0:null;}
+  const added=c.match(/^(\d{1,3})'\s*\+\s*(\d{1,2})'?$/);
+  if(added&&Number(added[1])>=45)return 0;
+  return null;
+ }
  function tenCount(events,parts){
- const clocks=events.map(p=>String(p?.clock?.displayValue??""));
- if(clocks.some((c,i)=>parts[i]===1&&(!/^\d{1,3}:\d{2}$/.test(c)||Number(c.split(":")[1])>=60)))return null;
- return clocks.filter((c,i)=>{if(parts[i]!==1)return false;const [m,s]=c.split(":").map(Number);return m*60+s<600}).length;
-}
+  let total=0;
+  for(let i=0;i<events.length;i++){
+   if(parts[i]!==1)continue;
+   const state=cornerClockClass(events[i]?.clock?.displayValue);
+   if(state===null)return null;
+   total+=state;
+  }
+  return total;
+ }
  function attributedCorners(summary,events,parts,teamId,totals){
   const pools=[summary?.boxscore?.teams,summary?.header?.competitions?.[0]?.competitors,summary?.competitions?.[0]?.competitors];
   const ownId=String(teamId);
