@@ -1,0 +1,25 @@
+name: TotalCorner - completar piloto
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/totalcorner-resume-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: totalcorner-coverage-pilot
+  cancel-in-progress: false
+jobs:
+  resume:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run two remaining TotalCorner pilot matches once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic tests
+        run: node scripts/totalcorner-batch.cjs --self-test
+      - name: Query only two missing matches
+        env:
+          TOTALCORNER_TOKEN: ${{ secrets.TOTALCORNER_TOKEN }}
+        run: node scripts/totalcorner-batch.cjs --resume-pilot
