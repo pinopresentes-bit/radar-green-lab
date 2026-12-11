@@ -227,7 +227,7 @@ jobs:
                           missing["missing_team"] += 1
                       if resolved_period(e) not in (1, 2):
                           missing["missing_period"] += 1
-                      if type(e.get("minute")) is not int:
+                      if type(e.get("minute")) is not int or e["minute"] < 0:
                           missing["missing_minute"] += 1
                   if missing:
                       timeline_audit["fixtures_with_incomplete_event_fields"] += 1
@@ -296,7 +296,7 @@ jobs:
                   recent = dated[:window]
                   for market, lines in market_lines.items():
                       values = [r[2][market] for r in recent if r[2][market] is not None]
-                      print("Historical corner market:", {"team_id": team, "window": window, "market": market, "sample": len(values), "missing": len(recent) - len(values), "status": "missing" if not values else "insufficient" if len(values) < 5 else "historical_only", "hits": {str(line): market_hits(values, line) for line in lines} if values else None})
+                      print("Historical corner market:", {"team_id": team, "window": window, "market": market, "sample": len(values), "missing": len(recent) - len(values), "window_shortfall": window - len(recent), "status": "missing" if not values else "insufficient" if len(values) < window else "historical_only", "hits": {str(line): market_hits(values, line) for line in lines} if values else None})
           print("Team sample is exploratory only; it is not a pre-match signal or probability.")
           print("Minute 10 is excluded from <10:00 until source provides second-level event time.")
           PY
