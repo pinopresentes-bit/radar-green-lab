@@ -35,19 +35,21 @@ function summarize(rows,requested){
  ownHT:[1,2,3,4].map(n=>valid.filter(r=>r.ownHT>=n).length),wins:valid.filter(r=>r.ownHT>r.cededHT).length,ties:valid.filter(r=>r.ownHT===r.cededHT).length,
  combinedHT:[3,4,5,6].map(n=>valid.filter(r=>r.ownHT+r.cededHT>=n).length),under55:valid.filter(r=>r.ownHT+r.cededHT<=5).length,independentVerified:false};
 }
-async function runBatch(query,plan=fixtures,limit=10){
+async function runBatch(query,plan=fixtures,limit=10,pause=async()=>{}){
  if(!Number.isInteger(limit)||limit<1||limit>10||new Set(plan.map(x=>x.id)).size>limit)throw Error("Batch exceeds cap");
- const cache=new Map(),results=[];let calls=0,stopped=false;
+ const cache=new Map(),results=[];let calls=0,stopped=false,stopReason=null;
  for(const f of plan){
   if(!cache.has(f.id)&&!stopped){
+   if(calls>0)await pause();
    calls++;
-   try{const p=await query(f.id);if(String(p?.success)!=="1")throw Error("API rejected");cache.set(f.id,p);}
-   catch{stopped=true;}
+   try{const p=await query(f.id);if(String(p?.success)!=="1")throw Error(safeCode(p?.error?.code));cache.set(f.id,p);}
+   catch(e){stopped=true;stopReason=safeCode(e?.message);}
   }
   results.push(cache.has(f.id)?reconcile(cache.get(f.id),f):null);
  }
- return {calls,stopped,rows:results,summary:summarize(results,plan.length)};
+ return {calls,stopped,stopReason,rows:results,summary:summarize(results,plan.length)};
 }
+function safeCode(code){return ["TOKEN_ERROR","PARAM_ERROR","NO_PERMISSION","TOO_MANY_REQUEST","INTERNAL_SERVER_ERROR","UNDER_MAINTENANCE","HTTP_429","HTTP_ERROR","NETWORK_OR_JSON"].includes(code)?code:"UNCLASSIFIED";}
 async function request(id){
  if(!/^\d+$/.test(id)||!process.env.TOTALCORNER_TOKEN)throw Error("Missing credential or invalid ID");
  const u=new URL("https://api.totalcorner.com/v1/match/view/"+id);
@@ -55,9 +57,10 @@ async function request(id){
  u.searchParams.set("columns","events");
  try{
   const r=await fetch(u,{signal:AbortSignal.timeout(15000),redirect:"error"});
-  if(!r.ok)throw Error("HTTP");
+  if(r.status===429)throw Error("HTTP_429");
+  if(!r.ok)throw Error("HTTP_ERROR");
   return await r.json();
- }catch{throw Error("Provider request failed");}
+ }catch(e){throw Error(safeCode(e?.message));}
 }
 async function selfTest(){
  const a=require("node:assert/strict");
@@ -69,22 +72,24 @@ async function selfTest(){
  const s=summarize([r,null],2);a.equal(s.usable,1);a.deepEqual(s.early.total10[1],{certain:0,possible:1,n:1});a.equal(s.ties,1);
  const q=await runBatch(async()=>p,[f,{...f,team:"27",side:"a"}],1);a.equal(q.calls,1);a.equal(q.summary.usable,2);
  const bad=await runBatch(async()=>{throw Error("test")},[f,{...f,id:"2"}],2);a.equal(bad.calls,1);a.equal(bad.stopped,true);a.equal(bad.summary.usable,0);
- await a.rejects(runBatch(async()=>p,[f,{...f,id:"2"}],1));console.log("14 batch assertions passed (synthetic)");
+ await a.rejects(runBatch(async()=>p,[f,{...f,id:"2"}],1));let pauses=0;const capped=await runBatch(async id=>id==="1"?p:{success:0,error:{code:"TOO_MANY_REQUEST"}},[f,{...f,id:"2"},{...f,id:"3"}],3,async()=>{pauses++});a.equal(pauses,1);a.equal(capped.calls,2);a.equal(capped.stopReason,"TOO_MANY_REQUEST");a.equal(safeCode("private token or payload"),"UNCLASSIFIED");console.log("18 batch assertions passed (synthetic)");
 }
 if(require.main===module){
  (async()=>{
   if(process.argv[2]==="--self-test")return selfTest();
   if(!process.env.TOTALCORNER_TOKEN)throw Error("Secret absent");
-  const result=await runBatch(request);
+  const plan=process.argv[2]==="--resume-pilot"?fixtures.slice(8):fixtures;
+  const result=await runBatch(request,plan,plan.length,()=>new Promise(r=>setTimeout(r,2500)));
   console.log("Requests attempted:",result.calls);
-  console.log("Reconciled matches:",result.summary.usable,"/",fixtures.length);
+  console.log("Reconciled matches:",result.summary.usable,"/",plan.length);
   for(const team of ["2","27"]){
-   const rows=result.rows.filter((_,i)=>fixtures[i].team===team);
+   const rows=result.rows.filter((_,i)=>plan[i].team===team);
    console.log("Team "+team+" coverage:",rows.filter(Boolean).length,"/",rows.length);
   }
   console.log("Stopped on provider error:",result.stopped);
+  console.log("Sanitized stop reason:",result.stopReason??"none");
   console.log("Independent verification: pending; no public dataset or signal generated.");
-  if(result.stopped||result.summary.usable<fixtures.length)process.exitCode=1;
+  if(result.stopped||result.summary.usable<plan.length)process.exitCode=1;
  })().catch(()=>{console.error("Batch failed; no credentials or provider payload printed.");process.exitCode=1;});
 }
 module.exports={fixtures,reconcile,summarize,runBatch,selfTest};
