@@ -1,0 +1,23 @@
+name: Cobertura API Football e Sportmonks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/provider-coverage-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  coverage:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run bounded independent provider coverage pilot once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic checks
+        run: node scripts/provider-coverage.cjs --self-test
+      - name: Check coverage (maximum three requests)
+        env:
+          FOOT_KEY: ${{ secrets.API_FOOTBALL_KEY || secrets.API_FOOTBALL_TOKEN || secrets.API_FOOTBALL_API_KEY || secrets.API_FOOTBALL || secrets.API_FOOTBALL_APIKEY }}
+          SPORT_KEY: ${{ secrets.SPORTMONKS_TOKEN || secrets.SPORTMONKS_API_TOKEN || secrets.SPORTMONKS_KEY || secrets.SPORTMONKS_API_KEY || secrets.SPORTMONKS }}
+        run: node scripts/provider-coverage.cjs
