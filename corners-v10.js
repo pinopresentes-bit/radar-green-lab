@@ -27,7 +27,20 @@
  if(clocks.some((c,i)=>parts[i]===1&&(!/^\d{1,3}:\d{2}$/.test(c)||Number(c.split(":")[1])>=60)))return null;
  return clocks.filter((c,i)=>{if(parts[i]!==1)return false;const [m,s]=c.split(":").map(Number);return m*60+s<600}).length;
 }
- function splitCornerPeriods(summary,total){
+ function attributedCorners(summary,events,parts,teamId,totals){
+  const pools=[summary?.boxscore?.teams,summary?.header?.competitions?.[0]?.competitors,summary?.competitions?.[0]?.competitors];
+  const ownId=String(teamId);
+  const pair=pools.filter(p=>Array.isArray(p)&&p.length===2).map(p=>p.map(t=>t?.team?.id??t?.id)).find(p=>p.every(x=>x!=null&&String(x).trim()!=="")&&new Set(p.map(String)).size===2&&p.map(String).includes(ownId));
+  if(!pair)return null;
+  const otherId=pair.map(String).find(x=>x!==ownId);
+  const ids=events.map(p=>p?.team?.id??p?.teamId);
+  if(ids.some(id=>id==null||![ownId,otherId].includes(String(id))))return null;
+  if(ids.filter(id=>String(id)===ownId).length!==totals.own||ids.filter(id=>String(id)===otherId).length!==totals.opponent)return null;
+  const ownEvents=events.filter((_,i)=>String(ids[i])===ownId),otherEvents=events.filter((_,i)=>String(ids[i])===otherId);
+  const ownParts=parts.filter((_,i)=>String(ids[i])===ownId),otherParts=parts.filter((_,i)=>String(ids[i])===otherId);
+  return {ownFirst:ownParts.filter(p=>p===1).length,cededFirst:otherParts.filter(p=>p===1).length,ownTen:tenCount(ownEvents,ownParts),cededTen:tenCount(otherEvents,otherParts)};
+ }
+ function splitCornerPeriods(summary,total,teamId,totals){
   // Total zero não comprova a existência de uma linha do tempo completa.
   // Sem eventos verificáveis, não transformar ausência de dados em zero.
   if(total===0)return null;
@@ -44,9 +57,11 @@
    if(!validCornerIds(events))continue;
    const parts=events.map(periodForCorner);
    if(parts.some(p=>p!==1&&p!==2))continue;
-   const candidate={first:parts.filter(x=>x===1).length,second:parts.filter(x=>x===2).length,ten:tenCount(events,parts)};
+   const candidate={first:parts.filter(x=>x===1).length,second:parts.filter(x=>x===2).length,ten:tenCount(events,parts),...(attributedCorners(summary,events,parts,teamId,totals)||{})};
    if(!fallback)fallback=candidate;
-   if(candidate.first===fallback.first&&candidate.second===fallback.second&&candidate.ten!==null)return candidate;
+   if(candidate.first===fallback.first&&candidate.second===fallback.second&&candidate.ten===fallback.ten&&candidate.ownFirst!=null&&fallback.ownFirst==null)fallback=candidate;
+   if(candidate.first===fallback.first&&candidate.second===fallback.second&&candidate.ten!==null&&candidate.ownTen!=null&&candidate.cededTen!=null)return candidate;
+   if(candidate.first===fallback.first&&candidate.second===fallback.second&&fallback.ten===null&&candidate.ten!==null)fallback=candidate;
   }
   return fallback;
  }
@@ -76,8 +91,8 @@
    const payload=await getEventSummary(match.code||game.code,match.id);
    const total=payload?getCornerTotals(payload,team.id):null;
    if(!total)return null;
-   const split=splitCornerPeriods(payload,total.total);
-   return {...match,...total,first:split?.first??null,second:split?.second??null,ten:split?.ten??null};
+   const split=splitCornerPeriods(payload,total.total,team.id,total);
+   return {...match,...total,first:split?.first??null,second:split?.second??null,ten:split?.ten??null,ownTen:split?.ownTen??null,cededTen:split?.cededTen??null,ownFirst:split?.ownFirst??null,cededFirst:split?.cededFirst??null};
   })().catch(()=>null).then(row=>{if(row===null)fetched.delete(key);return row}));
   return fetched.get(key);
  }
@@ -99,7 +114,7 @@
  function historyRows(game,team,result){
   let markup='<div class="corner-row"><strong>'+esc(team.name)+'</strong> · '+result.available.length+'/'+result.checked+' partidas com escanteios publicados (até 10)</div>';
   if(!result.available.length)return markup+'<div class="corner-row">Esta competição não disponibilizou registros completos para a amostra.</div>';
-  markup+=result.available.map(x=>'<div class="corner-row"><strong>'+esc(dateTime(x.date))+' · '+esc(x.venue)+' contra '+esc(x.opponentName)+'</strong><div>Cobrados: '+x.own+' · Cedidos: '+x.opponent+' · Total: '+x.total+' · 10 min: '+(Number.isInteger(x.ten)?x.ten:"—")+' · 1ºT: '+(x.first===null?"—":x.first)+' · 2ºT: '+(x.second===null?"—":x.second)+'</div><small>— significa divisão não comprovada</small> · <a target="_blank" rel="noopener noreferrer" href="'+esc(summaryUrl({...game,code:x.code||game.code},x.id))+'">Fonte ESPN</a></div>').join("");
+  markup+=result.available.map(x=>'<div class="corner-row"><strong>'+esc(dateTime(x.date))+' · '+esc(x.venue)+' contra '+esc(x.opponentName)+'</strong><div>Cobrados: '+x.own+' · Cedidos: '+x.opponent+' · Total: '+x.total+' · 10 min (total): '+(Number.isInteger(x.ten)?x.ten:"—")+" · próprios 10 min: "+(x.ownTen??"—")+" · cedidos 10 min: "+(x.cededTen??"—")+" · próprios HT: "+(x.ownFirst??"—")+" · cedidos HT: "+(x.cededFirst??"—")+' · 1ºT: '+(x.first===null?"—":x.first)+' · 2ºT: '+(x.second===null?"—":x.second)+'</div><small>— significa divisão não comprovada</small> · <a target="_blank" rel="noopener noreferrer" href="'+esc(summaryUrl({...game,code:x.code||game.code},x.id))+'">Fonte ESPN</a></div>').join("");
   return markup;
  }
  function panel(){
@@ -143,7 +158,7 @@
   set("most",quality,game.home.name+" liderou em cantos "+H.filter(x=>x.own>x.opponent).length+"/"+H.length+" jogos; "+game.away.name+" liderou "+A.filter(x=>x.own>x.opponent).length+"/"+A.length+". Empates não contam como liderança.");
   const ht=H.filter(r=>Number.isInteger(r.ten)),at=A.filter(r=>Number.isInteger(r.ten));
   const tenReady=ht.length>=5&&at.length>=5;
-  set("ten",tenReady?"Estudo histórico — NÃO VALIDADO":!ht.length||!at.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO",game.home.name+" "+ht.length+"/"+h.checked+"; "+game.away.name+" "+at.length+"/"+a.checked+" jogos com relógio verificável (mínimo de 5 por equipe). "+(tenReady?study(game.home.name,ht,"ten",[0.5,1.5,2.5])+". "+study(game.away.name,at,"ten",[0.5,1.5,2.5])+". Frequências, não previsões.":"Sem estimar minutos a partir dos totais."));
+  set("ten",tenReady?"Estudo histórico — NÃO VALIDADO":!ht.length||!at.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO",game.home.name+" "+ht.length+"/"+h.checked+"; "+game.away.name+" "+at.length+"/"+a.checked+" jogos com relógio verificável (mínimo de 5 por equipe). "+(tenReady?study(game.home.name+" — total combinado",ht,"ten",[0.5,1.5,2.5])+". "+study(game.away.name+" — total combinado",at,"ten",[0.5,1.5,2.5])+". Frequências, não previsões.":"Sem estimar minutos a partir dos totais."));
   for(const field of ["first","second"]){
    const home=H.filter(r=>Number.isInteger(r[field])),away=A.filter(r=>Number.isInteger(r[field]));
    const state=home.length>=5&&away.length>=5?"Eventos conferidos":!home.length||!away.length?"Dados ausentes — NÃO VALIDADO":"Amostra insuficiente — NÃO VALIDADO";
