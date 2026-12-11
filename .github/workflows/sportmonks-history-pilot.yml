@@ -1,0 +1,21 @@
+name: Sportmonks - histórico 5 e 10
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sportmonks-history-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run bounded Sportmonks history pilot once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/sportmonks-history.cjs --self-test
+      - name: Bounded history coverage (maximum five requests)
+        env:
+          SPORT_KEY: ${{ secrets.SPORTMONKS_TOKEN || secrets.SPORTMONKS_API_TOKEN || secrets.SPORTMONKS_KEY || secrets.SPORTMONKS_API_KEY || secrets.SPORTMONKS }}
+        run: node scripts/sportmonks-history.cjs
