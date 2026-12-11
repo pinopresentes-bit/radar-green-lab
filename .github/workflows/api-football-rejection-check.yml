@@ -1,0 +1,29 @@
+name: API Football - motivo da rejeição
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/api-football-rejection-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Diagnose API Football access with one bounded request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Diagnose access without logging credentials
+        env:
+          FOOT_KEY: ${{ secrets.API_FOOTBALL_KEY || secrets.API_FOOTBALL_TOKEN || secrets.API_FOOTBALL_API_KEY || secrets.API_FOOTBALL || secrets.API_FOOTBALL_APIKEY }}
+        run: |
+          node <<'NODE'
+          (async()=>{
+            if(!process.env.FOOT_KEY){console.log('SECRET_NOT_RESOLVED');return;}
+            const r=await fetch('https://v3.football.api-sports.io/fixtures?league=78&season=2026&date=2026-12-11',{headers:{'x-apisports-key':process.env.FOOT_KEY},redirect:'error',signal:AbortSignal.timeout(12000)});
+            if(!r.ok){console.log('HTTP_STATUS',r.status);return;}
+            const p=await r.json();
+            const keys=Object.keys(p.errors??{});
+            const allowed=keys.filter(k=>['plan','token','requests','rateLimit','season','league','fixture','access','subscription','parameters'].includes(k));
+            console.log('ACCESS_STATUS',keys.length?'REJECTED':'RESPONSE_OK');
+            console.log('ERROR_CATEGORIES',JSON.stringify(allowed.length?allowed:keys.length?['unclassified']:[]));
+          })().catch(()=>{console.log('NETWORK_OR_JSON_ERROR');process.exitCode=1;});
+          NODE
