@@ -1,0 +1,37 @@
+name: Teste TotalCorner
+on:
+  workflow_dispatch:
+    inputs:
+      match_id:
+        description: 'ID TotalCorner da partida encerrada (padrão: Adelaide x Macarthur, 11/12/2026)'
+        required: true
+        default: '204333943'
+        type: string
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Testes sem consumir API
+        run: node scripts/totalcorner-check.cjs --self-test
+      - name: Consultar uma partida
+        env:
+          TOTALCORNER_TOKEN: ${{ secrets.TOTALCORNER_TOKEN }}
+          MATCH_ID: ${{ inputs.match_id }}
+        run: |
+          node <<'NODE'
+          const {checkLive}=require('./scripts/totalcorner-check.cjs');
+          (async()=>{
+            if (!process.env.TOTALCORNER_TOKEN) throw Error('Secret TOTALCORNER_TOKEN ausente');
+            const result=await checkLive(process.env.MATCH_ID,process.env.TOTALCORNER_TOKEN);
+            console.log('Estado do diagnóstico:',result.state);
+            console.log('Cronologia reconciliada:',Boolean(result.chronology));
+            console.log('Conclusão da partida verificada independentemente:',result.completionVerified);
+            if(!result.chronology) { console.log('Cobertura ainda não comprovada.'); process.exitCode=1; }
+          })().catch(()=>{console.error('Falha no teste: verifique secret, acesso à API e ID.');process.exitCode=1;});
+          NODE
