@@ -1,0 +1,25 @@
+name: TotalCorner - piloto de cobertura
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/totalcorner-batch-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: totalcorner-coverage-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Enable one-time capped TotalCorner coverage pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate without API
+        run: node scripts/totalcorner-batch.cjs --self-test
+      - name: Bounded historical coverage check
+        env:
+          TOTALCORNER_TOKEN: ${{ secrets.TOTALCORNER_TOKEN }}
+        run: node scripts/totalcorner-batch.cjs
