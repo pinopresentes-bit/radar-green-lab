@@ -148,6 +148,25 @@ jobs:
           print("Embedded period and timeline coverage:", len(sample), dict(counts))
           # Sportmonks timeline event type 126 was independently resolved as CORNER.
           # Validate actual corner timeline rows against fixture totals and both period totals.
+          def corner_map(rows):
+              if not isinstance(rows, list):
+                  return None
+              result = {}
+              for row in rows:
+                  if not isinstance(row, dict) or row.get("type_id") != 34:
+                      continue
+                  team = row.get("participant_id")
+                  data = row.get("data")
+                  value = data.get("value") if isinstance(data, dict) else None
+                  if type(team) is not int or team in result or type(value) is not int or value < 0:
+                      return None
+                  result[team] = value
+              return result if len(result) == 2 else None
+          # Fail explicitly if the reconciliation helper regresses.
+          assert corner_map(None) is None
+          assert corner_map([]) is None
+          assert corner_map([{"type_id": 34, "participant_id": 1, "data": {"value": 0}}, {"type_id": 34, "participant_id": 2, "data": {"value": 3}}]) == {1: 0, 2: 3}
+          print("Corner map smoke checks passed")
           timeline_audit = Counter()
           from collections import defaultdict
           team_history = defaultdict(lambda: {"matches": 0, "for_1h": 0, "against_1h": 0, "for_2h": 0, "against_2h": 0, "for_ft": 0, "against_ft": 0, "for_first10": 0, "against_first10": 0})
@@ -162,7 +181,6 @@ jobs:
                   corners = [e for e in rows if isinstance(e, dict) and e.get("type_id") == 126]
                   if not corners:
                       timeline_audit["no_corner_events"] += 1
-                      continue
                   ids = [e.get("id") for e in corners]
                   if any(type(x) is not int for x in ids) or len(set(ids)) != len(ids):
                       timeline_audit["invalid_or_duplicate_ids"] += 1
@@ -214,7 +232,7 @@ jobs:
                   total_map = corner_map(f.get("statistics"))
                   period_map = {p.get("type_id"): corner_map(p.get("statistics")) for p in period_rows if isinstance(p, dict)}
                   event_map = {team: {1: 0, 2: 0} for team in (total_map or {})}
-                  valid = total_map is not None and set(period_map) == {1, 2} and all(period_map.get(p) is not None for p in (1, 2))
+                  valid = total_map is not None and {1, 2}.issubset(period_map) and all(period_map.get(p) is not None and set(period_map[p]) == set(total_map) for p in (1, 2))
                   for e in corners:
                       team = e["participant_id"]
                       if team not in event_map:
