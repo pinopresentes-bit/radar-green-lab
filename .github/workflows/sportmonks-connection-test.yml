@@ -171,6 +171,12 @@ jobs:
           from collections import defaultdict
           team_history = defaultdict(lambda: {"matches": 0, "first10_matches": 0, "for_1h": 0, "against_1h": 0, "for_2h": 0, "against_2h": 0, "for_ft": 0, "against_ft": 0, "for_first10": 0, "against_first10": 0})
           team_names = {}
+          market_history = defaultdict(list)
+          market_lines = {"first10": (0.5, 1.5, 2.5), "ht": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "ft": (6.5, 7.5, 8.5, 9.5, 10.5)}
+          def market_hits(values, line):
+              return sum(v > line if line > 0 else v < -line for v in values)
+          assert market_hits([0, 1, 2], 0.5) == 2
+          assert market_hits([4, 5, 6], -4.5) == 1
           for f in sample:
               try:
                   match = f
@@ -253,6 +259,7 @@ jobs:
                   first10_valid = not any(resolved_period(e) == 1 and e["minute"] == 10 for e in corners)
                   timeline_audit["first10_valid_fixtures" if first10_valid else "first10_ambiguous_fixtures"] += 1
                   for team, values in event_map.items():
+                      market_history[team].append((f.get("starting_at"), f["id"], {"first10": sum(first10_by_team.values()) if first10_valid else None, "ht": sum(v[1] for v in event_map.values()), "ft": sum(v[1] + v[2] for v in event_map.values())}))
                       other = next((opponent for opponent in event_map if opponent != team), None)
                       row = team_history[team]
                       row["matches"] += 1
@@ -283,6 +290,13 @@ jobs:
                   "avg_for_2h": round(row["for_2h"] / n, 2), "avg_against_2h": round(row["against_2h"] / n, 2),
                   "avg_for_ft": round(row["for_ft"] / n, 2), "avg_against_ft": round(row["against_ft"] / n, 2),
                   "first10_matches": n10, "avg_for_first10": round(row["for_first10"] / n10, 2) if n10 else None, "avg_against_first10": round(row["against_first10"] / n10, 2) if n10 else None})
+          for team, records in sorted(market_history.items()):
+              dated = sorted((r for r in records if isinstance(r[0], str) and r[0]), key=lambda r: (r[0], r[1]), reverse=True)
+              for window in (5, 10):
+                  recent = dated[:window]
+                  for market, lines in market_lines.items():
+                      values = [r[2][market] for r in recent if r[2][market] is not None]
+                      print("Historical corner market:", {"team_id": team, "window": window, "market": market, "sample": len(values), "missing": len(recent) - len(values), "status": "missing" if not values else "insufficient" if len(values) < 5 else "historical_only", "hits": {str(line): market_hits(values, line) for line in lines} if values else None})
           print("Team sample is exploratory only; it is not a pre-match signal or probability.")
           print("Minute 10 is excluded from <10:00 until source provides second-level event time.")
           PY
