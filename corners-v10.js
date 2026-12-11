@@ -116,7 +116,7 @@
  async function inspectTeam(game,team){
   const matches=await tenMatches(game,team);
   const records=await mapWithLimit(matches,4,m=>cornerRecord(game,team,m));
-  return {available:records.filter(Boolean),checked:matches.length};
+  return {available:records.filter(Boolean),slots:records,checked:matches.length};
  }
  function study(name,rows,key,lines){
   const valid=rows.filter(x=>Number.isInteger(x[key]));
@@ -127,6 +127,28 @@
  function byTeam(name,rows){
   if(!rows.length)return name+": sem registros válidos.";
   return name+" ("+rows.length+" jogos): cobrados média "+fmt(avg(rows.map(x=>x.own)))+"; cedidos média "+fmt(avg(rows.map(x=>x.opponent)))+"; cobrou 4+ em "+rows.filter(x=>x.own>=4).length+"/"+rows.length+" e 5+ em "+rows.filter(x=>x.own>=5).length+"/"+rows.length;
+ }
+ function windowMetric(slots,n,field,thresholds){
+  const rows=slots.slice(0,n),valid=rows.filter(x=>x&&Number.isInteger(x[field])&&x[field]>=0);
+  return {requested:n,observed:rows.length,n:valid.length,mean:avg(valid.map(x=>x[field])),counts:thresholds.map(t=>valid.filter(x=>x[field]>=t).length)};
+ }
+ function htLeaders(slots,n){
+  const rows=slots.slice(0,n).filter(x=>x&&Number.isInteger(x.ownFirst)&&Number.isInteger(x.cededFirst)&&x.ownFirst>=0&&x.cededFirst>=0);
+  return {n:rows.length,wins:rows.filter(x=>x.ownFirst>x.cededFirst).length,ties:rows.filter(x=>x.ownFirst===x.cededFirst).length};
+ }
+ function metricText(name,m,lines){
+  const coverage=m.n+"/"+m.requested+" com dados; "+m.observed+"/"+m.requested+" partidas localizadas";
+  if(!m.n)return name+": "+coverage+" — sem dado confiável";
+  return name+": "+coverage+"; média "+fmt(m.mean)+"; "+lines.map((t,i)=>t+"+: "+m.counts[i]+"/"+m.n).join(", ");
+ }
+ function individualWindows(name,result,early){
+  const slots=result.slots||[],thresholds=early?[1,2,3]:[1,2,3,4];
+  return [5,10].map(n=>{
+   const own=windowMetric(slots,n,early?"ownTen":"ownFirst",thresholds),ceded=windowMetric(slots,n,early?"cededTen":"cededFirst",thresholds),total=windowMetric(slots,n,early?"ten":"first",early?[1,2,3]:[3,4,5,6]);
+   const leadership=htLeaders(slots,n);
+   return name+" — últimos "+n+": "+metricText("próprios",own,thresholds)+". "+metricText("cedidos",ceded,thresholds)+". "+metricText("combinados",total,early?[1,2,3]:[3,4,5,6])+
+    (early?"":". Menos de 5,5 combinados: "+(total.n?total.n-total.counts[3]+"/"+total.n:"—")+"; superior ao adversário: "+(leadership.n?leadership.wins+"/"+leadership.n:"—")+"; empate: "+(leadership.n?leadership.ties+"/"+leadership.n:"—"))+".";
+  }).join(" ");
  }
  function historyRows(game,team,result){
   let markup='<div class="corner-row"><strong>'+esc(team.name)+'</strong> · '+result.available.length+'/'+result.checked+' partidas com escanteios publicados (até 10)</div>';
@@ -139,6 +161,8 @@
   const boxes=[
    ["ten","🚩 Escanteios nos primeiros 10 minutos"],
    ["first","⏱️ Escanteios no 1º tempo"],
+   ["individual10","🚩 CORNER 10 — próprios e cedidos (5/10)"],
+   ["individualHT","📊 CORNER HT — próprios e cedidos (5/10)"],
    ["second","⏱️ Escanteios no 2º tempo"],
    ["total","🚩 Escanteios em 90 minutos"],
    ["team","🏟️ Escanteios a favor e contra"],
@@ -161,8 +185,10 @@
   if(active!==key)return;
   const H=h.available,A=a.available;
   if($("corner-history"))$("corner-history").innerHTML=historyRows(game,game.home,h)+historyRows(game,game.away,a);
-  if($("corner-source"))$("corner-source").textContent="Consultado em "+dateTime(new Date())+" (Brasília). Fonte: ESPN não oficial, links para as partidas acima. Nenhuma outra base foi checada automaticamente.";
+  if($("corner-source"))$("corner-source").textContent="Consultado em "+dateTime(new Date())+" (Brasília). Fonte: ESPN não oficial, links para as partidas acima. Nenhuma outra base foi checada automaticamente. TotalCorner: piloto técnico separado, sem integração de dados neste painel.";
   const coverage=game.home.name+" "+H.length+"/"+h.checked+"; "+game.away.name+" "+A.length+"/"+a.checked+". ";
+  set("individual10","Estudo histórico — NÃO VALIDADO",individualWindows(game.home.name,h,true)+" "+individualWindows(game.away.name,a,true));
+  set("individualHT","Estudo histórico — NÃO VALIDADO",individualWindows(game.home.name,h,false)+" "+individualWindows(game.away.name,a,false));
   if(!H.length||!A.length){
    ["ten","first","second","total","team","venue","most"].forEach(s=>set(s,"Dados ausentes — NÃO VALIDADO",coverage+"Pelo menos uma equipe ficou sem partidas com totais confirmados."));
    return;
