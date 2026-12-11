@@ -68,6 +68,24 @@ function privateSummary(rows,id,cutoff,complete){
   return {requested:n,...analyze(records),home:analyze(records.filter(r=>r?.venue==="home")),away:analyze(records.filter(r=>r?.venue==="away")),early:null};
  })};
 }
+// Public reference: https://www.totalcorner.com/stats/liverpool-vs-leeds/204738265
+// Deliberate older-match control set, not the latest-five sample.
+const controls=[
+ {day:"2026-11-22",home:["liverpool","liverpoolfc"],away:["manutd","manchesterunited","manchesterunitedfc"],ht:[6,3],ft:[15,5]},
+ {day:"2026-10-31",home:["bournemouth","afcbournemouth"],away:["leeds","leedsunited","leedsunitedfc"],ht:[2,1],ft:[4,4]}
+];
+function compareControl(rows,ref){
+ const matches=rows.filter(f=>{
+  if(!Number.isSafeInteger(f.starting_at_timestamp)||!["FT","FINISHED"].includes(f.state?.developer_name))return false;
+  if(new Date(f.starting_at_timestamp*1000).toISOString().slice(0,10)!==ref.day)return false;
+  const h=f.participants?.filter(t=>t.meta?.location==="home")??[],a=f.participants?.filter(t=>t.meta?.location==="away")??[];
+  return h.length===1&&a.length===1&&ref.home.includes(norm(h[0].name))&&ref.away.includes(norm(a[0].name));
+ });
+ if(matches.length!==1)return {identity:"unresolved",ht:"unavailable",ft:"unavailable",early:"unavailable"};
+ const f=matches[0],h=f.participants.find(t=>t.meta?.location==="home"),record=matchRecord(f,h.id);
+ const compare=(pair,expected)=>!pair?"unavailable":pair.own===expected[0]&&pair.ceded===expected[1]?"agree":"disagree";
+ return {identity:"matched",ht:compare(record?.ht,ref.ht),ft:compare(record?.ft,ref.ft),early:"unavailable"};
+}
 async function live(){
  const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");return;}
  let calls=0;
@@ -99,6 +117,7 @@ async function live(){
    const stats=privateSummary(rows,ids[i],cutoff,complete);
    // Only coverage counters may appear in public Actions logs.
    console.log(i===0?"LIVERPOOL_AGGREGATION":"LEEDS_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,ft:w.ft.n,earlyAvailable:false}))));
+   console.log(i===0?"LIVERPOOL_CONTROL":"LEEDS_CONTROL",JSON.stringify(compareControl(rows,controls[i])));
   }
  }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
  finally{console.log("SPORTMONKS_REQUESTS",calls);}
@@ -123,7 +142,13 @@ function test(){
  a.deepEqual(p.ht.under55,{hits:1,n:1});a.deepEqual(p.ht.ties,{hits:0,n:1});a.equal(p.ft.ownMean,6);
  a.equal(p.away.ht.n,0);a.equal(p.away.ht.ownMean,null);a.equal(p.away.ht.own[0].hits,null);
  a.equal(privateSummary([full,full],1,101,true).windows[0].ht.n,0);
- console.log("22 history checks passed");
+ const control={day:"1970-01-01",home:["liverpool"],away:["leedsunited"],ht:[3,2],ft:[6,5]};
+ a.deepEqual(compareControl([full],control),{identity:"matched",ht:"agree",ft:"agree",early:"unavailable"});
+ a.equal(compareControl([full],{...control,ht:[2,3]}).ht,"disagree");
+ a.equal(compareControl([full],{...control,day:"1970-01-02"}).identity,"unresolved");
+ a.equal(compareControl([full,full],control).identity,"unresolved");
+ a.equal(compareControl([{...full,periods:[]}],control).ht,"unavailable");
+ console.log("27 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
-module.exports={target,history,matchRecord,metric,privateSummary,test};
+module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
