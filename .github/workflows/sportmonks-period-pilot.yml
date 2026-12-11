@@ -1,0 +1,21 @@
+name: Sportmonks - cobertura HT
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sportmonks-period-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Run single Sportmonks period coverage check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/sportmonks-periods.cjs --self-test
+      - name: One authorized coverage request
+        env:
+          SPORT_KEY: ${{ secrets.SPORTMONKS_TOKEN || secrets.SPORTMONKS_API_TOKEN || secrets.SPORTMONKS_KEY || secrets.SPORTMONKS_API_KEY || secrets.SPORTMONKS }}
+        run: node scripts/sportmonks-periods.cjs
