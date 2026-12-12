@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T07:58:36.933893+00:00",
+  "checkedAt": "2026-12-12T09:43:20.905237+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 60,
   "totalCornersAvailable": 60,
@@ -1185,54 +1185,6 @@
       ]
     },
     {
-      "id": "401932076",
-      "league": "mex.w.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "133981",
-          "homeAway": "home",
-          "corners": 7
-        },
-        {
-          "teamId": "22415",
-          "homeAway": "away",
-          "corners": 4
-        }
-      ]
-    },
-    {
-      "id": "401932061",
-      "league": "mex.w.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "22416",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "21537",
-          "homeAway": "away",
-          "corners": 7
-        }
-      ]
-    },
-    {
       "id": "401937455",
       "league": "usa.1",
       "total": 7,
@@ -1325,6 +1277,54 @@
           "teamId": "183",
           "homeAway": "away",
           "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401932076",
+      "league": "mex.w.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "133981",
+          "homeAway": "home",
+          "corners": 7
+        },
+        {
+          "teamId": "22415",
+          "homeAway": "away",
+          "corners": 4
+        }
+      ]
+    },
+    {
+      "id": "401932061",
+      "league": "mex.w.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "22416",
+          "homeAway": "home",
+          "corners": 3
+        },
+        {
+          "teamId": "21537",
+          "homeAway": "away",
+          "corners": 7
         }
       ]
     },
