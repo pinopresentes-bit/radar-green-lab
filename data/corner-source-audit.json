@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T23:47:28.937611+00:00",
+  "checkedAt": "2026-12-12T01:59:14.264089+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 60,
   "totalCornersAvailable": 60,
@@ -269,6 +269,222 @@
           "teamId": "88",
           "homeAway": "away",
           "corners": 7
+        }
+      ]
+    },
+    {
+      "id": "401876377",
+      "league": "fra.1",
+      "total": 8,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "170",
+          "homeAway": "home",
+          "corners": 7
+        },
+        {
+          "teamId": "167",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401876380",
+      "league": "fra.1",
+      "total": 7,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "169",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "6997",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401876383",
+      "league": "fra.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "176",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "2502",
+          "homeAway": "away",
+          "corners": 7
+        }
+      ]
+    },
+    {
+      "id": "401876384",
+      "league": "fra.1",
+      "total": 12,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "166",
+          "homeAway": "home",
+          "corners": 9
+        },
+        {
+          "teamId": "172",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401876382",
+      "league": "fra.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "174",
+          "homeAway": "home",
+          "corners": 9
+        },
+        {
+          "teamId": "7868",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401876385",
+      "league": "fra.1",
+      "total": 13,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "175",
+          "homeAway": "home",
+          "corners": 9
+        },
+        {
+          "teamId": "3236",
+          "homeAway": "away",
+          "corners": 4
+        }
+      ]
+    },
+    {
+      "id": "401876381",
+      "league": "fra.1",
+      "total": 6,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "6851",
+          "homeAway": "home",
+          "corners": 5
+        },
+        {
+          "teamId": "2697",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401876379",
+      "league": "fra.1",
+      "total": 13,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "180",
+          "homeAway": "home",
+          "corners": 10
+        },
+        {
+          "teamId": "273",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401876378",
+      "league": "fra.1",
+      "total": 13,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "179",
+          "homeAway": "home",
+          "corners": 5
+        },
+        {
+          "teamId": "160",
+          "homeAway": "away",
+          "corners": 8
         }
       ]
     },
@@ -725,222 +941,6 @@
           "teamId": "104",
           "homeAway": "away",
           "corners": 10
-        }
-      ]
-    },
-    {
-      "id": "401876377",
-      "league": "fra.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "170",
-          "homeAway": "home",
-          "corners": 7
-        },
-        {
-          "teamId": "167",
-          "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401876380",
-      "league": "fra.1",
-      "total": 7,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "169",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "6997",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401876383",
-      "league": "fra.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "176",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "2502",
-          "homeAway": "away",
-          "corners": 7
-        }
-      ]
-    },
-    {
-      "id": "401876384",
-      "league": "fra.1",
-      "total": 12,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "166",
-          "homeAway": "home",
-          "corners": 9
-        },
-        {
-          "teamId": "172",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401876382",
-      "league": "fra.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "174",
-          "homeAway": "home",
-          "corners": 9
-        },
-        {
-          "teamId": "7868",
-          "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401876385",
-      "league": "fra.1",
-      "total": 13,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "175",
-          "homeAway": "home",
-          "corners": 9
-        },
-        {
-          "teamId": "3236",
-          "homeAway": "away",
-          "corners": 4
-        }
-      ]
-    },
-    {
-      "id": "401876381",
-      "league": "fra.1",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "6851",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "2697",
-          "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401876379",
-      "league": "fra.1",
-      "total": 13,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "180",
-          "homeAway": "home",
-          "corners": 10
-        },
-        {
-          "teamId": "273",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401876378",
-      "league": "fra.1",
-      "total": 13,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "179",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "160",
-          "homeAway": "away",
-          "corners": 8
         }
       ]
     },
