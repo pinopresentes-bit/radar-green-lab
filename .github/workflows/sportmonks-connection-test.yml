@@ -309,6 +309,25 @@ jobs:
                   "avg_for_2h": round(row["for_2h"] / n, 2), "avg_against_2h": round(row["against_2h"] / n, 2),
                   "avg_for_ft": round(row["for_ft"] / n, 2), "avg_against_ft": round(row["against_ft"] / n, 2),
                   "first10_matches": n10, "avg_for_first10": round(row["for_first10"] / n10, 2) if n10 else None, "avg_against_first10": round(row["against_first10"] / n10, 2) if n10 else None})
+          # Keep rejected finished fixtures in the chronological window as unknown,
+          # rather than silently replacing them with older reconciled matches.
+          missing_fixture_history = 0
+          for f in sample:
+              participants = f.get("participants") or []
+              teams = {p.get("id") for p in participants if isinstance(p, dict) and type(p.get("id")) is int}
+              if len(teams) != 2:
+                  continue
+              for team in teams:
+                  if any(r[1] == f["id"] for r in market_history[team]):
+                      continue
+                  unknown = (f.get("starting_at"), f["id"], {market: None for market in market_lines})
+                  market_history[team].append(unknown)
+                  missing_fixture_history += 1
+                  locations = {p.get("meta", {}).get("location") for p in participants
+                               if isinstance(p, dict) and p.get("id") == team and isinstance(p.get("meta"), dict)}
+                  if locations in ({"home"}, {"away"}):
+                      venue_history[(team, next(iter(locations)))].append(unknown)
+          print("Rejected fixture team histories retained as unknown:", missing_fixture_history)
           for team, records in sorted(market_history.items()):
               dated = sorted((r for r in records if isinstance(r[0], str) and r[0]), key=lambda r: (r[0], r[1]), reverse=True)
               for window in (5, 10):
