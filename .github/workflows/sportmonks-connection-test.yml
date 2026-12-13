@@ -172,7 +172,7 @@ jobs:
           team_history = defaultdict(lambda: {"matches": 0, "first10_matches": 0, "for_1h": 0, "against_1h": 0, "for_2h": 0, "against_2h": 0, "for_ft": 0, "against_ft": 0, "for_first10": 0, "against_first10": 0})
           team_names = {}
           market_history = defaultdict(list)
-          market_lines = {"first10": (0.5, 1.5, 2.5), "ht": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "second_half": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "ft": (6.5, 7.5, 8.5, 9.5, 10.5)}
+          market_lines = {"first10": (0.5, 1.5, 2.5), "first10_for": (0.5, 1.5, 2.5), "first10_against": (0.5, 1.5, 2.5), "ht": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "second_half": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "ft": (6.5, 7.5, 8.5, 9.5, 10.5)}
           def market_hits(values, line):
               return sum(v > line if line > 0 else v < -line for v in values)
           assert market_hits([0, 1, 2], 0.5) == 2
@@ -269,8 +269,9 @@ jobs:
                   first10_by_team = Counter(e["participant_id"] for e in corners if resolved_period(e) == 1 and e["minute"] < 10)
                   first10_valid = not any(resolved_period(e) == 1 and e["minute"] == 10 for e in corners)
                   timeline_audit["first10_valid_fixtures" if first10_valid else "first10_ambiguous_fixtures"] += 1
+                  ambiguous_by_team = Counter(e["participant_id"] for e in corners if resolved_period(e) == 1 and e["minute"] == 10)
                   for team, values in event_map.items():
-                      market_history[team].append((f.get("starting_at"), f["id"], {"first10": (sum(first10_by_team.values()), sum(first10_by_team.values()) + sum(resolved_period(e) == 1 and e["minute"] == 10 for e in corners)), "ht": sum(v[1] for v in event_map.values()), "second_half": sum(v[2] for v in event_map.values()), "ft": sum(v[1] + v[2] for v in event_map.values())}))
+                      market_history[team].append((f.get("starting_at"), f["id"], {"first10_for": (first10_by_team[team], first10_by_team[team] + ambiguous_by_team[team]), "first10_against": (sum(first10_by_team.values()) - first10_by_team[team], sum(first10_by_team.values()) - first10_by_team[team] + sum(ambiguous_by_team.values()) - ambiguous_by_team[team]), "first10": (sum(first10_by_team.values()), sum(first10_by_team.values()) + sum(resolved_period(e) == 1 and e["minute"] == 10 for e in corners)), "ht": sum(v[1] for v in event_map.values()), "second_half": sum(v[2] for v in event_map.values()), "ft": sum(v[1] + v[2] for v in event_map.values())}))
                       other = next((opponent for opponent in event_map if opponent != team), None)
                       row = team_history[team]
                       row["matches"] += 1
