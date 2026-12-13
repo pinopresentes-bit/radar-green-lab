@@ -173,6 +173,7 @@ jobs:
           team_history = defaultdict(lambda: {"matches": 0, "first10_matches": 0, "for_1h": 0, "against_1h": 0, "for_2h": 0, "against_2h": 0, "for_ft": 0, "against_ft": 0, "for_first10": 0, "against_first10": 0})
           team_names = {}
           market_history = defaultdict(list)
+          venue_history = defaultdict(list)
           market_lines = {"first10": (0.5, 1.5, 2.5), "first10_for": (0.5, 1.5, 2.5), "first10_against": (0.5, 1.5, 2.5), "ht": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "second_half": (2.5, 3.5, 4.5, 5.5, -4.5, -5.5), "ft": (6.5, 7.5, 8.5, 9.5, 10.5)}
           def market_hits(values, line):
               return sum(v > line if line > 0 else v < -line for v in values)
@@ -273,6 +274,11 @@ jobs:
                   ambiguous_by_team = Counter(e["participant_id"] for e in corners if resolved_period(e) == 1 and e["minute"] == 10)
                   for team, values in event_map.items():
                       market_history[team].append((f.get("starting_at"), f["id"], {"first10_for": (first10_by_team[team], first10_by_team[team] + ambiguous_by_team[team]), "first10_against": (sum(first10_by_team.values()) - first10_by_team[team], sum(first10_by_team.values()) - first10_by_team[team] + sum(ambiguous_by_team.values()) - ambiguous_by_team[team]), "first10": (sum(first10_by_team.values()), sum(first10_by_team.values()) + sum(resolved_period(e) == 1 and e["minute"] == 10 for e in corners)), "ht": sum(v[1] for v in event_map.values()), "second_half": sum(v[2] for v in event_map.values()), "ft": sum(v[1] + v[2] for v in event_map.values())}))
+                      # Use explicit participant location only; never infer venue from list order.
+                      locations = {p.get("meta", {}).get("location") for p in participants
+                                   if isinstance(p, dict) and p.get("id") == team and isinstance(p.get("meta"), dict)}
+                      if locations in ({"home"}, {"away"}):
+                          venue_history[(team, next(iter(locations)))].append(market_history[team][-1])
                       other = next((opponent for opponent in event_map if opponent != team), None)
                       row = team_history[team]
                       row["matches"] += 1
@@ -312,6 +318,15 @@ jobs:
                           results = [line_result(r[2][market], line) for r in recent]
                           known = [v for v in results if v is not None]
                           print("Historical corner market line:", {"team_id": team, "window": window, "market": market, "line": line, "sample": len(known), "missing": len(recent) - len(known), "window_shortfall": window - len(recent), "status": "missing" if not known else "insufficient" if len(known) < window else "historical_only", "hits": sum(known) if known else None})
+          for (team, venue), records in sorted(venue_history.items()):
+              dated = sorted((r for r in records if isinstance(r[0], str) and r[0]), key=lambda r: (r[0], r[1]), reverse=True)
+              for window in (5, 10):
+                  recent = dated[:window]
+                  for market in ("first10_for", "first10_against"):
+                      for line in market_lines[market]:
+                          results = [line_result(r[2][market], line) for r in recent]
+                          known = [v for v in results if v is not None]
+                          print("Venue corner market line:", {"team_id": team, "venue": venue, "window": window, "market": market, "line": line, "sample": len(known), "missing": len(recent) - len(known), "window_shortfall": window - len(recent), "status": "missing" if not known else "insufficient" if len(known) < window else "historical_only", "hits": sum(known) if known else None})
           print("Team sample is exploratory only; it is not a pre-match signal or probability.")
           print("Minute 10 is excluded from <10:00 until source provides second-level event time.")
           PY
