@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T19:33:42.712526+00:00",
+  "checkedAt": "2026-12-13T20:39:32.457182+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 59,
   "totalCornersAvailable": 59,
@@ -8,30 +8,6 @@
   "historicalGamesFound": 59,
   "errors": [],
   "matches": [
-    {
-      "id": "401936213",
-      "league": "fifa.friendly",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "211",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "2659",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ]
-    },
     {
       "id": "401874820",
       "league": "ita.1",
@@ -533,6 +509,30 @@
           "teamId": "244",
           "homeAway": "away",
           "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401936213",
+      "league": "fifa.friendly",
+      "total": 6,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "211",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "2659",
+          "homeAway": "away",
+          "corners": 2
         }
       ]
     },
