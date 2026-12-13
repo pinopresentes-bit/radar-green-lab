@@ -150,6 +150,15 @@
     (early?"":". Menos de 5,5 combinados: "+(total.n?total.n-total.counts[3]+"/"+total.n:"—")+"; superior ao adversário: "+(leadership.n?leadership.wins+"/"+leadership.n:"—")+"; empate: "+(leadership.n?leadership.ties+"/"+leadership.n:"—"))+".";
   }).join(" ");
  }
+ function crossEarlyHistory(name,own,opponent){
+  const thresholds=[1,2,3];
+  return [5,10].map(n=>{
+   const scored=windowMetric(own.slots||[],n,"ownTen",thresholds);
+   const allowed=windowMetric(opponent.slots||[],n,"cededTen",thresholds);
+   const state=scored.n===n&&allowed.n===n?"histórico completo, não validado":"amostra incompleta";
+   return name+" — últimos "+n+" ("+state+"): "+metricText("próprios",scored,thresholds)+". "+metricText("cedidos pelo adversário",allowed,thresholds)+".";
+  }).join(" ");
+ }
  function historyRows(game,team,result){
   let markup='<div class="corner-row"><strong>'+esc(team.name)+'</strong> · '+result.available.length+'/'+result.checked+' partidas com escanteios publicados (até 10)</div>';
   if(!result.available.length)return markup+'<div class="corner-row">Esta competição não disponibilizou registros completos para a amostra.</div>';
@@ -187,7 +196,7 @@
   if($("corner-history"))$("corner-history").innerHTML=historyRows(game,game.home,h)+historyRows(game,game.away,a);
   if($("corner-source"))$("corner-source").textContent="Consultado em "+dateTime(new Date())+" (Brasília). Fonte: ESPN não oficial, links para as partidas acima. Nenhuma outra base foi checada automaticamente. TotalCorner: piloto técnico separado, sem integração de dados neste painel.";
   const coverage=game.home.name+" "+H.length+"/"+h.checked+"; "+game.away.name+" "+A.length+"/"+a.checked+". ";
-  set("individual10","Estudo histórico — NÃO VALIDADO",individualWindows(game.home.name,h,true)+" "+individualWindows(game.away.name,a,true));
+  set("individual10","Estudo histórico — NÃO VALIDADO",individualWindows(game.home.name,h,true)+" "+individualWindows(game.away.name,a,true)+" Cruzamento descritivo (amostras separadas, sem probabilidade): "+crossEarlyHistory(game.home.name,h,a)+" "+crossEarlyHistory(game.away.name,a,h));
   set("individualHT","Estudo histórico — NÃO VALIDADO",individualWindows(game.home.name,h,false)+" "+individualWindows(game.away.name,a,false));
   if(!H.length||!A.length){
    ["ten","first","second","total","team","venue","most"].forEach(s=>set(s,"Dados ausentes — NÃO VALIDADO",coverage+"Pelo menos uma equipe ficou sem partidas com totais confirmados."));
