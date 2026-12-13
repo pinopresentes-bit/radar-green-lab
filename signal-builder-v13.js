@@ -63,7 +63,17 @@ function firstCorners(s,tot){
  }
  return null;
 }
+function playedInHistoricalMatch(p){
+ if(p.starter===true)return true;
+ // A bench listing alone is not evidence of playing time.
+ const minutes=statNumber(p.stats,["minutesPlayed","minutes","mins"]);
+ if(Number.isFinite(minutes)&&minutes>0)return true;
+ return [["goals","goal"],["goalAssists","assists","assist"],["shotsOnTarget","shotsOnGoal","shots on target"]].some(aliases=>{
+  const v=statNumber(p.stats,aliases);return Number.isInteger(v)&&v>0&&v<=60;
+ });
+}
 function addStat(players,p,teamId){
+ if(!playedInHistoricalMatch(p))return;
  const k=String(teamId)+":"+normTeam(p.name);if(!p.name)return;
  if(!players[k])players[k]={name:p.name,goal:{n:0,total:0,hits:0},assist:{n:0,total:0,hits:0},goalAssist:{n:0,total:0,hits:0},shot:{n:0,total:0,hits:0}};
  for(const [type,aliases] of [["goal",["goals","goal"]],["assist",["goalAssists","assists","assist"]],["shot",["shotsOnTarget","shotsOnGoal","shots on target"]]]){
@@ -184,7 +194,18 @@ async function loadStudy(g){
    }catch{return {...x,corners:null,first:null,firstGoals:null,players:[]}}
   });
   const sample=(side,field)=>all.filter(x=>x.side===side&&x[field]!==null).map(x=>field==="first"?{first:x.first}:field==="firstGoals"?{firstGoals:x.firstGoals}:x.corners);
-  const players={};for(const x of all)for(const p of x.players)addStat(players,p,x.team.id);
+  const players={};const seenPlayerMatches=new Set();
+  for(const x of all){
+   const names=new Map();
+   for(const p of x.players){const name=normTeam(p.name);if(name)names.set(name,(names.get(name)||0)+1);}
+   for(const p of x.players){
+    const name=normTeam(p.name);
+    if(!name||names.get(name)!==1)continue; // ambiguous duplicate names: do not merge
+    const id=JSON.stringify([String(x.team.id),String(x.m.id),name]);
+    if(seenPlayerMatches.has(id))continue;
+    seenPlayerMatches.add(id);addStat(players,p,x.team.id);
+   }
+  }
   studies.set(key,{home,away,done:true,retryAt:home.length<5||away.length<5||sample('h','corners').length<5||sample('a','corners').length<5||sample('h','first').length<5||sample('a','first').length<5||sample('h','firstGoals').length<5||sample('a','firstGoals').length<5?Date.now()+300000:0,hCorners:sample("h","corners"),aCorners:sample("a","corners"),hHalves:sample("h","first"),aHalves:sample("a","first"),hFirstGoals:sample("h","firstGoals"),aFirstGoals:sample("a","firstGoals"),players});
  }catch{studies.set(key,{home:[],away:[],done:true,retryAt:Date.now()+300000,hCorners:[],aCorners:[],hHalves:[],aHalves:[],hFirstGoals:[],aFirstGoals:[],players:{}})}
  render();
