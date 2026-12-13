@@ -65,12 +65,21 @@ function firstCorners(s,tot){
 }
 function addStat(players,p,teamId){
  const k=String(teamId)+":"+normTeam(p.name);if(!p.name)return;
- if(!players[k])players[k]={name:p.name,goal:{n:0,total:0,hits:0},assist:{n:0,total:0,hits:0},shot:{n:0,total:0,hits:0}};
+ if(!players[k])players[k]={name:p.name,goal:{n:0,total:0,hits:0},assist:{n:0,total:0,hits:0},goalAssist:{n:0,total:0,hits:0},shot:{n:0,total:0,hits:0}};
  for(const [type,aliases] of [["goal",["goals","goal"]],["assist",["goalAssists","assists","assist"]],["shot",["shotsOnTarget","shotsOnGoal","shots on target"]]]){
   const v=statNumber(p.stats,aliases);
   if(v===null||v<0||v>60||!Number.isFinite(v))continue;
   const entry=players[k][type];entry.n++;entry.total+=v;if(v>0)entry.hits++;
  }
+ // Count joint outcomes only within the same player/match record.
+ const goal=statNumber(p.stats,["goals","goal"]),assist=statNumber(p.stats,["goalAssists","assists","assist"]);
+ const outcome=jointGoalAssist(goal,assist);
+ if(outcome!==null){const entry=players[k].goalAssist;entry.n++;entry.total+=outcome;entry.hits+=outcome;}
+}
+function jointGoalAssist(goal,assist){
+ const valid=v=>Number.isInteger(v)&&v>=0&&v<=60;
+ if(!valid(goal)||!valid(assist))return null;
+ return Number(goal>0||assist>0);
 }
 function pickPlayer(d,r,kind){
  if(!d?.done||!r?.home||!r?.away)return null;
@@ -116,10 +125,10 @@ function render(){
  const playerRow=(label,kind)=>{
   const p=pickPlayer(d,r,kind);
   return toRow(label,p?"🟡 "+p.name:"⚪ Sem jogador indicado",
-   p?p[kind].hits+"/"+p[kind].n+" jogos com pelo menos 1 "+(kind==="shot"?"chute no alvo":kind==="goal"?"gol":"assistência")+"; "+p[kind].total+" no total da amostra. Frequência observada, não garantia. Jogador listado pela ESPN; escalação oficial e odd ainda exigem conferência.":
+   p?p[kind].hits+"/"+p[kind].n+" jogos com pelo menos 1 "+(kind==="shot"?"chute no alvo":kind==="goal"?"gol":kind==="goalAssist"?"gol ou assistência":"assistência")+"; "+p[kind].total+(kind==="goalAssist"?" partidas com participação direta":" no total da amostra")+". Frequência observada, não garantia. Jogador listado pela ESPN; escalação oficial e odd ainda exigem conferência.":
    r?.home?.starters?.length===11&&r?.away?.starters?.length===11?"A ESPN listou 11 jogadores de cada lado, mas não há 5+ fichas individuais com estatística suficiente para este mercado. Escalação ESPN não é confirmação oficial.":"A ESPN ainda não listou 11 titulares de cada lado, ou não há histórico individual verificável de 5+ jogos. Conferir fonte oficial; o app não importa escalações das notificações.",!!p);
  };
- const has=extraGoals.some(([,m])=>m.ok)||one.ok||two.ok||both.ok||bothNo.ok||under.ok||firstGoal.ok||!!ct||!!cf||["goal","shot","assist"].some(kind=>!!pickPlayer(d,r,kind));
+ const has=extraGoals.some(([,m])=>m.ok)||one.ok||two.ok||both.ok||bothNo.ok||under.ok||firstGoal.ok||!!ct||!!cf||["goal","shot","assist","goalAssist"].some(kind=>!!pickPlayer(d,r,kind));
  const options=[
   {ok:one.ok,market:"Mais de 1,5 gols",detail:one.explain},
   {ok:firstGoal.ok,market:"Gol no 1º tempo (+0,5)",detail:firstGoal.explain},
@@ -133,7 +142,7 @@ function render(){
  const selected=options[0]||null;
  const coverage=d?.done?'<div class="am-warning">📚 Cobertura de dados: histórico de gols '+esc(h.length)+' jogos (mandante) e '+esc(a.length)+' jogos (visitante); escanteios totais '+esc(d.hCorners?.length||0)+' e '+esc(d.aCorners?.length||0)+'; escanteios 1º tempo com registros verificáveis '+esc(d.hHalves?.length||0)+' e '+esc(d.aHalves?.length||0)+'. Quando não houver cobertura por período, nenhum sinal de 1º tempo será calculado. Estatísticas ausentes não são zero. Fonte: registros ESPN; conferir em fonte oficial.</div>':'';
  const review=selected?'<div class="am-warning"><strong>🟡 ESTUDO PRELIMINAR</strong><br>'+esc(selected.market)+'<br>'+esc(selected.detail)+'<br>Próximo passo: conferir titulares oficiais e odd atual na casa. Histórico de 5 jogos não comprova vantagem; sem cotação verificada, não há avaliação de valor.</div>':'';
- status.textContent=d?.done?"14 mercados estudados · 0 sinais validados":"Consultando 14 mercados";
+ status.textContent=d?.done?"15 mercados estudados · 0 sinais validados":"Consultando 15 mercados";
  out.innerHTML='<div class="am-card"><small>📅 '+esc(dateTime(g.start))+' · '+esc(g.label)+'</small><h3>'+esc(g.home.name)+' × '+esc(g.away.name)+'</h3>'+
  '<div class="am-warning">⏱️ Partida e horário obtidos da agenda consultada. Confirme a programação e os titulares na fonte oficial antes de qualquer decisão. A ESPN não confirma escalação oficial. Estudos históricos não são sinais validados.</div>'+ 
   '<div class="am-warning">'+(has?"🟡 Mercados em observação estatística. Nenhuma aposta está validada.":(d?.done?(h.length>=5&&a.length>=5?"⚪ Nenhuma linha atingiu o critério de estudo.":"⚪ Histórico insuficiente para indicar uma linha."):"⏳ Conferindo as fichas das partidas."))+'</div>'+
@@ -150,6 +159,7 @@ function render(){
  playerRow("🎯 Jogador para marcar gol","goal")+
  playerRow("🎯 Chutes no alvo","shot")+
  playerRow("👟 Assistências","assist")+
+ playerRow("⚽ Gol ou assistência (mesma partida)","goalAssist")+
  '</div><div class="am-footer">Cada mercado é avaliado separadamente. Não combinar automaticamente. Confirmar escalações oficiais e odds. Marcador é apenas candidato condicionado a titulares oficiais; não é aposta validada. Escanteios por tempo exigem eventos reais.</div>'+
  '<button class="am-cta" id="assembledOpen">Ver análise completa e titulares</button></div>';
  document.getElementById("assembledOpen").onclick=()=>openDetail(key);
