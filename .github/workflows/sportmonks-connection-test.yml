@@ -312,6 +312,22 @@ jobs:
                   "first10_matches": n10, "avg_for_first10": round(row["for_first10"] / n10, 2) if n10 else None, "avg_against_first10": round(row["against_first10"] / n10, 2) if n10 else None})
           # Keep rejected finished fixtures in the chronological window as unknown,
           # rather than silently replacing them with older reconciled matches.
+          def verified_ft_total(rows, teams):
+              totals = corner_map(rows)
+              if totals is None or set(totals) != teams:
+                  return None
+              selected = [r for r in rows if isinstance(r, dict) and r.get("type_id") == 34]
+              if {r.get("location") for r in selected} != {"home", "away"}:
+                  return None
+              return sum(totals.values())
+          test_rows = [{"type_id": 34, "participant_id": 1, "location": "home", "data": {"value": 0}}, {"type_id": 34, "participant_id": 2, "location": "away", "data": {"value": 0}}]
+          assert verified_ft_total(test_rows, {1, 2}) == 0
+          assert verified_ft_total(test_rows, {1, 3}) is None
+          assert verified_ft_total(test_rows[:1], {1, 2}) is None
+          assert verified_ft_total(test_rows + test_rows[:1], {1, 2}) is None
+          assert verified_ft_total([test_rows[0], dict(test_rows[1], location="home")], {1, 2}) is None
+          print("Independent FT total smoke checks passed")
+          ft_stats_only_fixtures = set()
           missing_fixture_history = 0
           for f in sample:
               participants = f.get("participants") or []
@@ -321,7 +337,13 @@ jobs:
               for team in teams:
                   if any(r[1] == f["id"] for r in market_history[team]):
                       continue
-                  unknown = (f.get("starting_at"), f["id"], {market: None for market in market_lines})
+                  values = {market: None for market in market_lines}
+                  # A missing minute timeline must not erase independently published FT statistics.
+                  ft = verified_ft_total(f.get("statistics"), teams)
+                  if ft is not None:
+                      values["ft"] = ft
+                      ft_stats_only_fixtures.add(f["id"])
+                  unknown = (f.get("starting_at"), f["id"], values)
                   market_history[team].append(unknown)
                   missing_fixture_history += 1
                   locations = {p.get("meta", {}).get("location") for p in participants
@@ -329,6 +351,7 @@ jobs:
                   if locations in ({"home"}, {"away"}):
                       venue_history[(team, next(iter(locations)))].append(unknown)
           print("Rejected fixture team histories retained as unknown:", missing_fixture_history)
+          print("FT fixtures recovered from published totals only (no temporal coverage):", len(ft_stats_only_fixtures))
           for team, records in sorted(market_history.items()):
               dated = sorted((r for r in records if isinstance(r[0], str) and r[0]), key=lambda r: (r[0], r[1]), reverse=True)
               for window in (5, 10):
