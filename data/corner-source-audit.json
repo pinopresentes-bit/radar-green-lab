@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-14T05:06:52.233181+00:00",
+  "checkedAt": "2026-12-14T07:20:03.883726+00:00",
   "source": "ESPN public unofficial API",
-  "gamesChecked": 57,
-  "totalCornersAvailable": 57,
+  "gamesChecked": 58,
+  "totalCornersAvailable": 58,
   "periodCornersVerified": 0,
   "scheduledSkipped": 5,
-  "historicalGamesFound": 57,
+  "historicalGamesFound": 58,
   "errors": [],
   "matches": [
     {
@@ -1277,6 +1277,30 @@
           "teamId": "133",
           "homeAway": "away",
           "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401938872",
+      "league": "mex.1",
+      "total": 15,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "219",
+          "homeAway": "home",
+          "corners": 11
+        },
+        {
+          "teamId": "218",
+          "homeAway": "away",
+          "corners": 4
         }
       ]
     },
