@@ -29,6 +29,41 @@ function history(rows,id,cutoff,complete){
   return {requested:n,located:sample.length,ht:valid.filter(x=>x.ht).length,ft:valid.filter(x=>x.ft).length,second:valid.filter(x=>x.reconciled).length,reconciled:valid.filter(x=>x.reconciled).length};
  })};
 }
+// Sportmonks V3 timeline type 126 is Corner (not the statistic type 34).
+// Integer minute 10 is ambiguous without a documented seconds convention.
+// No early count is released unless BOTH team/period totals reconcile.
+function cornerTimeline(f,ids,first,second,ht,st){
+ const fail=reason=>({reason,counts:null});
+ if(!ht||!st)return fail("period_totals_unavailable");
+ if(!Array.isArray(f.timeline))return fail("timeline_missing");
+ if(!Number.isSafeInteger(f.id)||!Number.isSafeInteger(first?.id)||!Number.isSafeInteger(second?.id)||first.id===second.id)return fail("period_identity_missing");
+ const seen=new Map(),totals=[[0,0],[0,0]],early=[0,0];
+ let ambiguous=false;
+ for(const e of f.timeline){
+  if(!e||typeof e!=="object")return fail("invalid_timeline_record");
+  if(Number(e.type_id)!==126)continue;
+  const side=ids.indexOf(String(e.participant_id));
+  const half=e.period_id===first.id?0:e.period_id===second.id?1:-1;
+  if(!Number.isSafeInteger(e.id)||e.fixture_id!==f.id||side<0||half<0||!Number.isSafeInteger(e.minute)||e.minute<0||
+     (e.extra_minute!=null&&(!Number.isSafeInteger(e.extra_minute)||e.extra_minute<0))||
+     (e.rescinded!=null&&e.rescinded!==false))return fail("invalid_corner_record");
+  const extra=e.extra_minute??0;
+  if(half===0&&(e.minute>45||(extra>0&&e.minute!==45)))return fail("invalid_corner_clock");
+  const signature=JSON.stringify([side,half,e.minute,extra]);
+  if(seen.has(e.id)){
+   if(seen.get(e.id)!==signature)return fail("conflicting_event_id");
+   continue;
+  }
+  seen.set(e.id,signature);totals[half][side]++;
+  if(half===0){
+   if(e.minute===10)ambiguous=true;
+   else if(e.minute<10)early[side]++;
+  }
+ }
+ if(totals[0].some((v,i)=>v!==ht[i])||totals[1].some((v,i)=>v!==st[i]))return fail("timeline_total_mismatch");
+ if(ambiguous)return fail("minute_10_ambiguous");
+ return {reason:"reconciled",counts:early};
+}
 // Pure calculations for private authorized use; no API data is printed or persisted.
 function matchRecord(f,id){
  const status=inspect(f);
@@ -46,10 +81,13 @@ function matchRecord(f,id){
  // Only expose half-specific records if both halves reconcile with full-time totals.
  const first=f.periods?.find(p=>p.type_id===1&&p.ended!=null&&p.ticking===false);
  const second=f.periods?.find(p=>p.type_id===2&&p.ended!=null&&p.ticking===false);
+ const ht=status.reconciled?pair(first?.statistics):null,st=status.reconciled?pair(second?.statistics):null;
+ const toSides=r=>r?(i===0?[r.own,r.ceded]:[r.ceded,r.own]):null;
+ const timeline=cornerTimeline(f,ids,first,second,toSides(ht),toSides(st));
  return {id:f.id,timestamp:f.starting_at_timestamp,venue:i===0?"home":"away",
-  ht:status.reconciled?pair(first?.statistics):null,ft:status.ft?pair(f.statistics):null,
-  second:status.reconciled?pair(second?.statistics):null,
-  early:null,source:"Sportmonks",independentVerified:false};
+  ht,ft:status.ft?pair(f.statistics):null,second:st,
+  early:timeline.counts?{own:timeline.counts[i],ceded:timeline.counts[1-i]}:null,
+  earlyReason:timeline.reason,source:"Sportmonks",independentVerified:false};
 }
 function metric(records,key,lines){
  const valid=records.map(r=>r?.[key]).filter(Boolean);
@@ -67,8 +105,8 @@ function privateSummary(rows,id,cutoff,complete){
  const {sorted,bad}=sampleHistory(rows,id,cutoff);
  return {paginationComplete:complete,duplicateIds:bad.size,independentVerified:false,windows:[5,10].map(n=>{
   const records=sorted.slice(0,n).map(f=>bad.has(f.id)?null:matchRecord(f,id));
-  const analyze=rs=>({located:rs.length,ht:metric(rs,"ht",[2.5,3.5,4.5,5.5]),second:metric(rs,"second",[2.5,3.5,4.5,5.5]),ft:metric(rs,"ft",[6.5,7.5,8.5,9.5,10.5])});
-  return {requested:n,...analyze(records),home:analyze(records.filter(r=>r?.venue==="home")),away:analyze(records.filter(r=>r?.venue==="away")),early:null};
+  const analyze=rs=>({located:rs.length,ht:metric(rs,"ht",[2.5,3.5,4.5,5.5]),second:metric(rs,"second",[2.5,3.5,4.5,5.5]),early:metric(rs,"early",[0.5,1.5,2.5]),ft:metric(rs,"ft",[6.5,7.5,8.5,9.5,10.5])});
+  return {requested:n,...analyze(records),home:analyze(records.filter(r=>r?.venue==="home")),away:analyze(records.filter(r=>r?.venue==="away")),earlyReasons:records.reduce((acc,r)=>{const k=r?.earlyReason??"record_unavailable";acc[k]=(acc[k]??0)+1;return acc;},{})};
  })};
 }
 // Public reference: https://www.totalcorner.com/stats/liverpool-vs-leeds/204738265
@@ -90,6 +128,7 @@ function compareControl(rows,ref){
  return {identity:"matched",ht:compare(record?.ht,ref.ht),ft:compare(record?.ft,ref.ft),early:"unavailable"};
 }
 async function live(){
+ const timelineProbe=process.argv.includes("--timeline-probe");
  const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");return;}
  let calls=0;
  async function query(path,params){
@@ -110,7 +149,7 @@ async function live(){
   for(let i=0;i<ids.length;i++){
    const rows=[];let complete=false;
    for(let page=1;page<=2;page++){
-    const body=await query("fixtures/between/2026-09-01/2026-12-11/"+ids[i],{include:"participants;state;statistics;periods.statistics",per_page:50,page});
+    const body=await query("fixtures/between/2026-09-01/2026-12-11/"+ids[i],{include:"participants;state;statistics;periods.statistics"+(timelineProbe?";timeline":""),per_page:50,page});
     rows.push(...body.data);
     if(body.pagination?.has_more===false){complete=true;break;}
     if(body.pagination?.has_more!==true)break;
@@ -119,7 +158,7 @@ async function live(){
    console.log(i===0?"LIVERPOOL_COVERAGE":"LEEDS_COVERAGE",JSON.stringify(history(rows,ids[i],cutoff,complete)));
    const stats=privateSummary(rows,ids[i],cutoff,complete);
    // Only coverage counters may appear in public Actions logs.
-   console.log(i===0?"LIVERPOOL_AGGREGATION":"LEEDS_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,second:w.second.n,ft:w.ft.n,earlyAvailable:false}))));
+   console.log(i===0?"LIVERPOOL_AGGREGATION":"LEEDS_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,second:w.second.n,ft:w.ft.n,earlyAvailable:w.early.n>0,early:w.early.n,earlyReasons:w.earlyReasons}))));
    console.log(i===0?"LIVERPOOL_CONTROL":"LEEDS_CONTROL",JSON.stringify(compareControl(rows,controls[i])));
   }
  }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
@@ -163,7 +202,33 @@ function test(){
  a.equal(history([full],1,101,true).windows[0].second,1);
  a.equal(privateSummary([full,full],1,101,true).windows[0].second.n,0);
  a.equal(privateSummary([zero],1,101,true).windows[0].second.combined[0].hits,0);
- console.log("39 history checks passed");
+ const ev=(id,side,period,minute)=>({id,fixture_id:1,participant_id:side,period_id:period,type_id:126,minute,extra_minute:null});
+ const withTimeline={...full,periods:full.periods.map((p,i)=>({...p,id:100+i})),timeline:[
+  ev(1,1,100,2),ev(2,1,100,9),ev(3,1,100,20),ev(4,2,100,11),ev(5,2,100,22),
+  ev(6,1,101,46),ev(7,1,101,55),ev(8,1,101,61),ev(9,2,101,49),ev(10,2,101,60),ev(11,2,101,70)
+ ]};
+ a.deepEqual(matchRecord(withTimeline,1).early,{own:2,ceded:0});
+ a.deepEqual(matchRecord(withTimeline,2).early,{own:0,ceded:2});
+ a.equal(matchRecord(withTimeline,1).earlyReason,"reconciled");
+ a.deepEqual(matchRecord({...withTimeline,timeline:[...withTimeline.timeline,withTimeline.timeline[0]]},1).early,{own:2,ceded:0});
+ a.equal(matchRecord({...withTimeline,timeline:[...withTimeline.timeline,{...withTimeline.timeline[0],minute:3}]},1).earlyReason,"conflicting_event_id");
+ a.equal(matchRecord({...withTimeline,timeline:withTimeline.timeline.slice(1)},1).earlyReason,"timeline_total_mismatch");
+ a.equal(matchRecord({...withTimeline,timeline:[]},1).early,null);
+ a.equal(matchRecord({...withTimeline,timeline:undefined},1).earlyReason,"timeline_missing");
+ const alter=e=>({...withTimeline,timeline:[e,...withTimeline.timeline.slice(1)]});
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],minute:10}),1).earlyReason,"minute_10_ambiguous");
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],period_id:999}),1).earlyReason,"invalid_corner_record");
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],fixture_id:999}),1).early,null);
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],participant_id:999}),1).early,null);
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],minute:null}),1).early,null);
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],rescinded:true}),1).early,null);
+ const late={...withTimeline,timeline:withTimeline.timeline.map(e=>({...e,minute:e.minute<10?12:e.minute}))};
+ a.deepEqual(matchRecord(late,1).early,{own:0,ceded:0});
+ const es=privateSummary([withTimeline],1,101,true).windows[0].early;
+ a.deepEqual(es.combined.map(x=>x.hits),[1,1,0]);
+ a.equal(privateSummary([full],1,101,true).windows[0].early.combined[0].hits,null);
+ a.equal(privateSummary([late],1,101,true).windows[0].early.combined[0].hits,0);
+ console.log("57 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
 module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
