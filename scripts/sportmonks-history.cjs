@@ -26,7 +26,7 @@ function history(rows,id,cutoff,complete){
  const {sorted,bad}=sampleHistory(rows,id,cutoff);
  return {paginationComplete:complete,duplicateIds:bad.size,windows:[5,10].map(n=>{
   const sample=sorted.slice(0,n),valid=sample.filter(f=>!bad.has(f.id)).map(inspect);
-  return {requested:n,located:sample.length,ht:valid.filter(x=>x.ht).length,ft:valid.filter(x=>x.ft).length,reconciled:valid.filter(x=>x.reconciled).length};
+  return {requested:n,located:sample.length,ht:valid.filter(x=>x.ht).length,ft:valid.filter(x=>x.ft).length,second:valid.filter(x=>x.reconciled).length,reconciled:valid.filter(x=>x.reconciled).length};
  })};
 }
 // Pure calculations for private authorized use; no API data is printed or persisted.
@@ -43,10 +43,12 @@ function matchRecord(f,id){
   if(values.some(v=>v.length!==1||!Number.isSafeInteger(v[0].data?.value)||v[0].data.value<0))return null;
   return {own:values[i][0].data.value,ceded:values[1-i][0].data.value};
  };
- // Only expose first half if both halves reconcile with full-time totals.
+ // Only expose half-specific records if both halves reconcile with full-time totals.
  const first=f.periods?.find(p=>p.type_id===1&&p.ended!=null&&p.ticking===false);
+ const second=f.periods?.find(p=>p.type_id===2&&p.ended!=null&&p.ticking===false);
  return {id:f.id,timestamp:f.starting_at_timestamp,venue:i===0?"home":"away",
   ht:status.reconciled?pair(first?.statistics):null,ft:status.ft?pair(f.statistics):null,
+  second:status.reconciled?pair(second?.statistics):null,
   early:null,source:"Sportmonks",independentVerified:false};
 }
 function metric(records,key,lines){
@@ -65,7 +67,7 @@ function privateSummary(rows,id,cutoff,complete){
  const {sorted,bad}=sampleHistory(rows,id,cutoff);
  return {paginationComplete:complete,duplicateIds:bad.size,independentVerified:false,windows:[5,10].map(n=>{
   const records=sorted.slice(0,n).map(f=>bad.has(f.id)?null:matchRecord(f,id));
-  const analyze=rs=>({located:rs.length,ht:metric(rs,"ht",[2.5,3.5,4.5,5.5]),ft:metric(rs,"ft",[6.5,7.5,8.5,9.5,10.5])});
+  const analyze=rs=>({located:rs.length,ht:metric(rs,"ht",[2.5,3.5,4.5,5.5]),second:metric(rs,"second",[2.5,3.5,4.5,5.5]),ft:metric(rs,"ft",[6.5,7.5,8.5,9.5,10.5])});
   return {requested:n,...analyze(records),home:analyze(records.filter(r=>r?.venue==="home")),away:analyze(records.filter(r=>r?.venue==="away")),early:null};
  })};
 }
@@ -117,7 +119,7 @@ async function live(){
    console.log(i===0?"LIVERPOOL_COVERAGE":"LEEDS_COVERAGE",JSON.stringify(history(rows,ids[i],cutoff,complete)));
    const stats=privateSummary(rows,ids[i],cutoff,complete);
    // Only coverage counters may appear in public Actions logs.
-   console.log(i===0?"LIVERPOOL_AGGREGATION":"LEEDS_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,ft:w.ft.n,earlyAvailable:false}))));
+   console.log(i===0?"LIVERPOOL_AGGREGATION":"LEEDS_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,second:w.second.n,ft:w.ft.n,earlyAvailable:false}))));
    console.log(i===0?"LIVERPOOL_CONTROL":"LEEDS_CONTROL",JSON.stringify(compareControl(rows,controls[i])));
   }
  }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
@@ -150,7 +152,18 @@ function test(){
  a.equal(compareControl([full],{...control,day:"1970-01-02"}).identity,"unresolved");
  a.equal(compareControl([full,full],control).identity,"unresolved");
  a.equal(compareControl([{...full,periods:[]}],control).ht,"unavailable");
- console.log("29 history checks passed");
+ a.deepEqual(rec.second,{own:3,ceded:3});
+ a.deepEqual(matchRecord(full,2).second,{own:3,ceded:3});
+ a.equal(matchRecord({...full,periods:[]},1).second,null);
+ a.equal(matchRecord({...full,statistics:st(7,5)},1).second,null);
+ const zero={...full,statistics:st(3,2),periods:[full.periods[0],{...full.periods[1],statistics:st(0,0)}]};
+ a.deepEqual(matchRecord(zero,1).second,{own:0,ceded:0});
+ a.deepEqual(p.second.combined[3],{over:5.5,hits:1,n:1});
+ a.equal(p.away.second.ownMean,null);
+ a.equal(history([full],1,101,true).windows[0].second,1);
+ a.equal(privateSummary([full,full],1,101,true).windows[0].second.n,0);
+ a.equal(privateSummary([zero],1,101,true).windows[0].second.combined[0].hits,0);
+ console.log("39 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
 module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
