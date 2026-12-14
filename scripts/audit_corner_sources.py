@@ -95,7 +95,7 @@ def event_period(event):
 # historical corner totals cannot exist. Audit finished matches instead.
 candidates = {}
 for game in games:
-    if game.get("status") == "STATUS_FINAL":
+    if game.get("status") in ("STATUS_FINAL", "STATUS_FULL_TIME"):
         candidates[(game["league"], str(game["id"]))] = game
     else:
         report["scheduledSkipped"] += 1
@@ -108,7 +108,7 @@ for league in leagues:
             board = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard?dates={date}&limit=100")
             for event in board.get("events", []):
                 status = event.get("status", {}).get("type", {})
-                if status.get("completed") is True or status.get("name") == "STATUS_FINAL":
+                if status.get("completed") is True or status.get("name") in ("STATUS_FINAL", "STATUS_FULL_TIME"):
                     event_id = str(event.get("id") or "")
                     if event_id:
                         candidates[(league, event_id)] = {"league": league, "id": event_id}
@@ -189,6 +189,8 @@ for (league, event), game in list(candidates.items())[:60]:
         entry["status"] = "fetch_error"
         report["errors"].append({"league": league, "event": event, "error": type(exc).__name__})
     report["matches"].append(entry)
+
+report["first10Verified"] = sum(m.get("first10") is not None for m in report["matches"])
 
 (ROOT / "corner-source-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Checked {report['gamesChecked']} | total {report['totalCornersAvailable']} | periods {report['periodCornersVerified']} | historical {report['historicalGamesFound']} | skipped live/future {report['scheduledSkipped']} | errors {len(report['errors'])}")
