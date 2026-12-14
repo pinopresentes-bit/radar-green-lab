@@ -4,312 +4,12 @@
     "leagues": 31,
     "requests": 124,
     "failed": 16,
-    "future_games": 10
+    "future_games": 12
   },
-  "generated_at_utc": "2026-12-14T02:25:04.100656+00:00",
+  "generated_at_utc": "2026-12-14T04:12:59.829926+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
-    {
-      "id": "401877506",
-      "league": "jpn.1",
-      "start": "2026-12-13T05:00Z",
-      "home": "Fagiano Okayama",
-      "away": "Kashiwa Reysol",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877517",
-      "league": "jpn.1",
-      "start": "2026-12-13T05:00Z",
-      "home": "Kyoto Sanga",
-      "away": "JEF United Ichihara-Chiba",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877505",
-      "league": "jpn.1",
-      "start": "2026-12-13T05:00Z",
-      "home": "Sanfrecce Hiroshima",
-      "away": "Kashima Antlers",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877504",
-      "league": "jpn.1",
-      "start": "2026-12-13T06:00Z",
-      "home": "Avispa Fukuoka",
-      "away": "FC Tokyo",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877518",
-      "league": "jpn.1",
-      "start": "2026-12-13T06:00Z",
-      "home": "Nagoya Grampus",
-      "away": "Mito Hollyhock",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401877508",
-      "league": "jpn.1",
-      "start": "2026-12-13T06:00Z",
-      "home": "Urawa Red Diamonds",
-      "away": "Kawasaki Frontale",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401892123",
-      "league": "aus.1",
-      "start": "2026-12-13T08:00Z",
-      "home": "Western Sydney Wanderers FC",
-      "away": "Wellington Phoenix",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401875007",
-      "league": "ita.1",
-      "start": "2026-12-13T11:30Z",
-      "home": "Lazio",
-      "away": "AS Roma",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401925390",
-      "league": "ind.1",
-      "start": "2026-12-13T11:30Z",
-      "home": "Mumbai City FC",
-      "away": "East Bengal FC",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882776",
-      "league": "esp.1",
-      "start": "2026-12-13T13:00Z",
-      "home": "Atlético Madrid",
-      "away": "Valencia",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401878746",
-      "league": "eng.1",
-      "start": "2026-12-13T14:00Z",
-      "home": "Arsenal",
-      "away": "AFC Bournemouth",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401878745",
-      "league": "eng.1",
-      "start": "2026-12-13T14:00Z",
-      "home": "Brighton & Hove Albion",
-      "away": "Everton",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401878741",
-      "league": "eng.1",
-      "start": "2026-12-13T14:00Z",
-      "home": "Sunderland",
-      "away": "Nottingham Forest",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401874766",
-      "league": "ita.1",
-      "start": "2026-12-13T14:00Z",
-      "home": "Internazionale",
-      "away": "Torino",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876372",
-      "league": "fra.1",
-      "start": "2026-12-13T14:00Z",
-      "home": "Lorient",
-      "away": "Lille",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401925389",
-      "league": "ind.1",
-      "start": "2026-12-13T14:00Z",
-      "home": "Churchill Brothers",
-      "away": "FC GOA",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884706",
-      "league": "ger.1",
-      "start": "2026-12-13T14:30Z",
-      "home": "Mainz",
-      "away": "SC Freiburg",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882774",
-      "league": "esp.1",
-      "start": "2026-12-13T15:15Z",
-      "home": "Deportivo",
-      "away": "Athletic Club",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876369",
-      "league": "fra.1",
-      "start": "2026-12-13T16:15Z",
-      "home": "Stade Rennais",
-      "away": "AS Monaco",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879208",
-      "league": "eng.1",
-      "start": "2026-12-13T16:30Z",
-      "home": "Coventry City",
-      "away": "Aston Villa",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884707",
-      "league": "ger.1",
-      "start": "2026-12-13T16:30Z",
-      "home": "TSG Hoffenheim",
-      "away": "Bayern Munich",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401874761",
-      "league": "ita.1",
-      "start": "2026-12-13T17:00Z",
-      "home": "Parma",
-      "away": "Fiorentina",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882768",
-      "league": "esp.1",
-      "start": "2026-12-13T17:30Z",
-      "home": "Real Sociedad",
-      "away": "Getafe",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401884702",
-      "league": "ger.1",
-      "start": "2026-12-13T18:30Z",
-      "home": "Werder Bremen",
-      "away": "Bayer Leverkusen",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401879207",
-      "league": "eng.1",
-      "start": "2026-12-13T19:00Z",
-      "home": "Crystal Palace",
-      "away": "Manchester United",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401875028",
-      "league": "ita.1",
-      "start": "2026-12-13T19:45Z",
-      "home": "Napoli",
-      "away": "AC Milan",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401876368",
-      "league": "fra.1",
-      "start": "2026-12-13T19:45Z",
-      "home": "Lyon",
-      "away": "Marseille",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401882769",
-      "league": "esp.1",
-      "start": "2026-12-13T20:00Z",
-      "home": "Real Madrid",
-      "away": "Osasuna",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401930977",
-      "league": "fifa.friendly",
-      "start": "2026-12-13T20:30Z",
-      "home": "United States",
-      "away": "Jamaica",
-      "state": "post",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
-    {
-      "id": "401938872",
-      "league": "mex.1",
-      "start": "2026-12-14T02:07Z",
-      "home": "Guadalajara",
-      "away": "Cruz Azul",
-      "state": "in",
-      "source": "ESPN (não oficial)",
-      "agenda_status": "fora da janela pré-jogo"
-    },
     {
       "id": "401925388",
       "league": "ind.1",
@@ -319,7 +19,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 694,
+      "minutes_to_start": 587,
       "validation_deadline": "2026-12-14T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -332,7 +32,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 904,
+      "minutes_to_start": 797,
       "validation_deadline": "2026-12-14T17:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -345,7 +45,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1039,
+      "minutes_to_start": 932,
       "validation_deadline": "2026-12-14T19:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -358,7 +58,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1054,
+      "minutes_to_start": 947,
       "validation_deadline": "2026-12-14T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -371,7 +71,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1054,
+      "minutes_to_start": 947,
       "validation_deadline": "2026-12-14T19:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -384,7 +84,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1804,
+      "minutes_to_start": 1697,
       "validation_deadline": "2026-12-15T08:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -397,7 +97,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3334,
+      "minutes_to_start": 3227,
       "validation_deadline": "2026-12-16T09:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -410,7 +110,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3334,
+      "minutes_to_start": 3227,
       "validation_deadline": "2026-12-16T09:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -423,7 +123,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3424,
+      "minutes_to_start": 3317,
       "validation_deadline": "2026-12-16T11:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -436,8 +136,34 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3574,
+      "minutes_to_start": 3467,
       "validation_deadline": "2026-12-16T13:40:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401925385",
+      "league": "ind.1",
+      "start": "2026-12-17T11:30Z",
+      "home": "Mumbai City FC",
+      "away": "Mohun Bagan Super Giant",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4757,
+      "validation_deadline": "2026-12-17T11:10:00+00:00",
+      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+    },
+    {
+      "id": "401925384",
+      "league": "ind.1",
+      "start": "2026-12-17T14:00Z",
+      "home": "Bengaluru FC",
+      "away": "East Bengal FC",
+      "state": "pre",
+      "source": "ESPN (não oficial)",
+      "agenda_status": "em estudo",
+      "minutes_to_start": 4907,
+      "validation_deadline": "2026-12-17T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     }
   ],
@@ -459,12 +185,7 @@
     },
     {
       "league": "kor.1",
-      "date": "20261213",
-      "error": "HTTPError"
-    },
-    {
-      "league": "mas.1",
-      "date": "20261213",
+      "date": "20261217",
       "error": "HTTPError"
     },
     {
@@ -474,17 +195,17 @@
     },
     {
       "league": "mas.1",
+      "date": "20261216",
+      "error": "HTTPError"
+    },
+    {
+      "league": "mas.1",
       "date": "20261215",
       "error": "HTTPError"
     },
     {
       "league": "mas.1",
-      "date": "20261216",
-      "error": "HTTPError"
-    },
-    {
-      "league": "vie.1",
-      "date": "20261213",
+      "date": "20261217",
       "error": "HTTPError"
     },
     {
@@ -508,8 +229,13 @@
       "error": "HTTPError"
     },
     {
+      "league": "vie.1",
+      "date": "20261217",
+      "error": "HTTPError"
+    },
+    {
       "league": "sau.1",
-      "date": "20261215",
+      "date": "20261217",
       "error": "HTTPError"
     },
     {
@@ -519,7 +245,7 @@
     },
     {
       "league": "sau.1",
-      "date": "20261213",
+      "date": "20261215",
       "error": "HTTPError"
     }
   ],
