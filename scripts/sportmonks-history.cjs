@@ -57,6 +57,7 @@ function metric(records,key,lines){
   own:[1,2,3,4].map(t=>({atLeast:t,...freq(r=>r.own>=t)})),
   ceded:[1,2,3,4].map(t=>({atLeast:t,...freq(r=>r.ceded>=t)})),
   combined:lines.map(t=>({over:t,...freq(r=>r.own+r.ceded>t)})),
+  under45:key==="ht"?freq(r=>r.own+r.ceded<4.5):null,
   under55:key==="ht"?freq(r=>r.own+r.ceded<5.5):null,
   wins:freq(r=>r.own>r.ceded),ties:freq(r=>r.own===r.ceded)};
 }
@@ -139,6 +140,7 @@ function test(){
  a.equal(rec.early,null);a.equal(matchRecord({...full,periods:[]},1).ht,null);
  const p=privateSummary([full,{...f,id:2,starting_at_timestamp:90}],1,101,true).windows[0];
  a.equal(p.located,2);a.equal(p.ht.n,1);a.deepEqual(p.ht.combined[2],{over:4.5,hits:1,n:1});
+ a.deepEqual(p.ht.under45,{hits:0,n:1});a.deepEqual(p.away.ht.under45,{hits:null,n:0});
  a.deepEqual(p.ht.under55,{hits:1,n:1});a.deepEqual(p.ht.ties,{hits:0,n:1});a.equal(p.ft.ownMean,6);
  a.equal(p.away.ht.n,0);a.equal(p.away.ht.ownMean,null);a.equal(p.away.ht.own[0].hits,null);
  a.equal(privateSummary([full,full],1,101,true).windows[0].ht.n,0);
@@ -148,7 +150,7 @@ function test(){
  a.equal(compareControl([full],{...control,day:"1970-01-02"}).identity,"unresolved");
  a.equal(compareControl([full,full],control).identity,"unresolved");
  a.equal(compareControl([{...full,periods:[]}],control).ht,"unavailable");
- console.log("27 history checks passed");
+ console.log("29 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
 module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
