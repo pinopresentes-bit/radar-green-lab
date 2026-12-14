@@ -1,13 +1,181 @@
 {
-  "checkedAt": "2026-12-14T00:50:40.623421+00:00",
+  "checkedAt": "2026-12-14T03:02:19.127081+00:00",
   "source": "ESPN public unofficial API",
-  "gamesChecked": 59,
-  "totalCornersAvailable": 59,
+  "gamesChecked": 57,
+  "totalCornersAvailable": 57,
   "periodCornersVerified": 0,
   "scheduledSkipped": 21,
-  "historicalGamesFound": 59,
+  "historicalGamesFound": 57,
   "errors": [],
   "matches": [
+    {
+      "id": "401930977",
+      "league": "fifa.friendly",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "660",
+          "homeAway": "home",
+          "corners": 9
+        },
+        {
+          "teamId": "1038",
+          "homeAway": "away",
+          "corners": 2
+        }
+      ]
+    },
+    {
+      "id": "401936213",
+      "league": "fifa.friendly",
+      "total": 6,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "211",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "2659",
+          "homeAway": "away",
+          "corners": 2
+        }
+      ]
+    },
+    {
+      "id": "401878746",
+      "league": "eng.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "359",
+          "homeAway": "home",
+          "corners": 5
+        },
+        {
+          "teamId": "349",
+          "homeAway": "away",
+          "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401878745",
+      "league": "eng.1",
+      "total": 7,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "331",
+          "homeAway": "home",
+          "corners": 1
+        },
+        {
+          "teamId": "368",
+          "homeAway": "away",
+          "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401878741",
+      "league": "eng.1",
+      "total": 5,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "366",
+          "homeAway": "home",
+          "corners": 3
+        },
+        {
+          "teamId": "393",
+          "homeAway": "away",
+          "corners": 2
+        }
+      ]
+    },
+    {
+      "id": "401879208",
+      "league": "eng.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "388",
+          "homeAway": "home",
+          "corners": 4
+        },
+        {
+          "teamId": "362",
+          "homeAway": "away",
+          "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401879207",
+      "league": "eng.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "384",
+          "homeAway": "home",
+          "corners": 0
+        },
+        {
+          "teamId": "360",
+          "homeAway": "away",
+          "corners": 10
+        }
+      ]
+    },
     {
       "id": "401879206",
       "league": "eng.1",
@@ -105,9 +273,9 @@
       ]
     },
     {
-      "id": "401879212",
-      "league": "eng.1",
-      "total": 16,
+      "id": "401882776",
+      "league": "esp.1",
+      "total": 5,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -117,86 +285,86 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "368",
-          "homeAway": "home",
-          "corners": 11
-        },
-        {
-          "teamId": "370",
-          "homeAway": "away",
-          "corners": 5
-        }
-      ]
-    },
-    {
-      "id": "401878748",
-      "league": "eng.1",
-      "total": 16,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "361",
-          "homeAway": "home",
-          "corners": 16
-        },
-        {
-          "teamId": "366",
-          "homeAway": "away",
-          "corners": 0
-        }
-      ]
-    },
-    {
-      "id": "401879209",
-      "league": "eng.1",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "367",
+          "teamId": "1068",
           "homeAway": "home",
           "corners": 3
         },
         {
-          "teamId": "359",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401936213",
-      "league": "fifa.friendly",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "211",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "2659",
+          "teamId": "94",
           "homeAway": "away",
           "corners": 2
+        }
+      ]
+    },
+    {
+      "id": "401882774",
+      "league": "esp.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "90",
+          "homeAway": "home",
+          "corners": 2
+        },
+        {
+          "teamId": "93",
+          "homeAway": "away",
+          "corners": 8
+        }
+      ]
+    },
+    {
+      "id": "401882768",
+      "league": "esp.1",
+      "total": 13,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "89",
+          "homeAway": "home",
+          "corners": 10
+        },
+        {
+          "teamId": "2922",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401882769",
+      "league": "esp.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "86",
+          "homeAway": "home",
+          "corners": 10
+        },
+        {
+          "teamId": "97",
+          "homeAway": "away",
+          "corners": 0
         }
       ]
     },
@@ -369,9 +537,9 @@
       ]
     },
     {
-      "id": "401882781",
-      "league": "esp.1",
-      "total": 12,
+      "id": "401875007",
+      "league": "ita.1",
+      "total": 15,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -381,21 +549,21 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "97",
+          "teamId": "112",
           "homeAway": "home",
-          "corners": 1
+          "corners": 2
         },
         {
-          "teamId": "3751",
+          "teamId": "104",
           "homeAway": "away",
-          "corners": 11
+          "corners": 13
         }
       ]
     },
     {
-      "id": "401882785",
-      "league": "esp.1",
-      "total": 12,
+      "id": "401874766",
+      "league": "ita.1",
+      "total": 15,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -405,20 +573,20 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "93",
+          "teamId": "110",
           "homeAway": "home",
-          "corners": 8
+          "corners": 9
         },
         {
-          "teamId": "86",
+          "teamId": "239",
           "homeAway": "away",
-          "corners": 4
+          "corners": 6
         }
       ]
     },
     {
-      "id": "401882782",
-      "league": "esp.1",
+      "id": "401874761",
+      "league": "ita.1",
       "total": 7,
       "firstHalf": null,
       "secondHalf": null,
@@ -429,164 +597,20 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "2922",
-          "homeAway": "home",
-          "corners": 6
-        },
-        {
-          "teamId": "94",
-          "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401882784",
-      "league": "esp.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "1068",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "244",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401884709",
-      "league": "ger.1",
-      "total": 18,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "124",
-          "homeAway": "home",
-          "corners": 10
-        },
-        {
-          "teamId": "3841",
-          "homeAway": "away",
-          "corners": 8
-        }
-      ]
-    },
-    {
-      "id": "401884703",
-      "league": "ger.1",
-      "total": 17,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "122",
+          "teamId": "115",
           "homeAway": "home",
           "corners": 4
         },
         {
-          "teamId": "11420",
-          "homeAway": "away",
-          "corners": 13
-        }
-      ]
-    },
-    {
-      "id": "401884701",
-      "league": "ger.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "3307",
-          "homeAway": "home",
-          "corners": 2
-        },
-        {
-          "teamId": "10388",
-          "homeAway": "away",
-          "corners": 8
-        }
-      ]
-    },
-    {
-      "id": "401884708",
-      "league": "ger.1",
-      "total": 12,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "134",
-          "homeAway": "home",
-          "corners": 9
-        },
-        {
-          "teamId": "598",
+          "teamId": "109",
           "homeAway": "away",
           "corners": 3
         }
       ]
     },
     {
-      "id": "401884705",
-      "league": "ger.1",
-      "total": 14,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "268",
-          "homeAway": "home",
-          "corners": 2
-        },
-        {
-          "teamId": "125",
-          "homeAway": "away",
-          "corners": 12
-        }
-      ]
-    },
-    {
-      "id": "401884704",
-      "league": "ger.1",
+      "id": "401875028",
+      "league": "ita.1",
       "total": 8,
       "firstHalf": null,
       "secondHalf": null,
@@ -597,62 +621,14 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "127",
+          "teamId": "114",
           "homeAway": "home",
-          "corners": 7
+          "corners": 3
         },
         {
-          "teamId": "133",
+          "teamId": "103",
           "homeAway": "away",
-          "corners": 1
-        }
-      ]
-    },
-    {
-      "id": "401884711",
-      "league": "ger.1",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "133",
-          "homeAway": "home",
-          "corners": 2
-        },
-        {
-          "teamId": "124",
-          "homeAway": "away",
-          "corners": 4
-        }
-      ]
-    },
-    {
-      "id": "401884710",
-      "league": "ger.1",
-      "total": 13,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "10388",
-          "homeAway": "home",
-          "corners": 6
-        },
-        {
-          "teamId": "134",
-          "homeAway": "away",
-          "corners": 7
+          "corners": 5
         }
       ]
     },
@@ -801,128 +777,8 @@
       ]
     },
     {
-      "id": "401875017",
-      "league": "ita.1",
-      "total": 7,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "3263",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "239",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ]
-    },
-    {
-      "id": "401875029",
-      "league": "ita.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "112",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "105",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401875006",
-      "league": "ita.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "111",
-          "homeAway": "home",
-          "corners": 10
-        },
-        {
-          "teamId": "118",
-          "homeAway": "away",
-          "corners": 0
-        }
-      ]
-    },
-    {
-      "id": "401874995",
-      "league": "ita.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "103",
-          "homeAway": "home",
-          "corners": 11
-        },
-        {
-          "teamId": "115",
-          "homeAway": "away",
-          "corners": 0
-        }
-      ]
-    },
-    {
-      "id": "401938871",
-      "league": "mex.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "218",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "219",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ]
-    },
-    {
-      "id": "401931987",
-      "league": "mex.1",
+      "id": "401876372",
+      "league": "fra.1",
       "total": 9,
       "firstHalf": null,
       "secondHalf": null,
@@ -933,12 +789,60 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "219",
+          "teamId": "273",
           "homeAway": "home",
-          "corners": 7
+          "corners": 8
         },
         {
-          "teamId": "220",
+          "teamId": "166",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401876369",
+      "league": "fra.1",
+      "total": 17,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "169",
+          "homeAway": "home",
+          "corners": 14
+        },
+        {
+          "teamId": "174",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401876368",
+      "league": "fra.1",
+      "total": 13,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "167",
+          "homeAway": "home",
+          "corners": 11
+        },
+        {
+          "teamId": "176",
           "homeAway": "away",
           "corners": 2
         }
@@ -1089,9 +993,9 @@
       ]
     },
     {
-      "id": "401876377",
-      "league": "fra.1",
-      "total": 8,
+      "id": "401884706",
+      "league": "ger.1",
+      "total": 9,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -1101,20 +1005,20 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "170",
+          "teamId": "2950",
           "homeAway": "home",
-          "corners": 7
+          "corners": 6
         },
         {
-          "teamId": "167",
+          "teamId": "126",
           "homeAway": "away",
-          "corners": 1
+          "corners": 3
         }
       ]
     },
     {
-      "id": "401876380",
-      "league": "fra.1",
+      "id": "401884707",
+      "league": "ger.1",
       "total": 7,
       "firstHalf": null,
       "secondHalf": null,
@@ -1125,21 +1029,21 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "169",
+          "teamId": "7911",
           "homeAway": "home",
           "corners": 4
         },
         {
-          "teamId": "6997",
+          "teamId": "132",
           "homeAway": "away",
           "corners": 3
         }
       ]
     },
     {
-      "id": "401876383",
-      "league": "fra.1",
-      "total": 11,
+      "id": "401884702",
+      "league": "ger.1",
+      "total": 9,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -1149,14 +1053,182 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "176",
+          "teamId": "137",
+          "homeAway": "home",
+          "corners": 3
+        },
+        {
+          "teamId": "131",
+          "homeAway": "away",
+          "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401884709",
+      "league": "ger.1",
+      "total": 18,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "124",
+          "homeAway": "home",
+          "corners": 10
+        },
+        {
+          "teamId": "3841",
+          "homeAway": "away",
+          "corners": 8
+        }
+      ]
+    },
+    {
+      "id": "401884703",
+      "league": "ger.1",
+      "total": 17,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "122",
           "homeAway": "home",
           "corners": 4
         },
         {
-          "teamId": "2502",
+          "teamId": "11420",
           "homeAway": "away",
+          "corners": 13
+        }
+      ]
+    },
+    {
+      "id": "401884701",
+      "league": "ger.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "3307",
+          "homeAway": "home",
+          "corners": 2
+        },
+        {
+          "teamId": "10388",
+          "homeAway": "away",
+          "corners": 8
+        }
+      ]
+    },
+    {
+      "id": "401884708",
+      "league": "ger.1",
+      "total": 12,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "134",
+          "homeAway": "home",
+          "corners": 9
+        },
+        {
+          "teamId": "598",
+          "homeAway": "away",
+          "corners": 3
+        }
+      ]
+    },
+    {
+      "id": "401884705",
+      "league": "ger.1",
+      "total": 14,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "268",
+          "homeAway": "home",
+          "corners": 2
+        },
+        {
+          "teamId": "125",
+          "homeAway": "away",
+          "corners": 12
+        }
+      ]
+    },
+    {
+      "id": "401884704",
+      "league": "ger.1",
+      "total": 8,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "127",
+          "homeAway": "home",
           "corners": 7
+        },
+        {
+          "teamId": "133",
+          "homeAway": "away",
+          "corners": 1
+        }
+      ]
+    },
+    {
+      "id": "401938871",
+      "league": "mex.1",
+      "total": 10,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "218",
+          "homeAway": "home",
+          "corners": 8
+        },
+        {
+          "teamId": "219",
+          "homeAway": "away",
+          "corners": 2
         }
       ]
     },
@@ -1179,54 +1251,6 @@
         },
         {
           "teamId": "16",
-          "homeAway": "away",
-          "corners": 7
-        }
-      ]
-    },
-    {
-      "id": "401937453",
-      "league": "arg.1",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "16",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "11",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ]
-    },
-    {
-      "id": "401937487",
-      "league": "arg.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "17",
-          "homeAway": "home",
-          "corners": 1
-        },
-        {
-          "teamId": "5",
           "homeAway": "away",
           "corners": 7
         }
@@ -1349,78 +1373,6 @@
           "teamId": "21812",
           "homeAway": "away",
           "corners": 6
-        }
-      ]
-    },
-    {
-      "id": "401937455",
-      "league": "usa.1",
-      "total": 7,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "21300",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "18267",
-          "homeAway": "away",
-          "corners": 4
-        }
-      ]
-    },
-    {
-      "id": "401937600",
-      "league": "usa.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "185",
-          "homeAway": "home",
-          "corners": 2
-        },
-        {
-          "teamId": "21812",
-          "homeAway": "away",
-          "corners": 6
-        }
-      ]
-    },
-    {
-      "id": "401937447",
-      "league": "usa.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "9727",
-          "homeAway": "home",
-          "corners": 6
-        },
-        {
-          "teamId": "191",
-          "homeAway": "away",
-          "corners": 2
         }
       ]
     }
