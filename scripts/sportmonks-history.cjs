@@ -39,6 +39,7 @@ function cornerTimeline(f,ids,first,second,ht,st){
  if(!Number.isSafeInteger(f.id)||!Number.isSafeInteger(first?.id)||!Number.isSafeInteger(second?.id)||first.id===second.id)return fail("period_identity_missing");
  const seen=new Map(),totals=[[0,0],[0,0]],early=[0,0];
  let ambiguous=false;
+ const chronology=[];
  for(const e of f.timeline){
   if(!e||typeof e!=="object")return fail("invalid_timeline_record");
   if(Number(e.type_id)!==126)continue;
@@ -55,14 +56,20 @@ function cornerTimeline(f,ids,first,second,ht,st){
    continue;
   }
   seen.set(e.id,signature);totals[half][side]++;
+  chronology.push({side,half,minute:e.minute,extra});
   if(half===0){
    if(e.minute===10)ambiguous=true;
    else if(e.minute<10)early[side]++;
   }
  }
  if(totals[0].some((v,i)=>v!==ht[i])||totals[1].some((v,i)=>v!==st[i]))return fail("timeline_total_mismatch");
- if(ambiguous)return fail("minute_10_ambiguous");
- return {reason:"reconciled",counts:early};
+ // Order only after the complete timeline reconciles. Minute-only ties across teams are ambiguous.
+ chronology.sort((a,b)=>a.half-b.half||a.minute-b.minute||a.extra-b.extra);
+ const firstEvent=chronology[0];
+ const tied=firstEvent?chronology.filter(e=>e.half===firstEvent.half&&e.minute===firstEvent.minute&&e.extra===firstEvent.extra):[];
+ const firstCorner=firstEvent?{status:tied.some(e=>e.side!==firstEvent.side)?"team_ambiguous":"reconciled",side:tied.some(e=>e.side!==firstEvent.side)?null:firstEvent.side,period:firstEvent.half+1,minute:firstEvent.minute,extra:firstEvent.extra,precision:"minute"}:{status:"no_corners",side:null,period:null,minute:null,extra:null,precision:null};
+ if(ambiguous)return {reason:"minute_10_ambiguous",counts:null,firstCorner};
+ return {reason:"reconciled",counts:early,firstCorner};
 }
 // Pure calculations for private authorized use; no API data is printed or persisted.
 function matchRecord(f,id){
@@ -87,7 +94,7 @@ function matchRecord(f,id){
  return {id:f.id,timestamp:f.starting_at_timestamp,venue:i===0?"home":"away",
   ht,ft:status.ft?pair(f.statistics):null,second:st,
   early:timeline.counts?{own:timeline.counts[i],ceded:timeline.counts[1-i]}:null,
-  earlyReason:timeline.reason,source:"Sportmonks",independentVerified:false};
+  earlyReason:timeline.reason,firstCorner:timeline.firstCorner?{...timeline.firstCorner,team:timeline.firstCorner.side===null?null:timeline.firstCorner.side===i?"own":"ceded"}:null,source:"Sportmonks",independentVerified:false};
 }
 function metric(records,key,lines){
  const valid=records.map(r=>r?.[key]).filter(Boolean);
@@ -228,7 +235,15 @@ function test(){
  a.deepEqual(es.combined.map(x=>x.hits),[1,1,0]);
  a.equal(privateSummary([full],1,101,true).windows[0].early.combined[0].hits,null);
  a.equal(privateSummary([late],1,101,true).windows[0].early.combined[0].hits,0);
- console.log("57 history checks passed");
+ a.deepEqual(matchRecord(withTimeline,1).firstCorner,{status:"reconciled",side:0,period:1,minute:2,extra:0,precision:"minute",team:"own"});
+ a.equal(matchRecord(withTimeline,2).firstCorner.team,"ceded");
+ a.equal(matchRecord({...withTimeline,timeline:[...withTimeline.timeline].reverse()},1).firstCorner.minute,2);
+ a.equal(matchRecord({...withTimeline,timeline:withTimeline.timeline.map(e=>e.id===4?{...e,minute:2}:e)},1).firstCorner.status,"team_ambiguous");
+ a.equal(matchRecord({...withTimeline,timeline:withTimeline.timeline.slice(1)},1).firstCorner,null);
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],minute:10}),1).firstCorner.minute,9);
+ const noCorners={...withTimeline,statistics:st(0,0),periods:withTimeline.periods.map(q=>({...q,statistics:st(0,0)})),timeline:[]};
+ a.equal(matchRecord(noCorners,1).firstCorner.status,"no_corners");
+ console.log("64 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
 module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
