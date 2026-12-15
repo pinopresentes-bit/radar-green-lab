@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-15T03:56:25.043249+00:00",
+  "checkedAt": "2026-12-15T05:59:58.778330+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 58,
   "totalCornersAvailable": 58,
   "periodCornersVerified": 0,
-  "scheduledSkipped": 1,
+  "scheduledSkipped": 0,
   "historicalGamesFound": 58,
   "errors": [],
   "matches": [
@@ -53,54 +53,6 @@
           "teamId": "4007",
           "homeAway": "away",
           "corners": 2
-        }
-      ]
-    },
-    {
-      "id": "401879205",
-      "league": "eng.1",
-      "total": 17,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "306",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "367",
-          "homeAway": "away",
-          "corners": 12
-        }
-      ]
-    },
-    {
-      "id": "401882772",
-      "league": "esp.1",
-      "total": 18,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "88",
-          "homeAway": "home",
-          "corners": 11
-        },
-        {
-          "teamId": "85",
-          "homeAway": "away",
-          "corners": 7
         }
       ]
     },
@@ -293,6 +245,30 @@
           "teamId": "4057",
           "homeAway": "away",
           "corners": 6
+        }
+      ]
+    },
+    {
+      "id": "401879205",
+      "league": "eng.1",
+      "total": 17,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "306",
+          "homeAway": "home",
+          "corners": 5
+        },
+        {
+          "teamId": "367",
+          "homeAway": "away",
+          "corners": 12
         }
       ]
     },
@@ -509,6 +485,30 @@
           "teamId": "363",
           "homeAway": "away",
           "corners": 5
+        }
+      ]
+    },
+    {
+      "id": "401882772",
+      "league": "esp.1",
+      "total": 18,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "88",
+          "homeAway": "home",
+          "corners": 11
+        },
+        {
+          "teamId": "85",
+          "homeAway": "away",
+          "corners": 7
         }
       ]
     },
