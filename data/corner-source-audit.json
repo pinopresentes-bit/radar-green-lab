@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T08:19:48.286690+00:00",
+  "checkedAt": "2026-12-15T10:12:00.178779+00:00",
   "source": "ESPN public unofficial API",
   "gamesChecked": 58,
   "totalCornersAvailable": 58,
@@ -30,7 +30,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 101,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874783",
@@ -54,7 +56,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 82,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401875007",
@@ -78,7 +82,9 @@
           "homeAway": "away",
           "corners": 13
         }
-      ]
+      ],
+      "commentaryPlayCount": 129,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874766",
@@ -102,7 +108,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 120,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874761",
@@ -126,7 +134,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 136,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401875028",
@@ -150,7 +160,9 @@
           "homeAway": "away",
           "corners": 5
         }
-      ]
+      ],
+      "commentaryPlayCount": 78,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874820",
@@ -174,7 +186,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 101,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874982",
@@ -198,7 +212,9 @@
           "homeAway": "away",
           "corners": 4
         }
-      ]
+      ],
+      "commentaryPlayCount": 114,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874821",
@@ -222,7 +238,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 120,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401874775",
@@ -246,7 +264,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 130,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401879205",
@@ -270,7 +290,9 @@
           "homeAway": "away",
           "corners": 12
         }
-      ]
+      ],
+      "commentaryPlayCount": 119,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401878746",
@@ -294,7 +316,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 97,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401878745",
@@ -318,7 +342,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 99,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401878741",
@@ -342,7 +368,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 112,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401879208",
@@ -366,7 +394,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 113,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401879207",
@@ -390,7 +420,9 @@
           "homeAway": "away",
           "corners": 10
         }
-      ]
+      ],
+      "commentaryPlayCount": 110,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401879206",
@@ -414,7 +446,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 109,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401878744",
@@ -438,7 +472,9 @@
           "homeAway": "away",
           "corners": 4
         }
-      ]
+      ],
+      "commentaryPlayCount": 103,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401878743",
@@ -462,7 +498,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 116,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401878742",
@@ -486,7 +524,9 @@
           "homeAway": "away",
           "corners": 5
         }
-      ]
+      ],
+      "commentaryPlayCount": 107,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882772",
@@ -510,7 +550,9 @@
           "homeAway": "away",
           "corners": 7
         }
-      ]
+      ],
+      "commentaryPlayCount": 135,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882776",
@@ -534,7 +576,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 96,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882774",
@@ -558,7 +602,9 @@
           "homeAway": "away",
           "corners": 8
         }
-      ]
+      ],
+      "commentaryPlayCount": 102,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882768",
@@ -582,7 +628,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 128,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882769",
@@ -606,7 +654,9 @@
           "homeAway": "away",
           "corners": 0
         }
-      ]
+      ],
+      "commentaryPlayCount": 123,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882771",
@@ -630,7 +680,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 122,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882767",
@@ -654,7 +706,9 @@
           "homeAway": "away",
           "corners": 5
         }
-      ]
+      ],
+      "commentaryPlayCount": 128,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882770",
@@ -678,7 +732,9 @@
           "homeAway": "away",
           "corners": 5
         }
-      ]
+      ],
+      "commentaryPlayCount": 100,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882775",
@@ -702,7 +758,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 78,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882773",
@@ -726,7 +784,9 @@
           "homeAway": "away",
           "corners": 1
         }
-      ]
+      ],
+      "commentaryPlayCount": 102,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401882849",
@@ -750,7 +810,9 @@
           "homeAway": "away",
           "corners": 7
         }
-      ]
+      ],
+      "commentaryPlayCount": 114,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401932075",
@@ -774,7 +836,9 @@
           "homeAway": "away",
           "corners": 4
         }
-      ]
+      ],
+      "commentaryPlayCount": 16,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401932060",
@@ -798,7 +862,9 @@
           "homeAway": "away",
           "corners": 4
         }
-      ]
+      ],
+      "commentaryPlayCount": 14,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401932076",
@@ -822,7 +888,9 @@
           "homeAway": "away",
           "corners": 4
         }
-      ]
+      ],
+      "commentaryPlayCount": 15,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401932061",
@@ -846,7 +914,9 @@
           "homeAway": "away",
           "corners": 7
         }
-      ]
+      ],
+      "commentaryPlayCount": 15,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401930977",
@@ -870,7 +940,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 113,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401936213",
@@ -894,7 +966,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 93,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876372",
@@ -918,7 +992,9 @@
           "homeAway": "away",
           "corners": 1
         }
-      ]
+      ],
+      "commentaryPlayCount": 115,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876369",
@@ -942,7 +1018,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 127,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876368",
@@ -966,7 +1044,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 109,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876370",
@@ -990,7 +1070,9 @@
           "homeAway": "away",
           "corners": 5
         }
-      ]
+      ],
+      "commentaryPlayCount": 98,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876376",
@@ -1014,7 +1096,9 @@
           "homeAway": "away",
           "corners": 9
         }
-      ]
+      ],
+      "commentaryPlayCount": 118,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876374",
@@ -1038,7 +1122,9 @@
           "homeAway": "away",
           "corners": 5
         }
-      ]
+      ],
+      "commentaryPlayCount": 111,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876373",
@@ -1062,7 +1148,9 @@
           "homeAway": "away",
           "corners": 11
         }
-      ]
+      ],
+      "commentaryPlayCount": 127,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876371",
@@ -1086,7 +1174,9 @@
           "homeAway": "away",
           "corners": 7
         }
-      ]
+      ],
+      "commentaryPlayCount": 97,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401876375",
@@ -1110,7 +1200,9 @@
           "homeAway": "away",
           "corners": 8
         }
-      ]
+      ],
+      "commentaryPlayCount": 120,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884706",
@@ -1134,7 +1226,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 83,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884707",
@@ -1158,7 +1252,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 88,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884702",
@@ -1182,7 +1278,9 @@
           "homeAway": "away",
           "corners": 6
         }
-      ]
+      ],
+      "commentaryPlayCount": 91,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884709",
@@ -1206,7 +1304,9 @@
           "homeAway": "away",
           "corners": 8
         }
-      ]
+      ],
+      "commentaryPlayCount": 108,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884703",
@@ -1230,7 +1330,9 @@
           "homeAway": "away",
           "corners": 13
         }
-      ]
+      ],
+      "commentaryPlayCount": 117,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884701",
@@ -1254,7 +1356,9 @@
           "homeAway": "away",
           "corners": 8
         }
-      ]
+      ],
+      "commentaryPlayCount": 111,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884708",
@@ -1278,7 +1382,9 @@
           "homeAway": "away",
           "corners": 3
         }
-      ]
+      ],
+      "commentaryPlayCount": 105,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884705",
@@ -1302,7 +1408,9 @@
           "homeAway": "away",
           "corners": 12
         }
-      ]
+      ],
+      "commentaryPlayCount": 108,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401884704",
@@ -1326,7 +1434,9 @@
           "homeAway": "away",
           "corners": 1
         }
-      ]
+      ],
+      "commentaryPlayCount": 112,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401938872",
@@ -1350,7 +1460,9 @@
           "homeAway": "away",
           "corners": 4
         }
-      ]
+      ],
+      "commentaryPlayCount": 176,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401938871",
@@ -1374,7 +1486,9 @@
           "homeAway": "away",
           "corners": 2
         }
-      ]
+      ],
+      "commentaryPlayCount": 116,
+      "commentaryCornerCount": 0
     },
     {
       "id": "401938808",
@@ -1398,8 +1512,13 @@
           "homeAway": "away",
           "corners": 7
         }
-      ]
+      ],
+      "commentaryPlayCount": 166,
+      "commentaryCornerCount": 0
     }
   ],
-  "first10Verified": 0
+  "first10Verified": 0,
+  "commentaryFeedsFound": 58,
+  "commentaryCornerFeedsFound": 0,
+  "commentaryPeriodsVerified": 0
 }
