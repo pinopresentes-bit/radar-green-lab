@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-15T18:52:18.277102+00:00",
+  "generated_at_utc": "2026-12-15T20:26:37.614383+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -21,7 +21,7 @@
       "home": "Al Ahli",
       "away": "Al Ettifaq",
       "start": "2026-12-15T17:00Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "CE Europa",
       "away": "Málaga",
       "start": "2026-12-15T18:00Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -39,7 +39,7 @@
       "home": "Zamora CF",
       "away": "Real Betis",
       "start": "2026-12-15T18:00Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -48,7 +48,7 @@
       "home": "Barnsley",
       "away": "Milton Keynes Dons",
       "start": "2026-12-15T19:45Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -57,7 +57,7 @@
       "home": "Doncaster Rovers",
       "away": "Oxford United",
       "start": "2026-12-15T19:45Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -66,7 +66,7 @@
       "home": "Peterborough United",
       "away": "Notts County",
       "start": "2026-12-15T19:45Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -75,7 +75,7 @@
       "home": "Colchester United",
       "away": "Port Vale",
       "start": "2026-12-15T19:45Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -84,7 +84,7 @@
       "home": "Antequera CF",
       "away": "Villarreal",
       "start": "2026-12-15T20:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -93,7 +93,7 @@
       "home": "FC Cartagena",
       "away": "Sevilla",
       "start": "2026-12-15T20:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -102,7 +102,7 @@
       "home": "Real Zaragoza",
       "away": "Barcelona",
       "start": "2026-12-15T20:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -111,7 +111,7 @@
       "home": "Manchester City",
       "away": "Bradford City",
       "start": "2026-12-15T20:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -120,7 +120,7 @@
       "home": "Bologna",
       "away": "Palermo",
       "start": "2026-12-15T20:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
