@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-15T02:00:06.627584+00:00",
+  "checkedAt": "2026-12-15T03:56:25.043249+00:00",
   "source": "ESPN public unofficial API",
-  "gamesChecked": 60,
-  "totalCornersAvailable": 60,
+  "gamesChecked": 58,
+  "totalCornersAvailable": 58,
   "periodCornersVerified": 0,
   "scheduledSkipped": 1,
-  "historicalGamesFound": 60,
+  "historicalGamesFound": 58,
   "errors": [],
   "matches": [
     {
@@ -293,54 +293,6 @@
           "teamId": "4057",
           "homeAway": "away",
           "corners": 6
-        }
-      ]
-    },
-    {
-      "id": "401875011",
-      "league": "ita.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "17530",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "3997",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ]
-    },
-    {
-      "id": "401875107",
-      "league": "ita.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "109",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "2925",
-          "homeAway": "away",
-          "corners": 3
         }
       ]
     },
@@ -801,9 +753,9 @@
       ]
     },
     {
-      "id": "401882778",
-      "league": "esp.1",
-      "total": 9,
+      "id": "401932075",
+      "league": "mex.w.1",
+      "total": 11,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -813,12 +765,12 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "243",
+          "teamId": "22415",
           "homeAway": "home",
-          "corners": 5
+          "corners": 7
         },
         {
-          "teamId": "99",
+          "teamId": "133981",
           "homeAway": "away",
           "corners": 4
         }
