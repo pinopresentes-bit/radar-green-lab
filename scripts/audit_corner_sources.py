@@ -2,6 +2,8 @@
 """Audit real ESPN corner coverage on completed matches, not future fixtures."""
 import json
 import pathlib
+import re
+import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -91,6 +93,64 @@ def event_period(event):
     except (TypeError, ValueError):
         return None
 
+def commentary_plays(data):
+    """Unwrap structured play objects, never count narrative mentions."""
+    rows = data.get("commentary")
+    if isinstance(rows, dict):
+        rows = rows.get("items") or rows.get("entries")
+    if not isinstance(rows, list):
+        return []
+    return [row["play"] for row in rows if isinstance(row, dict) and isinstance(row.get("play"), dict)]
+
+
+def early_class(event):
+    """Exact clock or conservative minute interval. 10' alone is ambiguous."""
+    if event_period(event) != 1:
+        return (0, 0) if event_period(event) == 2 else None
+    clock = event.get("clock")
+    if not isinstance(clock, dict):
+        return None
+    stamp = str(clock.get("displayValue") or "").strip()
+    exact = re.fullmatch(r"(\d{1,3}):(\d{2})", stamp)
+    if exact:
+        minute, sec = map(int, exact.groups())
+        if sec >= 60 or minute > 59:
+            return None
+        before = int(minute * 60 + sec < 600)
+        return before, before
+    plain = re.fullmatch(r"(\d{1,2})[’']?", stamp)
+    if plain:
+        minute = int(plain.group(1))
+        if minute > 59:
+            return None
+        return int(minute < 10), int(minute <= 10)
+    if re.fullmatch(r"45\s*\+\s*\d{1,2}[’']?", stamp):
+        return 0, 0
+    return None
+
+
+def self_test():
+    p = {"id": "1", "type": {"slug": "corner-kick"}, "period": {"number": 1},
+         "team": {"id": "a"}, "clock": {"displayValue": "09:59"}}
+    assert commentary_plays({"commentary": [{"play": p}, {"text": "following a corner"}]}) == [p]
+    assert commentary_plays({"commentary": {"items": [{"play": p}]}}) == [p]
+    assert commentary_plays({"commentary": None}) == []
+    assert corner_events([p, {"text": "following a corner"}]) == [p]
+    assert early_class(p) == (1, 1)
+    assert early_class(dict(p, clock={"displayValue": "10:00"})) == (0, 0)
+    assert early_class(dict(p, clock={"displayValue": "10'"})) == (0, 1)
+    assert early_class(dict(p, clock={"displayValue": "09:60"})) is None
+    assert early_class(dict(p, clock={"value": 400})) is None
+    assert early_class(dict(p, period={"number": 2})) == (0, 0)
+    assert early_class(dict(p, clock={"displayValue": "45+2'"})) == (0, 0)
+    print("11 synthetic commentary and clock checks passed")
+
+
+if "--self-test" in sys.argv:
+    self_test()
+    sys.exit(0)
+
+
 # The live snapshot contains future/in-progress matches, for which complete
 # historical corner totals cannot exist. Audit finished matches instead.
 candidates = {}
@@ -131,16 +191,20 @@ for (league, event), game in list(candidates.items())[:60]:
             entry["teamCorners"] = team_totals
             entry["status"] = "total_only"
             report["totalCornersAvailable"] += 1
-            feeds = (data.get("plays"), data.get("keyEvents"),
-                     (data.get("details") or {}).get("plays"),
-                     (data.get("details") or {}).get("keyEvents"))
+            commentary = commentary_plays(data)
+            entry["commentaryPlayCount"] = len(commentary)
+            entry["commentaryCornerCount"] = len(corner_events(commentary))
+            feeds = (("commentary.play", commentary), ("plays", data.get("plays")),
+                     ("keyEvents", data.get("keyEvents")),
+                     ("details.plays", (data.get("details") or {}).get("plays")),
+                     ("details.keyEvents", (data.get("details") or {}).get("keyEvents")))
             # Verified zero team totals imply zero corners in every interval.
             # Missing event feeds alone never imply zero.
             if entry["total"] == 0:
                 entry.update(firstHalf=0, secondHalf=0, first10=0, status="periods_verified")
                 report["periodCornersVerified"] += 1
                 feeds = ()
-            for feed in feeds:
+            for feed_name, feed in feeds:
                 corners = corner_events(feed)
                 if not corners or len(corners) != entry["total"]:
                     continue
@@ -168,17 +232,13 @@ for (league, event), game in list(candidates.items())[:60]:
                 if all(n in (1, 2) for n in periods):
                     entry["firstHalf"] = periods.count(1)
                     entry["secondHalf"] = periods.count(2)
-                    # ESPN clock display is elapsed match time; reject ambiguous formats.
-                    clocks = [p.get("clock") for p in corners]
-                    seconds = []
-                    for clock in clocks:
-                        value = clock.get("value") if isinstance(clock, dict) else None
-                        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 7200:
-                            seconds = []
-                            break
-                        seconds.append(value)
-                    if len(seconds) == len(corners) and all((n == 1 and t < 3600) or (n == 2 and t >= 2700) for n, t in zip(periods, seconds)):
-                        entry["first10"] = sum(n == 1 and t < 600 for n, t in zip(periods, seconds))
+                    entry["periodSource"] = feed_name
+                    bounds = [early_class(p) for p in corners]
+                    if all(b is not None for b in bounds):
+                        lo, hi = sum(b[0] for b in bounds), sum(b[1] for b in bounds)
+                        entry["first10Ambiguous"] = lo != hi
+                        if lo == hi:
+                            entry["first10"] = lo
                     entry["status"] = "periods_verified"
                     report["periodCornersVerified"] += 1
                     break
@@ -191,6 +251,9 @@ for (league, event), game in list(candidates.items())[:60]:
     report["matches"].append(entry)
 
 report["first10Verified"] = sum(m.get("first10") is not None for m in report["matches"])
+report["commentaryFeedsFound"] = sum(m.get("commentaryPlayCount", 0) > 0 for m in report["matches"])
+report["commentaryCornerFeedsFound"] = sum(m.get("commentaryCornerCount", 0) > 0 for m in report["matches"])
+report["commentaryPeriodsVerified"] = sum(m.get("periodSource") == "commentary.play" for m in report["matches"])
 
 (ROOT / "corner-source-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Checked {report['gamesChecked']} | total {report['totalCornersAvailable']} | periods {report['periodCornersVerified']} | historical {report['historicalGamesFound']} | skipped live/future {report['scheduledSkipped']} | errors {len(report['errors'])}")
