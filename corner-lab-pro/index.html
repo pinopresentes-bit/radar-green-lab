@@ -1,5 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Corner Lab PRO</title><style>
-*{box-sizing:border-box}body{background:#0b1513;color:#e5f4ee;font:16px system-ui;margin:0}main{max-width:850px;margin:auto;padding:20px 14px 60px}header{padding:16px 0}h1{font-size:29px;margin:0;color:#66e8b0}h2{font-size:19px;margin:0 0 12px}p,small{color:#a9c1b8;line-height:1.5}section{border:1px solid #28443a;background:#12221d;border-radius:16px;padding:16px;margin:12px 0}button,input,select,textarea{font:inherit;border:1px solid #3a5c4c;border-radius:9px;background:#0b1812;color:#f0faf3;padding:10px;max-width:100%}button{background:#6ce9ac;color:#092016;font-weight:700;cursor:pointer}button.secondary{background:transparent;color:#b9f3d6}input,select,textarea{width:100%}label{display:block;margin:10px 0 5px;color:#bfdbce;font-size:14px}textarea{min-height:100px}a{color:#83edb9}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #29443a;vertical-align:top}th{color:#adc8bb}.scroll{overflow:auto} .tag{color:#eccc83;font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:100px}.status{font-size:13px;color:#e9c984}.ok{color:#7de7b2}details summary{cursor:pointer;font-weight:700} .mono{font-variant-numeric:tabular-nums}#msg{white-space:pre-wrap} .muted{color:#a9c1b8} </style></head><body><main><header><div class="tag">MVP 0.2 · ANÁLISE ESPORTIVA</div><h1>🚩 CORNER LAB PRO</h1><p>Escanteios por equipe, cronologia e auditoria. Sem previsões ou sinais financeiros.</p><a href="../">Voltar ao Green Lab PRO</a></header>
+*{box-sizing:border-box}body{background:#0b1513;color:#e5f4ee;font:16px system-ui;margin:0}main{max-width:850px;margin:auto;padding:20px 14px 60px}header{padding:16px 0}h1{font-size:29px;margin:0;color:#66e8b0}h2{font-size:19px;margin:0 0 12px}p,small{color:#a9c1b8;line-height:1.5}section{border:1px solid #28443a;background:#12221d;border-radius:16px;padding:16px;margin:12px 0}button,input,select,textarea{font:inherit;border:1px solid #3a5c4c;border-radius:9px;background:#0b1812;color:#f0faf3;padding:10px;max-width:100%}button{background:#6ce9ac;color:#092016;font-weight:700;cursor:pointer}button.secondary{background:transparent;color:#b9f3d6}input,select,textarea{width:100%}label{display:block;margin:10px 0 5px;color:#bfdbce;font-size:14px}textarea{min-height:100px}a{color:#83edb9}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #29443a;vertical-align:top}th{color:#adc8bb}.scroll{overflow:auto} .tag{color:#eccc83;font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:100px}.status{font-size:13px;color:#e9c984}.ok{color:#7de7b2}details summary{cursor:pointer;font-weight:700} .mono{font-variant-numeric:tabular-nums}#msg{white-space:pre-wrap} .muted{color:#a9c1b8} .mirror-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.mirror-title h2{margin:0}.pill{border:1px solid #50685e;border-radius:99px;padding:5px 8px;font-size:12px;color:#e9c984;white-space:nowrap}#mirrorLines details{padding:12px 0;border-top:1px solid #29443a}#mirrorLines table{table-layout:fixed}#mirrorLines td:first-child{width:26%;font-weight:650}#mirrorLines td,#mirrorLines th{overflow-wrap:anywhere}#mirrorLines .source-note{font-size:12px;margin:6px 0}#mirrorMeta{font-size:13px}#mirrorNotice{margin:12px 0} </style></head><body><main><header><div class="tag">MVP 0.3 · ANÁLISE ESPORTIVA</div><h1>🚩 CORNER LAB PRO</h1><p>Escanteios por equipe, cronologia e auditoria. Sem previsões ou sinais financeiros.</p><a href="../">Voltar ao Green Lab PRO</a></header>
+<section id="espelho"><div class="mirror-title"><h2>🚩 Espelho do dia</h2><span id="mirrorBadge" class="pill">Sem dados</span></div><p id="mirrorNotice" class="muted" role="status">Consultando agenda…</p><label for="mirrorGame">Confronto</label><select id="mirrorGame"><option value="">Aguardando agenda</option></select><p id="mirrorMeta" class="muted"></p><div id="mirrorLines"></div><small>Frequências históricas, não probabilidades futuras. Amostra importada nesta aba; fonte externa não verificada. Nenhuma seleção financeira automática.</small></section>
 <section><h2>Agenda automática</h2><p id="agendaStatus" role="status">Consultando agenda compartilhada…</p><button id="refresh">Atualizar agenda</button><div class="scroll" id="agenda"></div><small>Horário de Brasília. A agenda não confirma disponibilidade na GiroCerto. Escanteios não são inferidos da agenda.</small></section>
 <section><h2>Histórico e ranking HT</h2><div class="row"><div><label for="window">Amostra</label><select id="window"><option>5</option><option>10</option></select></div><div><label for="venue">Mando</label><select id="venue"><option value="all">Todos</option><option value="home">Casa</option><option value="away">Fora</option></select></div></div><div class="scroll" id="ranking"></div><label for="team">Equipe</label><select id="team"></select><div id="stats"></div></section>
 <section><h2>Auditoria de partidas</h2><p>Importe apenas partidas concluídas com cronologia completa e totais HT/FT confirmados. Os dados ficam em memória nesta aba, sem envio ao servidor. Exporte para guardar.</p><div class="row"><button id="template" class="secondary">Modelo JSON</button><button id="export" class="secondary">Exportar histórico</button></div><label for="file">Importar arquivo JSON</label><input id="file" type="file" accept=".json,application/json"><details><summary>Adicionar partida manualmente</summary><label for="id">ID único</label><input id="id" placeholder="ID da partida na fonte"><div class="row"><div><label for="home">Mandante</label><input id="home"></div><div><label for="away">Visitante</label><input id="away"></div></div><label for="date">Data e horário (Brasília)</label><input type="datetime-local" id="date"><label for="source">Fonte / URL verificável</label><input id="source"><div class="row"><div><label for="ht">HT mandante, visitante</label><input id="ht" placeholder="3,2"></div><div><label for="ft">FT mandante, visitante</label><input id="ft" placeholder="7,4"></div></div><label for="events">Eventos: ID, H/A, período, minuto (um por linha)</label><textarea id="events" placeholder="e1,H,1,7&#10;e2,A,1,09:55&#10;e3,H,2,58"></textarea><small>H = casa; A = visitante. Minuto 10 sem segundos é ambíguo. Para zero confirmado, deixe eventos vazio e informe 0,0 nos totais.</small><label><input type="checkbox" id="complete" style="width:auto"> Partida encerrada e cronologia completa conferida na fonte.</label><button id="add">Validar e adicionar</button></details><p id="msg" role="status"></p><div class="scroll" id="audit"></div></section>
@@ -37,11 +38,74 @@ function summary(rows,team,n,venue="all",cutoff=Date.now()){
  return {n:rs.length,early:make("early",lines10),ht:make("ht",linesHT),htIndividual:make("ht",[0.5,1.5,2.5,3.5]),ft:make("ft",linesFT),rows:rs};
 }
 
+
+const mirrorGroups=[
+ {title:"10 minutos · total das equipes",period:"early",scope:"total",lines:[.5,1.5,2.5,-1.5,-2.5]},
+ {title:"1º tempo · total das equipes",period:"ht",scope:"total",lines:[2.5,3.5,4.5,5.5,-3.5,-4.5,-5.5]},
+ {title:"1º tempo · produção individual",period:"ht",scope:"own",lines:[.5,1.5,2.5,3.5]},
+ {title:"Partida · total das equipes",period:"ft",scope:"total",lines:[6.5,7.5,8.5,9.5,10.5]}
+];
+function mirrorSamples(records,team,cutoff){
+ if(!team)return [];
+ const key=team.trim().toLowerCase();
+ return records.filter(r=>Date.parse(r.date)<cutoff&&[r.home,r.away].some(x=>x.trim().toLowerCase()===key)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,10);
+}
+function mirrorLine(records,team,group,line,n){
+ const values=records.slice(0,n).map(r=>{
+  const i=r.home.trim().toLowerCase()===team.trim().toLowerCase()?0:1;
+  if(group.period==="early")return group.scope==="own"?[r.early.lo[i],r.early.hi[i]]:[r.early.lo[0]+r.early.lo[1],r.early.hi[0]+r.early.hi[1]];
+  const a=r[group.period];
+  return group.scope==="own"?a[i]:a[0]+a[1];
+ });
+ return freq(values,Math.abs(line),line<0);
+}
+function mirrorLabel(f,requested){
+ if(!f.n)return "— / "+requested;
+ const lo=f.yes,hi=f.yes+f.unknown,p=n=>Math.round(n*100/f.n);
+ return (lo===hi?lo+"/"+f.n+" ("+p(lo)+"%)":lo+"–"+hi+"/"+f.n+" ("+p(lo)+"–"+p(hi)+"%)")+(f.n<requested?" · parcial":"");
+}
+function mirrorWindow(g,now){const m=(Date.parse(g.start)-now)/60000;return m>=40&&m<=120;}
+
 const $=id=>document.getElementById(id);let rows=[];const br=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"});
 const el=(tag,value)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e};
 function table(target,heads,data){const root=typeof target==="string"?$(target):target;root.replaceChildren();if(!data.length){root.append(el("p","Nenhum registro disponível."));return;}const tb=el("table"),hr=el("tr");heads.forEach(v=>hr.append(el("th",v)));tb.append(hr);data.forEach(r=>{const tr=el("tr");r.forEach(v=>tr.append(el("td",String(v??"—"))));tb.append(tr)});root.append(tb);}
 function showFreq(f){return f.n?f.yes+"/"+f.n+(f.unknown?" (+ "+f.unknown+" amb.)":""):"—";}
-function render(){const names=[...new Set(rows.flatMap(r=>[r.home,r.away]))].sort((a,b)=>a.localeCompare(b,"pt-BR"));const n=Number($("window").value),venue=$("venue").value;const prev=$("team").value;$("team").replaceChildren();names.forEach(x=>$("team").append(new Option(x,x)));if(names.includes(prev))$("team").value=prev;const ranked=names.map(x=>({x,s:summary(rows,x,n,venue)})).filter(x=>x.s.n).sort((a,b)=>b.s.ht.mean-a.s.ht.mean);table("ranking",["Equipe","Próprios HT","Cedidos HT","N"],ranked.map(({x,s})=>[x,s.ht.mean.toFixed(2),s.ht.againstMean.toFixed(2),s.n+"/"+n]));renderStats();table("audit",["Jogo / data","0–10 casa/fora","HT / FT","Primeiro / fonte"],rows.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).map(r=>[r.home+" × "+r.away+" · "+br.format(new Date(r.date)),r.early.lo.map((v,i)=>v===r.early.hi[i]?v:v+"–"+r.early.hi[i]).join(" / "),r.ht.join("–")+" / "+r.ft.join("–"),(r.first?(r.first.team||"Equipe ambígua")+" "+r.first.minute+"'":"Sem escanteios")+" · "+r.source]));}
+
+let mirrorAgenda=[],mirrorAvailable=false;
+function updateMirrorAgenda(future,available){
+ mirrorAgenda=future;mirrorAvailable=available;
+ const select=$("mirrorGame"),old=select.value,now=Date.now(),near=future.filter(g=>mirrorWindow(g,now));
+ select.replaceChildren(new Option(future.length?"Escolha um confronto":"Nenhum confronto confirmado",""));
+ const ordered=[...near,...future.filter(g=>!mirrorWindow(g,now))];
+ for(const g of ordered){select.add(new Option(br.format(new Date(g.start))+" · "+g.home+" × "+g.away+(mirrorWindow(g,now)?" · na janela":""),String(g.id)));}
+ if(future.some(g=>String(g.id)===old))select.value=old;
+ else if(near.length)select.value=String(near[0].id);
+ renderMirror();
+}
+function renderMirror(){
+ const now=Date.now(),g=mirrorAgenda.find(g=>String(g.id)===$("mirrorGame").value),root=$("mirrorLines");
+ root.replaceChildren();
+ const near=mirrorAgenda.filter(g=>mirrorWindow(g,now)).length;
+ $("mirrorNotice").textContent=!mirrorAvailable?"Agenda indisponível ou em atualização.":near?near+" confronto(s) na janela de 40–120 min · cobertura parcial.":"Nenhum confronto confirmado na janela de 40–120 min · cobertura parcial.";
+ const cutoff=g?Math.min(Date.parse(g.start),now):now;
+ const h=g?mirrorSamples(rows,g.home,cutoff):[],a=g?mirrorSamples(rows,g.away,cutoff):[];
+ const count=h.length+a.length;
+ $("mirrorBadge").textContent=count?"Histórico local":"Sem dados";
+ $("mirrorMeta").textContent=g?br.format(new Date(g.start))+" · "+Math.max(0,Math.ceil((Date.parse(g.start)-now)/60000))+" min · limite "+br.format(new Date(Date.parse(g.start)-1200000))+" · "+(Date.parse(g.start)-now<1200000?"Prazo encerrado; somente fatos":mirrorWindow(g,now)?"Janela de estudo":"Fora da janela")+" · GiroCerto não verificada.":"Escolha um confronto para consultar a amostra de cada equipe.";
+ for(const group of mirrorGroups){
+  const d=el("details"),title=el("summary",group.title);d.append(title);d.open=true;
+  const data=group.lines.map(line=>{
+   const fmt=(records,team,n)=>mirrorLabel(mirrorLine(records,team,group,line,n),n);
+   return [(line>0?"+":"−")+Math.abs(line).toLocaleString("pt-BR"),fmt(h,g?.home??"",5),fmt(h,g?.home??"",10),fmt(a,g?.away??"",5),fmt(a,g?.away??"",10)];
+  });
+  const t=el("div");t.className="scroll";table(t,["Linha","Casa 5","Casa 10","Fora 5","Fora 10"],data);d.append(t);root.append(d);
+ }
+ if(count){const p=el("p","Amostra: "+g.home+" "+h.length+"/10 · "+g.away+" "+a.length+"/10. Fontes informadas: "+[...new Set([...h,...a].map(r=>r.source))].join(" · ")+". A completude da lista de jogos não foi verificada.");p.className="source-note";root.append(p);}
+ else root.append(el("p","SEM DADO CONFIÁVEL — NÃO VALIDADO. Nenhuma frequência disponível para este confronto."));
+}
+$("mirrorGame").onchange=renderMirror;
+
+function render(){renderMirror();const names=[...new Set(rows.flatMap(r=>[r.home,r.away]))].sort((a,b)=>a.localeCompare(b,"pt-BR"));const n=Number($("window").value),venue=$("venue").value;const prev=$("team").value;$("team").replaceChildren();names.forEach(x=>$("team").append(new Option(x,x)));if(names.includes(prev))$("team").value=prev;const ranked=names.map(x=>({x,s:summary(rows,x,n,venue)})).filter(x=>x.s.n).sort((a,b)=>b.s.ht.mean-a.s.ht.mean);table("ranking",["Equipe","Próprios HT","Cedidos HT","N"],ranked.map(({x,s})=>[x,s.ht.mean.toFixed(2),s.ht.againstMean.toFixed(2),s.n+"/"+n]));renderStats();table("audit",["Jogo / data","0–10 casa/fora","HT / FT","Primeiro / fonte"],rows.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).map(r=>[r.home+" × "+r.away+" · "+br.format(new Date(r.date)),r.early.lo.map((v,i)=>v===r.early.hi[i]?v:v+"–"+r.early.hi[i]).join(" / "),r.ht.join("–")+" / "+r.ft.join("–"),(r.first?(r.first.team||"Equipe ambígua")+" "+r.first.minute+"'":"Sem escanteios")+" · "+r.source]));}
 function renderStats(){const root=$("stats");root.replaceChildren();const team=$("team").value;if(!team){root.append(el("p","Importe histórico para calcular as frequências."));return;}const n=Number($("window").value),s=summary(rows,team,n,$("venue").value);root.append(el("p","Amostra "+s.n+"/"+n+" · "+(s.n<n?"insuficiente":"histórico informado; fonte sem verificação independente")));const data=[];[[s.early,lines10,"0–10"],[s.htIndividual,[.5,1.5,2.5,3.5],"HT"],[s.ft,linesFT,"FT"]].forEach(([m,ls,p])=>ls.forEach((l,i)=>data.push([p+" +"+l.toLocaleString("pt-BR"),showFreq(m.own[i]),showFreq(m.against[i]),p==="HT"?"—":showFreq(m.total[i])])));linesHT.forEach((l,i)=>data.push(["HT geral +"+l.toLocaleString("pt-BR"),"—","—",showFreq(s.ht.total[i])]));data.push(["HT geral -5,5","—","—",showFreq(s.ht.under)]);const d=el("div");d.className="scroll";table(d,["Linha","Próprios","Cedidos","Geral"],data);root.append(d,el("p","HT: superou adversário "+s.ht.win+"/"+s.n+" · empatou "+s.ht.tie+"/"+s.n+". Frequência histórica não é probabilidade futura."));}
 function saveFile(name,data){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=el("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function ingest(raw){const list=Array.isArray(raw)?raw:[raw];const incoming=list.map(validate);const ids=new Set(rows.map(r=>r.id));for(const r of incoming){if(ids.has(r.id))throw Error("ID duplicado: "+r.id);ids.add(r.id);}rows.push(...incoming);render();$("msg").textContent=incoming.length+" partida(s) reconciliada(s) com os dados informados. Fonte externa não verificada.";}
@@ -65,8 +129,8 @@ async function agenda(){
  const results=await Promise.allSettled(urls.map(async url=>{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!Array.isArray(j.games))throw Error("Formato inválido");return j;}));
  const sources=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
  const missing=results.map((x,i)=>x.status==="rejected"?(i===0?"Agenda principal: ":"Agenda complementar: ")+x.reason.message:null).filter(Boolean);
- if(!sources.length){$("agendaStatus").textContent=missing.join(" · ");$("agenda").replaceChildren();return;}
- const now=Date.now(),{future,todayCount}=mergeAgenda(sources,now);
+ if(!sources.length){$("agendaStatus").textContent=missing.join(" · ");$("agenda").replaceChildren();updateMirrorAgenda([],false);return;}
+ const now=Date.now(),{future,todayCount}=mergeAgenda(sources,now);updateMirrorAgenda(future,true);
  const details=sources.map(j=>{const t=Date.parse(j.generated_at_utc);return (j.source||"Agenda")+" · "+(Number.isFinite(t)?br.format(new Date(t)):"data desconhecida")+" · falhas "+(j.coverage?.failed??"—")+(now-t>7200000?" (desatualizada)":"");});
  $("agendaStatus").textContent=todayCount+" jogo(s) de hoje encontrados · "+future.length+" próximos · Cobertura parcial. "+(todayCount===0?"Nenhum jogo de hoje na fonte; isso não confirma ausência de partidas. ":"")+details.concat(missing).join(" | ");
  table("agenda",["Brasília","Confronto / fonte","Janela"],future.map(g=>{const m=Math.ceil((Date.parse(g.start)-now)/60000);return [br.format(new Date(g.start)),g.home+" × "+g.away+" · "+g.source,m+" min · "+(m<20?"Prazo encerrado":m<=120?"Janela de estudo":"Fora da janela")]}));
