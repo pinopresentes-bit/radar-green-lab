@@ -1,128 +1,11 @@
 {
-  "generated_at_utc": "2026-12-16T02:48:45.626210+00:00",
+  "generated_at_utc": "2026-12-16T03:49:01.474558+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401900851",
-      "league": "ksa.1",
-      "home": "Al Hazem",
-      "away": "Al Qadsiah",
-      "start": "2026-12-15T14:50Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401900854",
-      "league": "ksa.1",
-      "home": "Al Ahli",
-      "away": "Al Ettifaq",
-      "start": "2026-12-15T17:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938086",
-      "league": "esp.copa_del_rey",
-      "home": "CE Europa",
-      "away": "Málaga",
-      "start": "2026-12-15T18:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938071",
-      "league": "esp.copa_del_rey",
-      "home": "Zamora CF",
-      "away": "Real Betis",
-      "start": "2026-12-15T18:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401880825",
-      "league": "eng.3",
-      "home": "Barnsley",
-      "away": "Milton Keynes Dons",
-      "start": "2026-12-15T19:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401880836",
-      "league": "eng.3",
-      "home": "Doncaster Rovers",
-      "away": "Oxford United",
-      "start": "2026-12-15T19:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401880818",
-      "league": "eng.3",
-      "home": "Peterborough United",
-      "away": "Notts County",
-      "start": "2026-12-15T19:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401881345",
-      "league": "eng.4",
-      "home": "Colchester United",
-      "away": "Port Vale",
-      "start": "2026-12-15T19:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938087",
-      "league": "esp.copa_del_rey",
-      "home": "Antequera CF",
-      "away": "Villarreal",
-      "start": "2026-12-15T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938072",
-      "league": "esp.copa_del_rey",
-      "home": "FC Cartagena",
-      "away": "Sevilla",
-      "start": "2026-12-15T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938080",
-      "league": "esp.copa_del_rey",
-      "home": "Real Zaragoza",
-      "away": "Barcelona",
-      "start": "2026-12-15T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401932185",
-      "league": "eng.league_cup",
-      "home": "Manchester City",
-      "away": "Bradford City",
-      "start": "2026-12-15T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401912258",
-      "league": "ita.coppa_italia",
-      "home": "Bologna",
-      "away": "Palermo",
-      "start": "2026-12-15T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401931836",
       "league": "por.taca.portugal",
@@ -633,6 +516,213 @@
       "home": "Cambridge United",
       "away": "Stevenage",
       "start": "2026-12-18T19:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880060",
+      "league": "eng.3",
+      "home": "Barnsley",
+      "away": "Huddersfield Town",
+      "start": "2026-12-19T12:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880053",
+      "league": "eng.3",
+      "home": "Sheffield Wednesday",
+      "away": "Luton Town",
+      "start": "2026-12-19T12:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881210",
+      "league": "eng.4",
+      "home": "Northampton Town",
+      "away": "Exeter City",
+      "start": "2026-12-19T12:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880061",
+      "league": "eng.3",
+      "home": "AFC Wimbledon",
+      "away": "Oxford United",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880059",
+      "league": "eng.3",
+      "home": "Blackpool",
+      "away": "Burton Albion",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880058",
+      "league": "eng.3",
+      "home": "Bromley",
+      "away": "Bradford City",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880056",
+      "league": "eng.3",
+      "home": "Leyton Orient",
+      "away": "Notts County",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880055",
+      "league": "eng.3",
+      "home": "Plymouth Argyle",
+      "away": "Mansfield Town",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880054",
+      "league": "eng.3",
+      "home": "Reading",
+      "away": "Leicester City",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880052",
+      "league": "eng.3",
+      "home": "Stockport County",
+      "away": "Milton Keynes Dons",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880051",
+      "league": "eng.3",
+      "home": "Wigan Athletic",
+      "away": "Peterborough United",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880050",
+      "league": "eng.3",
+      "home": "Wycombe Wanderers",
+      "away": "Doncaster Rovers",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881216",
+      "league": "eng.4",
+      "home": "Accrington Stanley",
+      "away": "Chesterfield",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881213",
+      "league": "eng.4",
+      "home": "Gillingham",
+      "away": "Cheltenham Town",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881212",
+      "league": "eng.4",
+      "home": "Grimsby Town",
+      "away": "Barnet",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881211",
+      "league": "eng.4",
+      "home": "Newport County",
+      "away": "Oldham Athletic",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881209",
+      "league": "eng.4",
+      "home": "Port Vale",
+      "away": "Rotherham United",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881208",
+      "league": "eng.4",
+      "home": "Rochdale",
+      "away": "Bristol Rovers",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881207",
+      "league": "eng.4",
+      "home": "Swindon Town",
+      "away": "Tranmere Rovers",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401881206",
+      "league": "eng.4",
+      "home": "Walsall",
+      "away": "Shrewsbury Town",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880701",
+      "league": "eng.4",
+      "home": "York City",
+      "away": "Crawley Town",
+      "start": "2026-12-19T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885366",
+      "league": "por.1",
+      "home": "Alverca",
+      "away": "Gil Vicente",
+      "start": "2026-12-19T18:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885364",
+      "league": "por.1",
+      "home": "Arouca",
+      "away": "Casa Pia",
+      "start": "2026-12-19T20:30Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
