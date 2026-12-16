@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - name: Synthetic tests
         run: node scripts/totalcorner-batch.cjs --self-test
-      - name: Query only two missing matches
+      - name: Recheck two historical matches (coverage counters only)
         env:
           TOTALCORNER_TOKEN: ${{ secrets.TOTALCORNER_TOKEN }}
         run: node scripts/totalcorner-batch.cjs --resume-pilot
