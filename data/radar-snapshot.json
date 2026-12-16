@@ -6,7 +6,7 @@
     "failed": 16,
     "future_games": 14
   },
-  "generated_at_utc": "2026-12-15T23:46:24.463759+00:00",
+  "generated_at_utc": "2026-12-16T01:01:39.357506+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -29,7 +29,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 613,
+      "minutes_to_start": 538,
       "validation_deadline": "2026-12-16T09:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -42,7 +42,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 613,
+      "minutes_to_start": 538,
       "validation_deadline": "2026-12-16T09:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -55,7 +55,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 703,
+      "minutes_to_start": 628,
       "validation_deadline": "2026-12-16T11:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -68,7 +68,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 853,
+      "minutes_to_start": 778,
       "validation_deadline": "2026-12-16T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -81,7 +81,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2143,
+      "minutes_to_start": 2068,
       "validation_deadline": "2026-12-17T11:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -94,7 +94,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 2293,
+      "minutes_to_start": 2218,
       "validation_deadline": "2026-12-17T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -107,7 +107,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3413,
+      "minutes_to_start": 3338,
       "validation_deadline": "2026-12-18T08:20:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -120,7 +120,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 3943,
+      "minutes_to_start": 3868,
       "validation_deadline": "2026-12-18T17:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -133,7 +133,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 4063,
+      "minutes_to_start": 3988,
       "validation_deadline": "2026-12-18T19:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -146,7 +146,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 4078,
+      "minutes_to_start": 4003,
       "validation_deadline": "2026-12-18T19:25:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -159,7 +159,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 4453,
+      "minutes_to_start": 4378,
       "validation_deadline": "2026-12-19T01:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -172,7 +172,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 4573,
+      "minutes_to_start": 4498,
       "validation_deadline": "2026-12-19T03:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -185,7 +185,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 4573,
+      "minutes_to_start": 4498,
       "validation_deadline": "2026-12-19T03:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -198,7 +198,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 4573,
+      "minutes_to_start": 4498,
       "validation_deadline": "2026-12-19T03:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     }
@@ -206,6 +206,11 @@
   "failed_requests": [
     {
       "league": "kor.1",
+      "date": "20261217",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
       "date": "20261215",
       "error": "HTTPError"
     },
@@ -220,8 +225,8 @@
       "error": "HTTPError"
     },
     {
-      "league": "kor.1",
-      "date": "20261217",
+      "league": "mas.1",
+      "date": "20261216",
       "error": "HTTPError"
     },
     {
@@ -231,7 +236,7 @@
     },
     {
       "league": "mas.1",
-      "date": "20261216",
+      "date": "20261218",
       "error": "HTTPError"
     },
     {
@@ -240,8 +245,8 @@
       "error": "HTTPError"
     },
     {
-      "league": "mas.1",
-      "date": "20261218",
+      "league": "vie.1",
+      "date": "20261216",
       "error": "HTTPError"
     },
     {
@@ -251,17 +256,17 @@
     },
     {
       "league": "vie.1",
+      "date": "20261218",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
       "date": "20261216",
       "error": "HTTPError"
     },
     {
       "league": "vie.1",
       "date": "20261217",
-      "error": "HTTPError"
-    },
-    {
-      "league": "sau.1",
-      "date": "20261216",
       "error": "HTTPError"
     },
     {
@@ -271,17 +276,12 @@
     },
     {
       "league": "sau.1",
-      "date": "20261217",
+      "date": "20261218",
       "error": "HTTPError"
     },
     {
       "league": "sau.1",
-      "date": "20261218",
-      "error": "HTTPError"
-    },
-    {
-      "league": "vie.1",
-      "date": "20261218",
+      "date": "20261217",
       "error": "HTTPError"
     }
   ],
