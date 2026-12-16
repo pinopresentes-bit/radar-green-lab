@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T17:55:32.760896+00:00",
+  "generated_at_utc": "2026-12-16T23:59:09.382577+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -39,7 +39,7 @@
       "home": "Al Fayha",
       "away": "Al Nassr",
       "start": "2026-12-16T16:00Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -48,7 +48,7 @@
       "home": "Castellón",
       "away": "Albacete",
       "start": "2026-12-16T18:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -57,7 +57,7 @@
       "home": "Girona",
       "away": "Alavés",
       "start": "2026-12-16T18:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -66,7 +66,7 @@
       "home": "Reus FC Reddis",
       "away": "Real Sociedad",
       "start": "2026-12-16T18:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -75,7 +75,7 @@
       "home": "Maritimo",
       "away": "Lusitania",
       "start": "2026-12-16T18:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -84,7 +84,7 @@
       "home": "Crystal Palace",
       "away": "Sunderland",
       "start": "2026-12-16T19:30Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -93,7 +93,7 @@
       "home": "Arosa",
       "away": "Atlético Madrid",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -102,7 +102,7 @@
       "home": "Mirandés",
       "away": "Deportivo",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -111,7 +111,7 @@
       "home": "Rayo Majadahonda",
       "away": "Osasuna",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -120,7 +120,7 @@
       "home": "Sant Andreu",
       "away": "Valencia",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -129,7 +129,7 @@
       "home": "Liverpool",
       "away": "AFC Bournemouth",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -138,7 +138,7 @@
       "home": "Napoli",
       "away": "Fiorentina",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -147,7 +147,7 @@
       "home": "Bayern Munich",
       "away": "Barcelona",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -156,7 +156,7 @@
       "home": "HB Køge",
       "away": "Benfica",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -165,7 +165,7 @@
       "home": "Internazionale",
       "away": "Arsenal",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -174,7 +174,7 @@
       "home": "Manchester City",
       "away": "Austria Vienna",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -183,7 +183,7 @@
       "home": "OL Lyonnes",
       "away": "BK Häcken",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -192,7 +192,7 @@
       "home": "OH Leuven",
       "away": "Chelsea",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -201,7 +201,7 @@
       "home": "Paris Saint-Germain",
       "away": "Juventus",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -210,7 +210,7 @@
       "home": "Roma",
       "away": "Real Madrid",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -219,7 +219,7 @@
       "home": "Servette",
       "away": "Paris FC",
       "start": "2026-12-16T20:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -228,7 +228,7 @@
       "home": "Sporting CP",
       "away": "Atlético CP",
       "start": "2026-12-16T20:45Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
