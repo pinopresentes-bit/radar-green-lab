@@ -17,5 +17,7 @@ jobs:
       - run: node scripts/sportmonks-history.cjs --self-test
       - name: Bounded history coverage (maximum five requests)
         env:
-          SPORT_KEY: ${{ secrets.SPORTMONKS_TOKEN || secrets.SPORTMONKS_API_TOKEN || secrets.SPORTMONKS_KEY || secrets.SPORTMONKS_API_KEY || secrets.SPORTMONKS }}
+          SPORT_KEY: ${{ secrets.SPORTMONKS_API_KEY || secrets.SPORTMONKS_TOKEN || secrets.SPORTMONKS_API_TOKEN || secrets.SPORTMONKS_KEY || secrets.SPORTMONKS }}
+          CORNER_TEAM_IDS: '19,18'
+          CORNER_CUTOFF_DATE: '2026-12-16'
         run: node scripts/sportmonks-history.cjs
