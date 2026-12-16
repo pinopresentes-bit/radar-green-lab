@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-16T03:22:49.102Z",
+  "source": "Sportmonks",
+  "coverage": {
+    "attempted": 1,
+    "matched": 0,
+    "studied": 0,
+    "failed": 0,
+    "partial": true
+  },
+  "entries": {
+    "401932187": {
+      "id": "401932187",
+      "home": "Liverpool",
+      "away": "AFC Bournemouth",
+      "start": "2026-12-16T20:00Z",
+      "checkedAt": "2026-12-16T03:22:49.102Z",
+      "source": "Sportmonks",
+      "independentVerified": false,
+      "status": "identity_unresolved"
+    }
+  }
+}
