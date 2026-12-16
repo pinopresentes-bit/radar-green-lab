@@ -214,7 +214,18 @@ async function main(){
   const r=await fetch(u,{redirect:"error",signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error("HTTP_"+r.status);
   const body=await r.json();if(!Array.isArray(body.data))throw Error("SCHEMA_INVALID");return body;
  }
- const result=await collect({games:agenda(sources,now),query,now,previous});
+ const {register,audit}=require("./corner-audit.cjs");
+ const ledgerPath="data/corner-audit.json";
+ const ledger=fs.existsSync(ledgerPath)?read(ledgerPath).entries:{};
+ if(!ledger||typeof ledger!=="object"||Array.isArray(ledger))throw Error("SCHEMA_INVALID");
+ const feed=reader(query);
+ register(ledger,previous);
+ const audits=await audit(ledger,feed,now);
+ const result=await collect({games:agenda(sources,now),feed,now,previous});
+ result.coverage.audits=audits;
+ register(ledger,result.entries);
+ const archive={source:"Sportmonks",entries:ledger};
+ fs.writeFileSync(ledgerPath,JSON.stringify(archive)+"\n");
  fs.writeFileSync(path,JSON.stringify(result)+"\n");
  console.log("CORNER_AUTO_COVERAGE",JSON.stringify(result.coverage),"requests",calls);
 }
@@ -236,5 +247,5 @@ async function test(){
  a.equal((await collect({games:[g],now,query:async()=>{throw Error("HTTP_429")}})).entries["1"].reason,"HTTP_429");
  console.log("17 collector assertions passed (synthetic)");
 }
-if(require.main===module)(process.argv.includes("--self-test")?test():main()).catch(e=>{console.error(e.message==="PUBLIC_DISPLAY_NOT_AUTHORIZED"?e.message:safeError(e));process.exitCode=1;});
 module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError};
+if(require.main===module)(process.argv.includes("--self-test")?test():main()).catch(e=>{console.error(e.message==="PUBLIC_DISPLAY_NOT_AUTHORIZED"?e.message:safeError(e));process.exitCode=1;});

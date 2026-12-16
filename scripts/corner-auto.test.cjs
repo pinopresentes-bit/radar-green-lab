@@ -62,3 +62,27 @@ test("stop on rate limit, no apparent zeros from pagination",async()=>{
  const x=await collect({games:[g],now,query:async()=>page([seed(g)],true)});
  a.equal(x.entries[42].status,"identity_unresolved");
 });
+const {outcomes,observed,register,pending,audit}=require("./corner-audit.cjs");
+test("HT and FT are separate, 10th minute may change only one result",()=>{
+ const f=fixture(),ht={...f,state:{developer_name:"HT"},periods:f.periods.slice(0,1)};
+ const r=observed(ht);
+ a.deepEqual(r.ht,[2,1]);a.equal(r.ft,null);a.deepEqual(r.total,[2,3]);
+ a.deepEqual(r.lines,[true,true,null]);a.deepEqual(observed(f).lines,r.lines);
+ a.deepEqual(observed({...f,timeline:[]}).lines,[null,null,null]);
+ a.deepEqual(outcomes([[],[]]).lines,[false,false,false]);
+ a.equal(observed({...ht,state:{developer_name:"INPLAY_1ST_HALF"}}),null);
+ a.equal(observed({...ht,periods:[{...ht.periods[0],ticking:true}]}),null);
+ a.equal(observed({...ht,timeline:[...f.timeline,{...f.timeline[0],minute:9}]}).minutes,null);
+});
+test("one record without a signal, durable HT, FT and pending",async()=>{
+ const e={...g,status:"identity_unresolved",checkedAt:at(0)},ledger={};
+ register(ledger,{42:e});register(ledger,{42:e});
+ a.equal(Object.keys(ledger).length,1);a.equal(pending(ledger[42],now+145*60000),false);
+ const run=(m,f)=>audit(ledger,{remaining:10,find:async()=>({fixture:f})},now+m*60000);
+ await run(149,{...fixture(),state:{developer_name:"HT"}});
+ a.equal(ledger[42].result.stage,"HT");
+ await run(217,fixture());a.equal(ledger[42].result.stage,"FT");
+ a.equal(ledger[42].interval.stage,"HT");
+ a.equal(pending(ledger[42],now+900*60000),false);
+ a.equal(pending({...e,start:at(-5000)},now),true);
+});

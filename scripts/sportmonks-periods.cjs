@@ -51,4 +51,4 @@ async function live(){
  }catch{console.log("NETWORK_OR_JSON_ERROR");process.exitCode=1;}
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
-module.exports={inspect,test};
+module.exports={counts,inspect,test};

@@ -32,11 +32,11 @@ function history(rows,id,cutoff,complete){
 // Sportmonks V3 timeline type 126 is Corner (not the statistic type 34).
 // Integer minute 10 is ambiguous without a documented seconds convention.
 // No early count is released unless BOTH team/period totals reconcile.
-function cornerTimeline(f,ids,first,second,ht,st){
+function cornerTimeline(f,ids,first,second,ht,st,firstOnly=false){
  const fail=reason=>({reason,counts:null});
- if(!ht||!st)return fail("period_totals_unavailable");
+ if(!ht||(!firstOnly&&!st))return fail("period_totals_unavailable");
  if(!Array.isArray(f.timeline))return fail("timeline_missing");
- if(!Number.isSafeInteger(f.id)||!Number.isSafeInteger(first?.id)||!Number.isSafeInteger(second?.id)||first.id===second.id)return fail("period_identity_missing");
+ if(!Number.isSafeInteger(f.id)||!Number.isSafeInteger(first?.id)||(!firstOnly&&!Number.isSafeInteger(second?.id))||first.id===second?.id)return fail("period_identity_missing");
  const seen=new Map(),totals=[[0,0],[0,0]],early=[0,0];
  let ambiguous=false;
  const chronology=[]; const boundary=[0,0];
@@ -44,7 +44,8 @@ function cornerTimeline(f,ids,first,second,ht,st){
   if(!e||typeof e!=="object")return fail("invalid_timeline_record");
   if(Number(e.type_id)!==126)continue;
   const side=ids.indexOf(String(e.participant_id));
-  const half=e.period_id===first.id?0:e.period_id===second.id?1:-1;
+  const half=e.period_id===first.id?0:second&&e.period_id===second.id?1:-1;
+  if(firstOnly&&half===1)continue;
   if(!Number.isSafeInteger(e.id)||e.fixture_id!==f.id||side<0||half<0||!Number.isSafeInteger(e.minute)||e.minute<0||
      (e.extra_minute!=null&&(!Number.isSafeInteger(e.extra_minute)||e.extra_minute<0))||
      (e.rescinded!=null&&e.rescinded!==false))return fail("invalid_corner_record");
@@ -62,7 +63,7 @@ function cornerTimeline(f,ids,first,second,ht,st){
    else if(e.minute<10)early[side]++;
   }
  }
- if(totals[0].some((v,i)=>v!==ht[i])||totals[1].some((v,i)=>v!==st[i]))return fail("timeline_total_mismatch");
+ if(totals[0].some((v,i)=>v!==ht[i])||(!firstOnly&&totals[1].some((v,i)=>v!==st[i])))return fail("timeline_total_mismatch");
  // Order only after the complete timeline reconciles. Minute-only ties across teams are ambiguous.
  chronology.sort((a,b)=>a.half-b.half||a.minute-b.minute||a.extra-b.extra);
  const firstEvent=chronology[0];
@@ -277,4 +278,4 @@ function test(){
  console.log("69 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
-module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
+module.exports={cornerTimeline,target,history,matchRecord,metric,privateSummary,compareControl,test};
