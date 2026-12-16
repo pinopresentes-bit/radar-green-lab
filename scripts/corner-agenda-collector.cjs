@@ -68,7 +68,7 @@ function agenda(sources,now){
 }
 function eligible(g,now,pilot){
  const m=(Date.parse(g.start)-now)/60000;
- return pilot?g.league==="eng.league_cup"&&norm(g.home)==="liverpool"&&m<=4*24*60:m>=40&&m<=120;
+ return pilot?(g.league==="eng.league_cup"||g.league==="eng.1")&&norm(g.home)==="liverpool"&&m<=4*24*60:m>=40&&m<=120;
 }
 function safeError(e){return /^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID|SECRET_NOT_RESOLVED)$/.test(e?.message)?e.message:"NETWORK_OR_SCHEMA";}
 async function collect({games,query,now,pilot=false,previous={}}){
@@ -77,14 +77,14 @@ async function collect({games,query,now,pilot=false,previous={}}){
  const candidates=games.filter(g=>eligible(g,now,pilot)).filter(g=>{
   const p=retained[g.id];if(!p||p.start!==g.start)return true;
   const age=now-Date.parse(p.checkedAt);return age>(p.status==="historical_coverage"?6*3600000:60*60000);
- }).slice(0,pilot?1:2);
+ }).slice(0,2);
  for(const g of candidates){
   attempted++;const base={id:g.id,home:g.home,away:g.away,start:g.start,checkedAt:new Date(now).toISOString(),source:"Sportmonks",independentVerified:false};
   try{
    const date=new Date(g.start).toISOString().slice(0,10);
    const seed=await query("fixtures/date/"+date,{include:"participants",filters:"participantSearch:"+g.home,per_page:50,page:1});
    const ids=resolve(g,seed.data,seed.pagination?.has_more===false);
-   if(!ids){retained[g.id]={...base,status:"identity_unresolved"};continue;}
+   if(!ids){retained[g.id]={...base,status:"identity_unresolved",identityCheck:{returned:seed.data.length,paginationComplete:seed.pagination?.has_more===false,teamNameMatches:seed.data.filter(f=>{const s=sides(f);return s&&norm(s[0].name)===norm(g.home)&&norm(s[1].name)===norm(g.away)}).length}};continue;}
    matched++;
    const teamHistory=[];
    const cutoff=Math.floor(Math.min(now,Date.parse(g.start))/1000),end=new Date(cutoff*1000).toISOString().slice(0,10),start=new Date((cutoff-89*86400)*1000).toISOString().slice(0,10);
