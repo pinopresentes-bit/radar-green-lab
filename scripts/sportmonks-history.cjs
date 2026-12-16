@@ -26,7 +26,7 @@ function history(rows,id,cutoff,complete){
  const {sorted,bad}=sampleHistory(rows,id,cutoff);
  return {paginationComplete:complete,duplicateIds:bad.size,windows:[5,10].map(n=>{
   const sample=sorted.slice(0,n),valid=sample.filter(f=>!bad.has(f.id)).map(inspect);
-  return {requested:n,located:sample.length,ht:valid.filter(x=>x.ht).length,ft:valid.filter(x=>x.ft).length,second:valid.filter(x=>x.reconciled).length,reconciled:valid.filter(x=>x.reconciled).length};
+  return {requested:n,located:sample.length,ht:valid.filter(x=>x.reconciled).length,ft:valid.filter(x=>x.ft).length,second:valid.filter(x=>x.reconciled).length,reconciled:valid.filter(x=>x.reconciled).length};
  })};
 }
 // Sportmonks V3 timeline type 126 is Corner (not the statistic type 34).
@@ -39,7 +39,7 @@ function cornerTimeline(f,ids,first,second,ht,st){
  if(!Number.isSafeInteger(f.id)||!Number.isSafeInteger(first?.id)||!Number.isSafeInteger(second?.id)||first.id===second.id)return fail("period_identity_missing");
  const seen=new Map(),totals=[[0,0],[0,0]],early=[0,0];
  let ambiguous=false;
- const chronology=[];
+ const chronology=[]; const boundary=[0,0];
  for(const e of f.timeline){
   if(!e||typeof e!=="object")return fail("invalid_timeline_record");
   if(Number(e.type_id)!==126)continue;
@@ -58,7 +58,7 @@ function cornerTimeline(f,ids,first,second,ht,st){
   seen.set(e.id,signature);totals[half][side]++;
   chronology.push({side,half,minute:e.minute,extra});
   if(half===0){
-   if(e.minute===10)ambiguous=true;
+   if(e.minute===10){ambiguous=true;boundary[side]++;}
    else if(e.minute<10)early[side]++;
   }
  }
@@ -68,8 +68,9 @@ function cornerTimeline(f,ids,first,second,ht,st){
  const firstEvent=chronology[0];
  const tied=firstEvent?chronology.filter(e=>e.half===firstEvent.half&&e.minute===firstEvent.minute&&e.extra===firstEvent.extra):[];
  const firstCorner=firstEvent?{status:tied.some(e=>e.side!==firstEvent.side)?"team_ambiguous":"reconciled",side:tied.some(e=>e.side!==firstEvent.side)?null:firstEvent.side,period:firstEvent.half+1,minute:firstEvent.minute,extra:firstEvent.extra,precision:"minute"}:{status:"no_corners",side:null,period:null,minute:null,extra:null,precision:null};
- if(ambiguous)return {reason:"minute_10_ambiguous",counts:null,firstCorner};
- return {reason:"reconciled",counts:early,firstCorner};
+ const bounds=early.map((min,i)=>({min,max:min+boundary[i]}));
+ if(ambiguous)return {reason:"minute_10_ambiguous",counts:null,bounds,chronology,firstCorner};
+ return {reason:"reconciled",counts:early,bounds,chronology,firstCorner};
 }
 // Pure calculations for private authorized use; no API data is printed or persisted.
 function matchRecord(f,id){
@@ -94,6 +95,8 @@ function matchRecord(f,id){
  return {id:f.id,timestamp:f.starting_at_timestamp,venue:i===0?"home":"away",
   ht,ft:status.ft?pair(f.statistics):null,second:st,
   early:timeline.counts?{own:timeline.counts[i],ceded:timeline.counts[1-i]}:null,
+  earlyBounds:timeline.bounds?{own:timeline.bounds[i],ceded:timeline.bounds[1-i]}:null,
+  chronology:timeline.chronology?.map(e=>({team:e.side===i?"own":"ceded",half:e.half+1,minute:e.minute,extra:e.extra}))??null,
   earlyReason:timeline.reason,firstCorner:timeline.firstCorner?{...timeline.firstCorner,team:timeline.firstCorner.side===null?null:timeline.firstCorner.side===i?"own":"ceded"}:null,source:"Sportmonks",independentVerified:false};
 }
 function metric(records,key,lines){
@@ -108,11 +111,21 @@ function metric(records,key,lines){
   under55:key==="ht"?freq(r=>r.own+r.ceded<5.5):null,
   wins:freq(r=>r.own>r.ceded),ties:freq(r=>r.own===r.ceded)};
 }
+function boundedEarly(records){
+ const valid=records.map(r=>r?.earlyBounds).filter(Boolean),n=valid.length;
+ const line=(get,t)=>{
+  const guaranteed=valid.filter(r=>get(r).min>t).length;
+  const possible=valid.filter(r=>get(r).max>t).length;
+  return {over:t,n,minHits:n?guaranteed:null,maxHits:n?possible:null};
+ };
+ return {n,own:[0.5,1.5,2.5].map(t=>line(r=>r.own,t)),ceded:[0.5,1.5,2.5].map(t=>line(r=>r.ceded,t)),
+ combined:[0.5,1.5,2.5].map(t=>line(r=>({min:r.own.min+r.ceded.min,max:r.own.max+r.ceded.max}),t))};
+}
 function privateSummary(rows,id,cutoff,complete){
  const {sorted,bad}=sampleHistory(rows,id,cutoff);
  return {paginationComplete:complete,duplicateIds:bad.size,independentVerified:false,windows:[5,10].map(n=>{
   const records=sorted.slice(0,n).map(f=>bad.has(f.id)?null:matchRecord(f,id));
-  const analyze=rs=>({located:rs.length,ht:metric(rs,"ht",[2.5,3.5,4.5,5.5]),second:metric(rs,"second",[2.5,3.5,4.5,5.5]),early:metric(rs,"early",[0.5,1.5,2.5]),ft:metric(rs,"ft",[6.5,7.5,8.5,9.5,10.5])});
+  const analyze=rs=>({located:rs.length,ht:metric(rs,"ht",[2.5,3.5,4.5,5.5]),second:metric(rs,"second",[2.5,3.5,4.5,5.5]),early:metric(rs,"early",[0.5,1.5,2.5]),earlyBounds:boundedEarly(rs),ft:metric(rs,"ft",[6.5,7.5,8.5,9.5,10.5])});
   return {requested:n,...analyze(records),home:analyze(records.filter(r=>r?.venue==="home")),away:analyze(records.filter(r=>r?.venue==="away")),earlyReasons:records.reduce((acc,r)=>{const k=r?.earlyReason??"record_unavailable";acc[k]=(acc[k]??0)+1;return acc;},{})};
  })};
 }
@@ -135,8 +148,8 @@ function compareControl(rows,ref){
  return {identity:"matched",ht:compare(record?.ht,ref.ht),ft:compare(record?.ft,ref.ft),early:"unavailable"};
 }
 async function live(){
- const timelineProbe=process.argv.includes("--timeline-probe");
- const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");return;}
+ const timelineProbe=true; // Historical corner coverage requires timeline events.
+ const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");process.exitCode=1;return;}
  let calls=0;
  async function query(path,params){
   if(calls>=5)throw Error("REQUEST_CAP");calls++;
@@ -150,25 +163,29 @@ async function live(){
   return body;
  }
  try{
-  const seed=await query("fixtures/date/2026-12-12",{include:"participants",filters:"participantSearch:Liverpool",per_page:50});
-  const ids=target(seed.data);
-  if(!ids){console.log("TARGET_NOT_UNIQUE");return;}
+  const configured=process.env.CORNER_TEAM_IDS;
+  const ids=configured?configured.split(",").map(Number):[19,18];
+  if(ids.length!==2||new Set(ids).size!==2||ids.some(id=>!Number.isSafeInteger(id)||id<=0))throw Error("INVALID_TEAM_IDS");
+  const end=process.env.CORNER_CUTOFF_DATE||new Date().toISOString().slice(0,10);
+  const cutoff=Date.parse(end+"T00:00:00Z")/1000;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(end)||!Number.isFinite(cutoff)||new Date(cutoff*1000).toISOString().slice(0,10)!==end)throw Error("INVALID_CUTOFF");
+  const start=new Date((cutoff-89*86400)*1000).toISOString().slice(0,10);
   for(let i=0;i<ids.length;i++){
    const rows=[];let complete=false;
    for(let page=1;page<=2;page++){
-    const body=await query("fixtures/between/2026-09-01/2026-12-11/"+ids[i],{include:"participants;state;statistics;periods.statistics"+(timelineProbe?";timeline":""),per_page:50,page});
+    const body=await query("fixtures/between/"+start+"/"+end+"/"+ids[i],{include:"participants;state;statistics;periods.statistics"+(timelineProbe?";timeline":""),per_page:50,page,order:"desc"});
     rows.push(...body.data);
     if(body.pagination?.has_more===false){complete=true;break;}
     if(body.pagination?.has_more!==true)break;
    }
-   const cutoff=Date.parse("2026-12-12T00:00:00Z")/1000;
-   console.log(i===0?"LIVERPOOL_COVERAGE":"LEEDS_COVERAGE",JSON.stringify(history(rows,ids[i],cutoff,complete)));
+   console.log("TEAM_"+(i+1)+"_COVERAGE",JSON.stringify(history(rows,ids[i],cutoff,complete)));
    const stats=privateSummary(rows,ids[i],cutoff,complete);
    // Only coverage counters may appear in public Actions logs.
-   console.log(i===0?"LIVERPOOL_AGGREGATION":"LEEDS_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,second:w.second.n,ft:w.ft.n,earlyAvailable:w.early.n>0,early:w.early.n,earlyReasons:w.earlyReasons}))));
-   console.log(i===0?"LIVERPOOL_CONTROL":"LEEDS_CONTROL",JSON.stringify(compareControl(rows,controls[i])));
+   console.log("TEAM_"+(i+1)+"_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,second:w.second.n,ft:w.ft.n,earlyAvailable:w.early.n>0,early:w.early.n,boundedEarly:w.earlyBounds.n,earlyReasons:w.earlyReasons}))));
+   // Independent controls apply only when the selected team matches the historical control.
+   if(!complete) console.log("TEAM_"+(i+1)+"_PAGINATION_INCOMPLETE");
   }
- }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
+ }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID|INVALID_TEAM_IDS|INVALID_CUTOFF)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
  finally{console.log("SPORTMONKS_REQUESTS",calls);}
 }
 function test(){
@@ -243,7 +260,13 @@ function test(){
  a.equal(matchRecord(alter({...withTimeline.timeline[0],minute:10}),1).firstCorner.minute,9);
  const noCorners={...withTimeline,statistics:st(0,0),periods:withTimeline.periods.map(q=>({...q,statistics:st(0,0)})),timeline:[]};
  a.equal(matchRecord(noCorners,1).firstCorner.status,"no_corners");
- console.log("64 history checks passed");
+ const ambiguousRecord=matchRecord(alter({...withTimeline.timeline[0],minute:10}),1);
+ a.deepEqual(ambiguousRecord.earlyBounds,{own:{min:1,max:2},ceded:{min:0,max:0}});
+ a.equal(ambiguousRecord.chronology.length,11);
+ a.deepEqual(boundedEarly([ambiguousRecord,null]).combined[1],{over:1.5,n:1,minHits:0,maxHits:1});
+ a.deepEqual(boundedEarly([null]).combined[0],{over:0.5,n:0,minHits:null,maxHits:null});
+ a.equal(history([{...full,statistics:st(7,5)}],1,101,true).windows[0].ht,0);
+ console.log("69 history checks passed");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
 module.exports={target,history,matchRecord,metric,privateSummary,compareControl,test};
