@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T06:59:43.028206+00:00",
+  "generated_at_utc": "2026-12-16T17:55:32.760896+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Vianense",
       "away": "Mafra",
       "start": "2026-12-16T14:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Al Fateh",
       "away": "Al Kholood",
       "start": "2026-12-16T14:30Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "Al Shabab",
       "away": "Neom SC",
       "start": "2026-12-16T14:45Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -39,7 +39,7 @@
       "home": "Al Fayha",
       "away": "Al Nassr",
       "start": "2026-12-16T16:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -516,6 +516,15 @@
       "home": "Cambridge United",
       "away": "Stevenage",
       "start": "2026-12-18T19:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401944637",
+      "league": "mex.w.1",
+      "home": "Monterrey",
+      "away": "América",
+      "start": "2026-12-19T02:00Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     },
