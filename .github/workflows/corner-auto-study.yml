@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/corner-auto-study.yml']
+    paths: ['.github/workflows/corner-auto-study.yml', 'scripts/corner-agenda-collector.cjs', 'scripts/corner-audit.cjs']
   schedule:
     - cron: '10,40 * * * *'
 permissions:
@@ -24,22 +24,18 @@ jobs:
           node-version: '22'
       - name: Test conservative history and match identity
         run: |
+          node scripts/sportmonks-periods.cjs --self-test
+          node --test scripts/corner-auto.test.cjs
           node scripts/sportmonks-history.cjs --self-test
           node scripts/corner-agenda-collector.cjs --self-test
-      - name: Collect derived frequencies only (league coverage control)
+      - name: Collect authorized summaries up to 72h ahead
         env:
           SPORT_KEY: ${{ secrets.SPORTMONKS_API_KEY || secrets.SPORTMONKS_TOKEN || secrets.SPORTMONKS_API_TOKEN || secrets.SPORTMONKS_KEY || secrets.SPORTMONKS }}
           # Account owner confirmed written display authorization on 2026-12-16.
           # Set false or disable workflow if that authorization is withdrawn.
           CORNER_PUBLIC_DISPLAY_AUTHORIZED: 'true'
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT_NAME" = push ]; then
-            node scripts/corner-agenda-collector.cjs --pilot
-          else
-            node scripts/corner-agenda-collector.cjs
-          fi
-      - name: Commit only public derived aggregates
+        run: node scripts/corner-agenda-collector.cjs
+      - name: Commit only authorized corner summaries
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

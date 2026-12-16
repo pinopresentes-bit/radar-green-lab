@@ -1,10 +1,14 @@
 "use strict";
-// Publishes only derived frequency counts when redistribution was explicitly authorized.
+// Publishes derived frequencies and compact match summaries when redistribution was explicitly authorized.
 // No API key, raw events, fixture response, or provider team IDs are written.
 const fs=require("node:fs");
 const {matchRecord}=require("./sportmonks-history.cjs");
+const {createHash}=require("node:crypto");
+const key=(kind,id)=>createHash("sha256").update(kind+":"+id).digest("hex").slice(0,20);
 const GROUPS=[
  ["early","total",[.5,1.5,2.5,-1.5,-2.5]],
+ ["early","own",[.5,1.5,2.5]],
+ ["early","ceded",[.5,1.5,2.5]],
  ["ht","total",[2.5,3.5,4.5,5.5,-3.5,-4.5,-5.5]],
  ["ht","own",[.5,1.5,2.5,3.5]],
  ["ft","total",[6.5,7.5,8.5,9.5,10.5]]
@@ -17,14 +21,23 @@ function sides(f){
  if(h.length!==1||a.length!==1||!Number.isSafeInteger(h[0].id)||!Number.isSafeInteger(a[0].id)||h[0].id===a[0].id)return null;
  return [h[0],a[0]];
 }
-function resolve(g,fixtures,complete){
+// Exact aliases only. Do not strip W, U21, II or club suffixes globally.
+const aliases=new Map([["afcbournemouth","bournemouth"],["fcmachidazelvia","machidazelvia"]]);
+function sameTeam(a,b){
+ const name=x=>aliases.get(norm(x))||norm(x);
+ return Boolean(name(a))&&name(a)===name(b);
+}
+function identify(g,fixtures,complete){
  if(!complete)return null;
  const matches=fixtures.filter(f=>{
   const s=sides(f);
-  return Number.isSafeInteger(f?.id)&&s&&norm(s[0].name)===norm(g.home)&&norm(s[1].name)===norm(g.away)&&
+  return Number.isSafeInteger(f?.id)&&s&&sameTeam(s[0].name,g.home)&&sameTeam(s[1].name,g.away)&&
    Number.isSafeInteger(f.starting_at_timestamp)&&Math.abs(f.starting_at_timestamp*1000-Date.parse(g.start))<=60000;
  });
- return matches.length===1?sides(matches[0]).map(t=>t.id):null;
+ return matches.length===1?matches[0]:null;
+}
+function resolve(g,fixtures,complete){
+ return sides(identify(g,fixtures,complete))?.map(t=>t.id)??null;
 }
 function selectHistory(rows,id,cutoff){
  const map=new Map(),duplicates=new Set();
@@ -32,16 +45,26 @@ function selectHistory(rows,id,cutoff){
   if(!Number.isSafeInteger(f?.id)||!Array.isArray(f.participants)||!f.participants.some(t=>t.id===id)||!["FT","FINISHED"].includes(f.state?.developer_name)||!Number.isSafeInteger(f.starting_at_timestamp)||f.starting_at_timestamp>=cutoff)continue;
   if(map.has(f.id))duplicates.add(f.id);else map.set(f.id,f);
  }
- return [...map.values()].sort((a,b)=>b.starting_at_timestamp-a.starting_at_timestamp||b.id-a.id).slice(0,10).map(f=>duplicates.has(f.id)?null:matchRecord(f,id));
+ return [...map.values()].sort((a,b)=>b.starting_at_timestamp-a.starting_at_timestamp||b.id-a.id).slice(0,10).map(f=>{
+  const pair=sides(f);
+  if(duplicates.has(f.id)||!pair)return null; // keep the slot in the sample
+  const r=matchRecord(f,id);
+  return r?{...r,opponent:pair.find(t=>t.id!==id)?.name??null}:null;
+ });
 }
 function metric(rs,period,scope,line){
  let yes=0,no=0,unknown=0,missing=0;
  for(const r of rs){
   let lo,hi;
   if(period==="early"){
-   const b=r?.earlyBounds;if(b){lo=b.own.min+(scope==="total"?b.ceded.min:0);hi=b.own.max+(scope==="total"?b.ceded.max:0);}
+   const b=r?.earlyBounds;
+   if(b){
+    const bounds=scope==="total"?[b.own,b.ceded]:[b[scope]];
+    lo=bounds.reduce((sum,x)=>sum+x.min,0);
+    hi=bounds.reduce((sum,x)=>sum+x.max,0);
+   }
   }else{
-   const b=r?.[period];if(b)lo=hi=b.own+(scope==="total"?b.ceded:0);
+   const b=r?.[period];if(b)lo=hi=scope==="total"?b.own+b.ceded:b[scope];
   }
   if(!Number.isFinite(lo)||!Number.isFinite(hi)){missing++;continue;}
   const test=x=>line>0?x>line:x<Math.abs(line);
@@ -51,7 +74,7 @@ function metric(rs,period,scope,line){
 }
 function windows(records,complete){
  return [5,10].map(n=>{
-  const rs=records.slice(0,n);
+  const rs=complete?records.slice(0,n):[];
   return {requested:n,located:rs.length,paginationComplete:complete,groups:GROUPS.map(([period,scope,lines])=>({period,scope,lines:lines.map(line=>({line,...metric(rs,period,scope,line)}))}))};
  });
 }
@@ -60,59 +83,129 @@ function agenda(sources,now){
  for(const src of sources){
   const stamp=Date.parse(src.generated_at_utc);if(!Number.isFinite(stamp)||now-stamp>3*3600000||stamp>now+60000)continue;
   for(const g of src.games??[]){
-   if(!g.id||!g.home||!g.away||!Number.isFinite(Date.parse(g.start)))continue;
+   if(!g.id||!/^\d+$/.test(String(g.id))||!g.home||!g.away||!Number.isFinite(Date.parse(g.start)))continue;
    const old=all.get(String(g.id));if(!old||stamp>=old.stamp)all.set(String(g.id),{...g,id:String(g.id),stamp});
   }
  }
  return [...all.values()].filter(g=>g.state==="pre"&&Date.parse(g.start)>now+20*60000).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
 }
-function eligible(g,now,pilot){
- const m=(Date.parse(g.start)-now)/60000;
- return pilot?(g.league==="eng.league_cup"||g.league==="eng.1")&&norm(g.home)==="liverpool"&&m<=4*24*60:m>=40&&m<=120;
+// Only publish the fields needed to check the frequencies. A null chronology
+// and a complete chronology with two empty lists have different meanings.
+function compact(r){
+ if(!r)return null;
+ const pair=p=>p?[p.own,p.ceded]:null;
+ return {key:key("fixture",r.id),date:r.date,venue:r.venue,opponent:r.opponent,
+  ht:pair(r.ht),ft:pair(r.ft),minutes:r.chronology?["own","ceded"].map(team=>
+   r.chronology.filter(e=>e.half===1&&e.team===team&&e.minute<=10).map(e=>e.minute)):null,
+  reason:r.earlyReason};
+}
+const MIN=60000, HOUR=60*MIN, DAY=24*HOUR, CAP=10;
+const sameGame=(g,p)=>p&&g.home===p.home&&g.away===p.away&&Date.parse(g.start)===Date.parse(p.start);
+function plan(games,now,previous){
+ const queue=[];
+ for(const g of games){
+  const left=Date.parse(g.start)-now;
+  const p=sameGame(g,previous[g.id])?previous[g.id]:null;
+  // One-time migration of published pilot histories to the new audit format.
+  const migrate=p?.status==="historical_coverage"&&!p.samples;
+  if(g.state!=="pre"||!(left>20*MIN&&left<=(migrate?96:72)*HOUR))continue;
+  const urgent=left<=120*MIN, final=left<=60*MIN;
+  const age=now-Date.parse(p?.lastAttemptAt||p?.checkedAt);
+  const good=p?.status==="historical_coverage"&&!p.refreshError;
+  const ttl=urgent?(final?25:45)*MIN:good?18*HOUR:6*HOUR;
+  const entered=urgent&&Date.parse(p?.lastAttemptAt||p?.checkedAt)<Date.parse(g.start)-(final?60:120)*MIN;
+  if(!migrate&&!entered&&age>=0&&age<ttl)continue;
+  queue.push({g,rank:urgent?0:migrate?1:!p?2:3,stamp:Date.parse(p?.lastAttemptAt||p?.checkedAt)||0});
+ }
+ return queue.sort((a,b)=>a.rank-b.rank||(a.rank===3?a.stamp-b.stamp:0)||Date.parse(a.g.start)-Date.parse(b.g.start)).map(x=>x.g);
 }
 function safeError(e){return /^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID|SECRET_NOT_RESOLVED)$/.test(e?.message)?e.message:"NETWORK_OR_SCHEMA";}
-async function collect({games,query,now,pilot=false,previous={}}){
- const retained=Object.fromEntries(Object.entries(previous).filter(([,v])=>Date.parse(v.start)>now-3*86400000));
- let attempted=0,matched=0,studied=0,failed=0;
- const candidates=games.filter(g=>eligible(g,now,pilot)).filter(g=>{
-  const p=retained[g.id];if(!p||p.start!==g.start)return true;
-  const age=now-Date.parse(p.checkedAt);return age>(p.status==="historical_coverage"?6*3600000:60*60000);
- }).slice(0,2);
- for(const g of candidates){
-  attempted++;const base={id:g.id,home:g.home,away:g.away,start:g.start,checkedAt:new Date(now).toISOString(),source:"Sportmonks",independentVerified:false};
-  try{
-   const date=new Date(g.start).toISOString().slice(0,10);
-   const seed=await query("fixtures/date/"+date,{include:"participants",filters:"participantSearch:"+g.home,per_page:50,page:1});
-   const ids=resolve(g,seed.data,seed.pagination?.has_more===false);
-   if(!ids){retained[g.id]={...base,status:"identity_unresolved",identityCheck:{returned:seed.data.length,paginationComplete:seed.pagination?.has_more===false,teamNameMatches:seed.data.filter(f=>{const s=sides(f);return s&&norm(s[0].name)===norm(g.home)&&norm(s[1].name)===norm(g.away)}).length}};continue;}
-   matched++;
-   const teamHistory=[];
-   const cutoff=Math.floor(Math.min(now,Date.parse(g.start))/1000),end=new Date(cutoff*1000).toISOString().slice(0,10),start=new Date((cutoff-89*86400)*1000).toISOString().slice(0,10);
-   for(const id of ids){
-    let rows=[],complete=false;
-    for(let page=1;page<=2;page++){
-     const body=await query("fixtures/between/"+start+"/"+end+"/"+id,{include:"participants;state;statistics;periods.statistics;timeline",per_page:50,page,order:"desc"});
-     rows.push(...body.data);
-     if(body.pagination?.has_more===false){complete=true;break;}
-     if(body.pagination?.has_more!==true)break;
-    }
-    // A truncated history is not certified as the latest 5/10.
-    teamHistory.push(windows(complete?selectHistory(rows,id,cutoff):[],complete));
+function reader(query){
+ let calls=0,halted=false;
+ const cache=new Map();
+ async function pages(path,params,max=2){
+  const k=JSON.stringify([path,params]);
+  if(cache.has(k))return cache.get(k);
+  const rows=[];
+  for(let page=1;page<=max;page++){
+   if(calls>=CAP||halted)throw Error("REQUEST_CAP");
+   calls++;
+   let body;
+   try{body=await query(path,{...params,per_page:50,page});}
+   catch(e){if(/^HTTP_(401|403|429)$/.test(safeError(e)))halted=true;throw e;}
+   if(!Array.isArray(body?.data))throw Error("SCHEMA_INVALID");
+   rows.push(...body.data);
+   if(body.pagination?.has_more===false){
+    const result={rows,complete:true};cache.set(k,result);return result;
    }
-   const located=teamHistory.every(w=>w[1].located>0);
-   retained[g.id]={...base,status:located?"historical_coverage":"history_incomplete",teams:teamHistory};
-   if(located)studied++;
-  }catch(e){failed++;retained[g.id]={...base,status:"source_error",reason:safeError(e)};if(/^(HTTP_401|HTTP_403|HTTP_429|REQUEST_CAP)$/.test(safeError(e)))break;}
+   if(body.pagination?.has_more!==true)break;
+  }
+  const result={rows,complete:false};cache.set(k,result);return result;
  }
- return {generatedAt:new Date(now).toISOString(),source:"Sportmonks",coverage:{attempted,matched,studied,failed,partial:true},entries:retained};
+ async function find(g,detail=false){
+  const date=new Date(g.start).toISOString().slice(0,10);
+  const path="fixtures/date/"+date;
+  const include=detail?"participants;state;statistics;periods.statistics;timeline":"participants;state";
+  // One calendar per date, shared by the whole batch. Fall back to narrower
+  // lookup on busy dates. Never identify a fixture from a truncated list.
+  let data=await pages(path,{include});
+  if(!data.complete)data=await pages(path,{include,filters:"participantSearch:"+g.home});
+  return {fixture:identify(g,data.rows,data.complete),returned:data.rows.length,complete:data.complete};
+ }
+ return {pages,find,get calls(){return calls},get remaining(){return halted?0:CAP-calls}};
+}
+async function study(g,feed,now,coverage){
+ const {fixture,returned,complete}=await feed.find(g);
+ const ids=sides(fixture)?.map(t=>t.id);
+ if(!ids)return {status:"identity_unresolved",identityCheck:{returned,paginationComplete:complete}};
+ if(fixture.state?.developer_name&&fixture.state.developer_name!=="NS")return {status:"schedule_pending"};
+ coverage.matched++;
+ const teams=[],samples=[],cutoff=Math.floor(now/1000);
+ const day=t=>new Date(t).toISOString().slice(0,10);
+ for(const id of ids){
+  const {rows,complete}=await feed.pages("fixtures/between/"+day(now-89*DAY)+"/"+day(now)+"/"+id,
+   {include:"participants;state;statistics;periods.statistics;timeline",order:"desc"});
+  const records=complete?selectHistory(rows,id,cutoff):[];
+  teams.push(windows(records,complete));
+  samples.push({team:key("team",id),records:records.map(compact)});
+ }
+ const useful=samples.every(s=>s.records.some(r=>r?.ht||r?.ft));
+ if(useful)coverage.studied++;
+ return {status:useful?"historical_coverage":"history_incomplete",teams,samples};
+}
+async function collect({games,query,now,previous={},feed=reader(query)}){
+ const retained=Object.fromEntries(Object.entries(previous).filter(([,v])=>Date.parse(v.start)>now-3*DAY));
+ const queue=plan(games,now,retained);
+ const coverage={attempted:0,matched:0,studied:0,failed:0,partial:true,due:queue.length};
+ for(const g of queue){
+  if(!feed.remaining)break;
+  const checkedAt=new Date(now).toISOString();
+  const base={id:g.id,home:g.home,away:g.away,start:g.start,checkedAt,source:"Sportmonks",independentVerified:false};
+  let result;
+  try{result=await study(g,feed,now,coverage);}
+  catch(e){
+   const reason=safeError(e);
+   if(reason==="REQUEST_CAP")break; // leave unattempted work due
+   coverage.failed++;result={status:"source_error",reason};
+  }
+  coverage.attempted++;
+  const old=retained[g.id];
+  if(sameGame(g,old)&&old.status==="historical_coverage"&&["source_error","history_incomplete"].includes(result.status)){
+   retained[g.id]={...old,lastAttemptAt:checkedAt,refreshError:result.reason||result.status};
+  }else retained[g.id]={...base,...result};
+ }
+ coverage.deferred=queue.length-coverage.attempted;
+ coverage.requests=feed.calls;
+ return {generatedAt:new Date(now).toISOString(),source:"Sportmonks",coverage,entries:retained};
 }
 async function main(){
  if(process.env.CORNER_PUBLIC_DISPLAY_AUTHORIZED!=="true")throw Error("PUBLIC_DISPLAY_NOT_AUTHORIZED");
  const token=process.env.SPORT_KEY;if(!token)throw Error("SECRET_NOT_RESOLVED");
- const path="data/corner-auto-study.json",now=Date.now(),pilot=process.argv.includes("--pilot");
+ const path="data/corner-auto-study.json",now=Date.now();
  const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
  const sources=["data/radar-snapshot.json","corner-lab-pro/agenda-extra.json"].flatMap(p=>{try{return [read(p)]}catch{return []}});
- let previous={};try{previous=read(path).entries??{}}catch{}
+ const previous=fs.existsSync(path)?read(path).entries:{};
+ if(!previous||typeof previous!=="object"||Array.isArray(previous))throw Error("SCHEMA_INVALID");
  let calls=0;
  async function query(path,params){
   if(calls>=10)throw Error("REQUEST_CAP");calls++;
@@ -121,8 +214,8 @@ async function main(){
   const r=await fetch(u,{redirect:"error",signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error("HTTP_"+r.status);
   const body=await r.json();if(!Array.isArray(body.data))throw Error("SCHEMA_INVALID");return body;
  }
- const result=await collect({games:agenda(sources,now),query,now,pilot,previous});
- fs.writeFileSync(path,JSON.stringify(result,null,2)+"\n");
+ const result=await collect({games:agenda(sources,now),query,now,previous});
+ fs.writeFileSync(path,JSON.stringify(result)+"\n");
  console.log("CORNER_AUTO_COVERAGE",JSON.stringify(result.coverage),"requests",calls);
 }
 async function test(){
@@ -144,4 +237,4 @@ async function test(){
  console.log("17 collector assertions passed (synthetic)");
 }
 if(require.main===module)(process.argv.includes("--self-test")?test():main()).catch(e=>{console.error(e.message==="PUBLIC_DISPLAY_NOT_AUTHORIZED"?e.message:safeError(e));process.exitCode=1;});
-module.exports={resolve,agenda,selectHistory,metric,windows,collect};
+module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError};
