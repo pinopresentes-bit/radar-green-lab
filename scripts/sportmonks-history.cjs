@@ -93,6 +93,8 @@ function matchRecord(f,id){
  const toSides=r=>r?(i===0?[r.own,r.ceded]:[r.ceded,r.own]):null;
  const timeline=cornerTimeline(f,ids,first,second,toSides(ht),toSides(st));
  return {id:f.id,timestamp:f.starting_at_timestamp,venue:i===0?"home":"away",
+  date:Number.isSafeInteger(f.starting_at_timestamp)?new Date(f.starting_at_timestamp*1000).toISOString():null,
+  teamId:sides[i][0].id,opponentId:sides[1-i][0].id,
   ht,ft:status.ft?pair(f.statistics):null,second:st,
   early:timeline.counts?{own:timeline.counts[i],ceded:timeline.counts[1-i]}:null,
   earlyBounds:timeline.bounds?{own:timeline.bounds[i],ceded:timeline.bounds[1-i]}:null,
@@ -164,9 +166,15 @@ async function live(){
  }
  try{
   const configured=process.env.CORNER_TEAM_IDS;
-  const ids=configured?configured.split(",").map(Number):[19,18];
+  let ids;
+  if(configured){ids=configured.split(",").map(Number);}
+  else {
+   const seed=await query("fixtures/date/2026-12-12",{include:"participants",filters:"participantSearch:Liverpool",per_page:50});
+   ids=target(seed.data);
+   if(!ids)throw Error("TARGET_NOT_UNIQUE");
+  }
   if(ids.length!==2||new Set(ids).size!==2||ids.some(id=>!Number.isSafeInteger(id)||id<=0))throw Error("INVALID_TEAM_IDS");
-  const end=process.env.CORNER_CUTOFF_DATE||new Date().toISOString().slice(0,10);
+  const end=process.env.CORNER_CUTOFF_DATE||(configured?new Date().toISOString().slice(0,10):"2026-12-12");
   const cutoff=Date.parse(end+"T00:00:00Z")/1000;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(end)||!Number.isFinite(cutoff)||new Date(cutoff*1000).toISOString().slice(0,10)!==end)throw Error("INVALID_CUTOFF");
   const start=new Date((cutoff-89*86400)*1000).toISOString().slice(0,10);
@@ -182,10 +190,10 @@ async function live(){
    const stats=privateSummary(rows,ids[i],cutoff,complete);
    // Only coverage counters may appear in public Actions logs.
    console.log("TEAM_"+(i+1)+"_AGGREGATION",JSON.stringify(stats.windows.map(w=>({requested:w.requested,ht:w.ht.n,second:w.second.n,ft:w.ft.n,earlyAvailable:w.early.n>0,early:w.early.n,boundedEarly:w.earlyBounds.n,earlyReasons:w.earlyReasons}))));
-   // Independent controls apply only when the selected team matches the historical control.
+   if(!configured)console.log(i===0?"LIVERPOOL_CONTROL":"LEEDS_CONTROL",JSON.stringify(compareControl(rows,controls[i])));
    if(!complete) console.log("TEAM_"+(i+1)+"_PAGINATION_INCOMPLETE");
   }
- }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID|INVALID_TEAM_IDS|INVALID_CUTOFF)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
+ }catch(e){console.log("HISTORY_CHECK_FAILED",/^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID|INVALID_TEAM_IDS|INVALID_CUTOFF|TARGET_NOT_UNIQUE)$/.test(e.message)?e.message:"NETWORK_OR_JSON");process.exitCode=1;}
  finally{console.log("SPORTMONKS_REQUESTS",calls);}
 }
 function test(){
