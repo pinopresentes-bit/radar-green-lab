@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T12:54:14.934127+00:00",
+  "generated_at_utc": "2026-12-17T18:23:19.830814+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Al Riyadh",
       "away": "Al Ittihad",
       "start": "2026-12-17T14:45Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Al Hilal",
       "away": "Abha",
       "start": "2026-12-17T16:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "Cádiz",
       "away": "Sporting Gijón",
       "start": "2026-12-17T18:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -39,7 +39,7 @@
       "home": "FC Andorra",
       "away": "Tenerife",
       "start": "2026-12-17T18:00Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
