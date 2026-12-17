@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-16T23:06:18.357805+00:00",
+  "checkedAt": "2026-12-17T03:18:46.704311+00:00",
   "source": "ESPN public unofficial API",
-  "gamesChecked": 58,
-  "totalCornersAvailable": 58,
+  "gamesChecked": 55,
+  "totalCornersAvailable": 55,
   "periodCornersVerified": 0,
   "scheduledSkipped": 0,
-  "historicalGamesFound": 58,
+  "historicalGamesFound": 55,
   "errors": [],
   "matches": [
     {
@@ -789,32 +789,6 @@
       "commentaryCornerCount": 0
     },
     {
-      "id": "401882849",
-      "league": "esp.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "101",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "93",
-          "homeAway": "away",
-          "corners": 7
-        }
-      ],
-      "commentaryPlayCount": 114,
-      "commentaryCornerCount": 0
-    },
-    {
       "id": "401932075",
       "league": "mex.w.1",
       "total": 11,
@@ -893,32 +867,6 @@
       "commentaryCornerCount": 0
     },
     {
-      "id": "401932061",
-      "league": "mex.w.1",
-      "total": 10,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "22416",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "21537",
-          "homeAway": "away",
-          "corners": 7
-        }
-      ],
-      "commentaryPlayCount": 15,
-      "commentaryCornerCount": 0
-    },
-    {
       "id": "401930977",
       "league": "fifa.friendly",
       "total": 11,
@@ -942,32 +890,6 @@
         }
       ],
       "commentaryPlayCount": 113,
-      "commentaryCornerCount": 0
-    },
-    {
-      "id": "401936213",
-      "league": "fifa.friendly",
-      "total": 6,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "211",
-          "homeAway": "home",
-          "corners": 4
-        },
-        {
-          "teamId": "2659",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ],
-      "commentaryPlayCount": 93,
       "commentaryCornerCount": 0
     },
     {
@@ -1518,7 +1440,7 @@
     }
   ],
   "first10Verified": 0,
-  "commentaryFeedsFound": 58,
+  "commentaryFeedsFound": 55,
   "commentaryCornerFeedsFound": 0,
   "commentaryPeriodsVerified": 0
 }
