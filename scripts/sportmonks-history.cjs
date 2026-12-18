@@ -31,7 +31,7 @@ function history(rows,id,cutoff,complete){
 }
 // Sportmonks V3 timeline type 126 is Corner (not the statistic type 34).
 // Integer minute 10 is ambiguous without a documented seconds convention.
-// No early count is released unless BOTH team/period totals reconcile.
+// Both teams must reconcile in the period being evaluated.
 function cornerTimeline(f,ids,first,second,ht,st,firstOnly=false){
  const fail=reason=>({reason,counts:null});
  if(!ht||(!firstOnly&&!st))return fail("period_totals_unavailable");
@@ -46,7 +46,7 @@ function cornerTimeline(f,ids,first,second,ht,st,firstOnly=false){
   const side=ids.indexOf(String(e.participant_id));
   const half=e.period_id===first.id?0:second&&e.period_id===second.id?1:-1;
   if(firstOnly&&half===1)continue;
-  if(!Number.isSafeInteger(e.id)||e.fixture_id!==f.id||side<0||half<0||!Number.isSafeInteger(e.minute)||e.minute<0||
+  if(!Number.isSafeInteger(e.id)||(e.fixture_id!==undefined&&e.fixture_id!==f.id)||side<0||half<0||!Number.isSafeInteger(e.minute)||e.minute<0||
      (e.extra_minute!=null&&(!Number.isSafeInteger(e.extra_minute)||e.extra_minute<0))||
      (e.rescinded!=null&&e.rescinded!==false))return fail("invalid_corner_record");
   const extra=e.extra_minute??0;
@@ -87,16 +87,33 @@ function matchRecord(f,id){
   if(values.some(v=>v.length!==1||!Number.isSafeInteger(v[0].data?.value)||v[0].data.value<0))return null;
   return {own:values[i][0].data.value,ceded:values[1-i][0].data.value};
  };
- // Only expose half-specific records if both halves reconcile with full-time totals.
+ // Retain a complete first half when second-half statistics are absent.
  const first=f.periods?.find(p=>p.type_id===1&&p.ended!=null&&p.ticking===false);
  const second=f.periods?.find(p=>p.type_id===2&&p.ended!=null&&p.ticking===false);
  const ht=status.reconciled?pair(first?.statistics):null,st=status.reconciled?pair(second?.statistics):null;
  const toSides=r=>r?(i===0?[r.own,r.ceded]:[r.ceded,r.own]):null;
- const timeline=cornerTimeline(f,ids,first,second,toSides(ht),toSides(st));
+ let timeline=cornerTimeline(f,ids,first,second,toSides(ht),toSides(st));
+ let verifiedHT=ht;
+ // Never override conflicting totals or infer a missing period from FT.
+ if(!status.reconciled&&status.ht&&f.periods.length===2&&first&&second&&
+    Number.isSafeInteger(second.id)&&Array.isArray(f.timeline)&&
+    (second.statistics==null||(Array.isArray(second.statistics)&&!second.statistics.some(s=>
+      Number(s?.type_id)===34||/^(corners?|corner kicks)$/i.test(String(s?.type?.name??"")))))){
+  const candidate=pair(first.statistics);
+  const secondIds=new Set(f.timeline.filter(e=>e?.period_id===second.id&&Number(e.type_id)===126).map(e=>e.id));
+  const conflict=f.timeline.some(e=>e?.period_id===first.id&&Number(e.type_id)===126&&secondIds.has(e.id));
+  if(!conflict){
+   timeline=cornerTimeline(f,ids,first,second,toSides(candidate),null,true);
+   if(timeline.bounds){
+    verifiedHT=candidate;
+    if(!timeline.chronology.length)timeline.firstCorner=null;
+   }
+  }
+ }
  return {id:f.id,timestamp:f.starting_at_timestamp,venue:i===0?"home":"away",
   date:Number.isSafeInteger(f.starting_at_timestamp)?new Date(f.starting_at_timestamp*1000).toISOString():null,
   teamId:sides[i][0].id,opponentId:sides[1-i][0].id,
-  ht,ft:status.ft?pair(f.statistics):null,second:st,
+  ht:verifiedHT,ft:status.ft?pair(f.statistics):null,second:st,
   early:timeline.counts?{own:timeline.counts[i],ceded:timeline.counts[1-i]}:null,
   earlyBounds:timeline.bounds?{own:timeline.bounds[i],ceded:timeline.bounds[1-i]}:null,
   chronology:timeline.chronology?.map(e=>({team:e.side===i?"own":"ceded",half:e.half+1,minute:e.minute,extra:e.extra}))??null,
@@ -275,7 +292,18 @@ function test(){
  a.deepEqual(boundedEarly([ambiguousRecord,null]).combined[1],{over:1.5,n:1,minHits:0,maxHits:1});
  a.deepEqual(boundedEarly([null]).combined[0],{over:0.5,n:0,minHits:null,maxHits:null});
  a.equal(history([{...full,statistics:st(7,5)}],1,101,true).windows[0].ht,0);
- console.log("69 history checks passed");
+ const partial={...withTimeline,periods:[withTimeline.periods[0],{...withTimeline.periods[1],statistics:[]}]};
+ a.deepEqual(matchRecord(partial,1).early,{own:2,ceded:0});
+ a.deepEqual(matchRecord(partial,2).ht,{own:2,ceded:3});
+ a.equal(matchRecord(partial,1).second,null);
+ a.equal(matchRecord({...partial,timeline:partial.timeline.slice(1)},1).ht,null);
+ a.equal(matchRecord({...partial,timeline:[...partial.timeline,ev(1,1,101,55)]},1).early,null);
+ a.equal(matchRecord({...partial,periods:[partial.periods[0],{...partial.periods[1],statistics:st(2,2)}]},1).early,null);
+ a.deepEqual(matchRecord({...partial,timeline:partial.timeline.map(({fixture_id,...e})=>e)},1).early,{own:2,ceded:0});
+ a.equal(matchRecord(alter({...withTimeline.timeline[0],fixture_id:null}),1).early,null);
+ a.equal(matchRecord({...partial,timeline:[]},1).early,null);
+ a.equal(matchRecord({...partial,timeline:[ev(1,1,100,10),...partial.timeline.slice(1)]},1).earlyReason,"minute_10_ambiguous");
+ console.log("History checks passed, including 10 first-half and identity regressions");
 }
 if(require.main===module){if(process.argv[2]==="--self-test")test();else live();}
 module.exports={cornerTimeline,target,history,matchRecord,metric,privateSummary,compareControl,test};
