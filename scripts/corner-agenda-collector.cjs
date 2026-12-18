@@ -11,6 +11,7 @@ const GROUPS=[
  ["early","ceded",[.5,1.5,2.5]],
  ["ht","total",[2.5,3.5,4.5,5.5,-3.5,-4.5,-5.5]],
  ["ht","own",[.5,1.5,2.5,3.5]],
+ ["second","total",[2.5,3.5,4.5,5.5]],
  ["ft","total",[6.5,7.5,8.5,9.5,10.5]]
 ];
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -95,7 +96,7 @@ function compact(r){
  if(!r)return null;
  const pair=p=>p?[p.own,p.ceded]:null;
  return {key:key("fixture",r.id),date:r.date,venue:r.venue,opponent:r.opponent,
-  ht:pair(r.ht),ft:pair(r.ft),minutes:r.chronology?["own","ceded"].map(team=>
+  ht:pair(r.ht),second:pair(r.second),ft:pair(r.ft),minutes:r.chronology?["own","ceded"].map(team=>
    r.chronology.filter(e=>e.half===1&&e.team===team&&e.minute<=10).map(e=>e.minute)):null,
   reason:r.earlyReason};
 }
@@ -190,7 +191,7 @@ async function collect({games,query,now,previous={},feed=reader(query)}){
   }
   coverage.attempted++;
   const old=retained[g.id];
-  if(sameGame(g,old)&&old.status==="historical_coverage"&&["source_error","history_incomplete"].includes(result.status)){
+  if(sameGame(g,old)&&old.status==="historical_coverage"&&["source_error","history_incomplete","identity_unresolved"].includes(result.status)){
    retained[g.id]={...old,lastAttemptAt:checkedAt,refreshError:result.reason||result.status};
   }else retained[g.id]={...base,...result};
  }
@@ -220,8 +221,15 @@ async function main(){
  if(!ledger||typeof ledger!=="object"||Array.isArray(ledger))throw Error("SCHEMA_INVALID");
  const feed=reader(query);
  register(ledger,previous);
- const audits=await audit(ledger,feed,now);
- const result=await collect({games:agenda(sources,now),feed,now,previous});
+ const games=agenda(sources,now);
+ const urgent=plan(games,now,previous).some(g=>Date.parse(g.start)-now<=120*MIN);
+ // Upcoming games go first when due within two hours. Keep the reader cap unchanged.
+ let audits=urgent?null:await audit(ledger,feed,now);
+ const result=await collect({games,feed,now,previous});
+ if(urgent){
+  audits=await audit(ledger,feed,now);
+  result.coverage.requests=feed.calls;
+ }
  result.coverage.audits=audits;
  register(ledger,result.entries);
  const archive={source:"Sportmonks",entries:ledger};
@@ -245,7 +253,13 @@ async function test(){
  a.equal(calls,3);a.equal(result.entries["1"].status,"history_incomplete");a.equal(result.coverage.matched,1);
  const bad=await collect({games:[g],now,query:async()=>({data:[],pagination:{has_more:false}})});a.equal(bad.entries["1"].status,"identity_unresolved");
  a.equal((await collect({games:[g],now,query:async()=>{throw Error("HTTP_429")}})).entries["1"].reason,"HTTP_429");
- console.log("17 collector assertions passed (synthetic)");
+ const saved={...g,checkedAt:new Date(now-7200000).toISOString(),status:"historical_coverage",samples:[{},{}]};
+ const refresh=await collect({games:[g],previous:{"1":saved},now,query:async()=>({data:[],pagination:{has_more:false}})});
+ a.equal(refresh.entries["1"].refreshError,"identity_unresolved");
+ a.equal(refresh.entries["1"].checkedAt,saved.checkedAt);
+ a.equal(metric([rec],"second","total",2.5).missing,1);
+ a.equal(metric([{second:{own:1,ceded:2}}],"second","total",2.5).yes,1);
+ console.log("Collector checks passed including refresh protection and second half");
 }
 module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError};
 if(require.main===module)(process.argv.includes("--self-test")?test():main()).catch(e=>{console.error(e.message==="PUBLIC_DISPLAY_NOT_AUTHORIZED"?e.message:safeError(e));process.exitCode=1;});
