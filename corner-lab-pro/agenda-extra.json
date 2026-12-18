@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T08:08:07.969163+00:00",
+  "generated_at_utc": "2026-12-18T14:58:52.759889+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Al Khaleej",
       "away": "Al Diriyah",
       "start": "2026-12-18T13:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Al Taawoun",
       "away": "Al Faisaly",
       "start": "2026-12-18T14:45Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
