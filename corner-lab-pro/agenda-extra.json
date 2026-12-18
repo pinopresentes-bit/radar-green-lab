@@ -1,263 +1,11 @@
 {
-  "generated_at_utc": "2026-12-18T01:45:51.062140+00:00",
+  "generated_at_utc": "2026-12-18T08:08:07.969163+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401900848",
-      "league": "ksa.1",
-      "home": "Al Riyadh",
-      "away": "Al Ittihad",
-      "start": "2026-12-17T14:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401900850",
-      "league": "ksa.1",
-      "home": "Al Hilal",
-      "away": "Abha",
-      "start": "2026-12-17T16:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938068",
-      "league": "esp.copa_del_rey",
-      "home": "Cádiz",
-      "away": "Sporting Gijón",
-      "start": "2026-12-17T18:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938073",
-      "league": "esp.copa_del_rey",
-      "home": "FC Andorra",
-      "away": "Tenerife",
-      "start": "2026-12-17T18:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401931828",
-      "league": "por.taca.portugal",
-      "home": "Uniao Leiria",
-      "away": "FC Porto",
-      "start": "2026-12-17T19:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938070",
-      "league": "esp.copa_del_rey",
-      "home": "Granada",
-      "away": "Athletic Club",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401938083",
-      "league": "esp.copa_del_rey",
-      "home": "Real Ávila",
-      "away": "Real Madrid",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401932186",
-      "league": "eng.league_cup",
-      "home": "Fleetwood Town",
-      "away": "Everton",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401881214",
-      "league": "eng.4",
-      "home": "Crewe Alexandra",
-      "away": "Salford City",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915731",
-      "league": "uefa.europa.conf",
-      "home": "Ajax Amsterdam",
-      "away": "Getafe",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915627",
-      "league": "uefa.europa.conf",
-      "home": "AS Monaco",
-      "away": "Lincoln Red Imps",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915626",
-      "league": "uefa.europa.conf",
-      "home": "Atalanta",
-      "away": "Mjällby AIF",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915623",
-      "league": "uefa.europa.conf",
-      "home": "Borac Banja Luka",
-      "away": "Riga FC",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915614",
-      "league": "uefa.europa.conf",
-      "home": "Braga",
-      "away": "Egnatia",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915615",
-      "league": "uefa.europa.conf",
-      "home": "CSKA Sofia",
-      "away": "FC Thun",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915625",
-      "league": "uefa.europa.conf",
-      "home": "FC Lugano",
-      "away": "Sint-Truidense",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915730",
-      "league": "uefa.europa.conf",
-      "home": "FC Midtjylland",
-      "away": "Hajduk Split",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915729",
-      "league": "uefa.europa.conf",
-      "home": "FC Nordsjælland",
-      "away": "KuPS Kuopio",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915624",
-      "league": "uefa.europa.conf",
-      "home": "FC Twente",
-      "away": "Kairat Almaty",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915619",
-      "league": "uefa.europa.conf",
-      "home": "Inter D'Escaldes",
-      "away": "AGF",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915621",
-      "league": "uefa.europa.conf",
-      "home": "Jablonec",
-      "away": "Iberia 1999",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915618",
-      "league": "uefa.europa.conf",
-      "home": "KAA Gent",
-      "away": "SK Brann",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915620",
-      "league": "uefa.europa.conf",
-      "home": "Kauno Zalgiris",
-      "away": "SC Freiburg",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915617",
-      "league": "uefa.europa.conf",
-      "home": "Pafos",
-      "away": "Heart of Midlothian",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915616",
-      "league": "uefa.europa.conf",
-      "home": "Panathinaikos",
-      "away": "Brighton & Hove Albion",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915622",
-      "league": "uefa.europa.conf",
-      "home": "Red Star Belgrade",
-      "away": "Trabzonspor",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401915613",
-      "league": "uefa.europa.conf",
-      "home": "Universitatea Craiova",
-      "away": "F.C. København",
-      "start": "2026-12-17T20:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401931837",
-      "league": "por.taca.portugal",
-      "home": "Benfica",
-      "away": "Tondela",
-      "start": "2026-12-17T20:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401900849",
       "league": "ksa.1",
@@ -534,6 +282,42 @@
       "home": "Santa Clara",
       "away": "Vitória de Guimaraes",
       "start": "2026-12-20T20:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900900",
+      "league": "ksa.1",
+      "home": "Al Riyadh",
+      "away": "Al Hilal",
+      "start": "2026-12-21T14:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900903",
+      "league": "ksa.1",
+      "home": "Al Ittihad",
+      "away": "Al Shabab",
+      "start": "2026-12-21T17:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885360",
+      "league": "por.1",
+      "home": "Rio Ave",
+      "away": "Benfica",
+      "start": "2026-12-21T18:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885362",
+      "league": "por.1",
+      "home": "FC Famalicao",
+      "away": "FC Porto",
+      "start": "2026-12-21T20:45Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
