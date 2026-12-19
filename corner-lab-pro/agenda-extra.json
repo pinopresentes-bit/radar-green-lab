@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-19T08:37:55.779554+00:00",
+  "generated_at_utc": "2026-12-19T14:38:40.064127+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Barnsley",
       "away": "Huddersfield Town",
       "start": "2026-12-19T12:30Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Sheffield Wednesday",
       "away": "Luton Town",
       "start": "2026-12-19T12:30Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "Northampton Town",
       "away": "Exeter City",
       "start": "2026-12-19T12:30Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
