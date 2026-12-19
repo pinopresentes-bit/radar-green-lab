@@ -1,47 +1,11 @@
 {
-  "generated_at_utc": "2026-12-19T02:40:43.624459+00:00",
+  "generated_at_utc": "2026-12-19T08:37:55.779554+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401900849",
-      "league": "ksa.1",
-      "home": "Al Khaleej",
-      "away": "Al Diriyah",
-      "start": "2026-12-18T13:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401900846",
-      "league": "ksa.1",
-      "home": "Al Taawoun",
-      "away": "Al Faisaly",
-      "start": "2026-12-18T14:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401880057",
-      "league": "eng.3",
-      "home": "Cambridge United",
-      "away": "Stevenage",
-      "start": "2026-12-18T19:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401944637",
-      "league": "mex.w.1",
-      "home": "Monterrey",
-      "away": "América",
-      "start": "2026-12-19T02:00Z",
-      "state": "in",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401880060",
       "league": "eng.3",
@@ -318,6 +282,42 @@
       "home": "FC Famalicao",
       "away": "FC Porto",
       "start": "2026-12-21T20:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885363",
+      "league": "por.1",
+      "home": "Braga",
+      "away": "Académico de Viseu",
+      "start": "2026-12-22T18:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880833",
+      "league": "eng.3",
+      "home": "Mansfield Town",
+      "away": "Leyton Orient",
+      "start": "2026-12-22T19:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885358",
+      "league": "por.1",
+      "home": "Sporting CP",
+      "away": "Estoril",
+      "start": "2026-12-22T20:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401944636",
+      "league": "mex.w.1",
+      "home": "América",
+      "away": "Monterrey",
+      "start": "2026-12-23T02:00Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
