@@ -136,6 +136,8 @@ async function automatic(){
  }catch(e){autoError=e.message;}
  updateMirrorAgenda(allGames,mirrorAvailable);
 }
+const freshAgendaMs=3*3600000,displayAgendaMs=12*3600000;
+function delayed(g){return Date.now()-g.stamp>freshAgendaMs}
 let allGames=[],periodFilter="Hoje";
 const clockBR=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",hourCycle:"h23"});
 const dateBR=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short"});
@@ -152,7 +154,7 @@ function updateMirrorAgenda(games,available){
  };
  const matches=label=>games.filter(g=>label==="Todos os jogos"||(label==="Hoje"?byTime(g)!=="Próximos dias":byTime(g)===label));
  for(const label of ["Hoje","Manhã","Tarde","Noite","Madrugada","Próximos dias","Todos os jogos"]){
-  const b=el("button",label+" ("+matches(label).length+")");
+  const b=el("button",label+" ("+(available?matches(label).length:"—")+")");
   b.setAttribute("aria-pressed",String(periodFilter===label));
   b.onclick=()=>{periodFilter=label;manualPick=false;updateMirrorAgenda(allGames,mirrorAvailable)};
   periods.append(b);
@@ -167,11 +169,11 @@ function updateMirrorAgenda(games,available){
  for(const g of ordered){
   const e=autoFor(g,now);
   const prefix=ready(g)?(stale(e,now)?"Revisar":"Histórico"):"Sem histórico";
-  select.add(new Option(prefix+" · "+br.format(new Date(g.start))+" · "+g.home+" × "+g.away,String(g.id)));
+  select.add(new Option((delayed(g)?"A confirmar · ":"")+prefix+" · "+br.format(new Date(g.start))+" · "+g.home+" × "+g.away,String(g.id)));
  }
  if(manualPick&&future.some(g=>String(g.id)===old))select.value=old;
  else if(ordered.length){manualPick=false;select.value=String(ordered[0].id);}
- $("mirrorCount").textContent=autoChecked?future.filter(ready).length+" de "+future.length+" jogos da agenda com histórico parcial ou completo · coleta "+br.format(new Date(autoChecked))+".":"";
+ $("mirrorCount").textContent=available&&autoChecked?future.filter(ready).length+" de "+future.length+" jogos da agenda com histórico parcial ou completo · coleta "+br.format(new Date(autoChecked))+".":"";
  renderMirror();renderAutoRank();
 }
 function sampleTable(root,name,records,requested=10){
@@ -190,7 +192,7 @@ function renderAutoRank(){
  const n=Number($("autoSize").value),venue=$("autoVenue").value,all=new Map(),now=Date.now();
  for(const g of allGames){
   const e=autoFor(g,now);
-  if(!hasHistory(e)||stale(e,now))continue;
+  if(delayed(g)||!hasHistory(e)||stale(e,now))continue;
   e.samples?.forEach((t,i)=>{
    if(!t?.team||!Array.isArray(t.records)||!e.teams[i]?.[1]?.paginationComplete)return;
    const older=all.get(t.team);
@@ -228,15 +230,16 @@ function renderMirror(){
  const near=mirrorAgenda.filter(g=>mirrorWindow(g,now)).length;
  $("mirrorNotice").textContent=!mirrorAvailable?"Agenda indisponível ou em atualização.":near?near+" confronto(s) na janela de 40–120 min · cobertura parcial.":"Nenhum jogo deste filtro começa em 40 a 120 minutos.";
  if(!g){
-  $("mirrorBadge").textContent="Sem jogos";
+  $("mirrorBadge").textContent=mirrorAvailable?"Sem jogos neste filtro":"Agenda indisponível";
   $("mirrorNotice").textContent=mirrorAvailable?"Nenhum próximo jogo encontrado neste filtro. Tente outro período.":"Agenda indisponível ou em atualização.";
   for(const id of ["matchName","mirrorMeta","autoStatus"])$(id).textContent="";
   return;
  }
+ if(delayed(g))$("mirrorNotice").textContent="Agenda atrasada · coleta de "+br.format(new Date(g.stamp))+". Confirme o horário antes de usar este jogo.";
  const cutoff=g?Math.min(Date.parse(g.start),now):now;
  const h=g?mirrorSamples(rows,g.home,cutoff):[],a=g?mirrorSamples(rows,g.away,cutoff):[];
  const count=h.length+a.length,entry=autoFor(g),auto=hasHistory(entry);
- $("mirrorBadge").textContent=auto?(stale(entry,now)?"Revisar":"Histórico"):count?"Histórico local":"Sem dados";
+ $("mirrorBadge").textContent=delayed(g)?"Horário a confirmar":auto?(stale(entry,now)?"Revisar":"Histórico"):count?"Histórico local":"Sem dados";
  $("matchName").textContent=g?g.home+" × "+g.away:"";
  const reason={identity_unresolved:entry?.identityCheck?.paginationComplete===false?"busca inconclusiva na fonte":"não foi possível confirmar os dois times e o horário",schedule_pending:"agenda em revisão",history_incomplete:"amostra incompleta",source_error:"fonte indisponível"}[entry?.status];
  $("autoStatus").textContent=(autoError?"Falha ao atualizar históricos. ":"")+(auto?
@@ -286,14 +289,19 @@ async function agenda(){
  const urls=["../data/radar-snapshot.json","./agenda-extra.json"];
  const results=await Promise.allSettled(urls.map(async url=>{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!Array.isArray(j.games))throw Error("Formato inválido");return j;}));
  const sources=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
- for(const j of sources){const age=Date.now()-Date.parse(j.generated_at_utc);if(!(age>=-60000&&age<=10800000))j.games=[];}
+ const now=Date.now();
+ const usable=sources.filter(j=>{
+  const age=now-Date.parse(j.generated_at_utc);
+  return age>=-60000&&age<=displayAgendaMs&&(age<=freshAgendaMs||j.games.length>0);
+ });
  const missing=results.map((x,i)=>x.status==="rejected"?(i===0?"Agenda principal: ":"Agenda complementar: ")+x.reason.message:null).filter(Boolean);
- if(!sources.length){$("agendaStatus").textContent=missing.join(" · ");$("agenda").replaceChildren();updateMirrorAgenda([],false);return;}
- const now=Date.now(),{future,todayCount}=mergeAgenda(sources,now);updateMirrorAgenda(future,sources.some(s=>s.games.length>0));
- const details=sources.map(j=>{const t=Date.parse(j.generated_at_utc);return (j.source||"Agenda")+" · "+(Number.isFinite(t)?br.format(new Date(t)):"data desconhecida")+" · falhas "+(j.coverage?.failed??"—")+(now-t>7200000?" (desatualizada)":"");});
- $("agendaStatus").textContent=todayCount+" jogo(s) de hoje encontrados · "+future.length+" próximos · Cobertura parcial. "+(todayCount===0?"Nenhum jogo de hoje na fonte; isso não confirma ausência de partidas. ":"");
+ const {future,todayCount}=mergeAgenda(usable,now);
+ const available=future.length>0||usable.some(j=>now-Date.parse(j.generated_at_utc)<=freshAgendaMs&&(j.coverage?.failed??0)<(j.coverage?.requests??1));
+ updateMirrorAgenda(future,available);
+ const details=sources.map(j=>{const t=Date.parse(j.generated_at_utc);return (j.source||"Agenda")+" · "+(Number.isFinite(t)?br.format(new Date(t)):"data desconhecida")+" · falhas "+(j.coverage?.failed??"—")+(!usable.includes(j)?" (descartada)":now-t>freshAgendaMs?" (atrasada)":"");});
+ $("agendaStatus").textContent=!available?"Agenda indisponível. Nenhuma coleta válida com jogos futuros.":(future.some(delayed)?"Agenda atrasada. Horários a confirmar. ":"")+todayCount+" jogo(s) de hoje encontrados · "+future.length+" próximos · Cobertura parcial. "+(todayCount===0?"Nenhum jogo de hoje na fonte; isso não confirma ausência de partidas. ":"");
  $("sourceTimes").textContent=details.concat(missing).join(" | ");
- table("agenda",["Brasília","Confronto / fonte","Janela"],future.map(g=>{const m=Math.ceil((Date.parse(g.start)-now)/60000);return [br.format(new Date(g.start)),g.home+" × "+g.away+" · "+g.source,m+" min · "+phase(g,now)]}));
+ table("agenda",["Brasília","Confronto / fonte","Janela"],future.map(g=>{const m=Math.ceil((Date.parse(g.start)-now)/60000);return [br.format(new Date(g.start)),g.home+" × "+g.away+" · "+g.source,delayed(g)?"Horário a confirmar":m+" min · "+phase(g,now)]}));
 }
 async function coverage(){
  try{const r=await fetch("../data/corner-source-audit.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();const n=j.gamesChecked;if(!Number.isSafeInteger(n))throw Error("Formato inválido");$("coverage").textContent="Auditoria de cobertura ESPN: "+j.totalCornersAvailable+"/"+n+" totais · "+j.periodCornersVerified+"/"+n+" por período · "+(j.first10Verified??"não informado")+"/"+n+" nos 10 min. Atualização: "+br.format(new Date(j.checkedAt))+". Cobertura técnica, não histórico de equipes nem taxa de acerto.";}catch(e){$("coverage").textContent="Auditoria de cobertura indisponível: "+e.message;}
