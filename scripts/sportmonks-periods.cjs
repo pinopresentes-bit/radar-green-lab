@@ -21,7 +21,8 @@ function inspect(f){
  const ht=first.length===1?counts(first[0].statistics,ids):null;
  const st=second.length===1?counts(second[0].statistics,ids):null;
  const consistent=ft&&ht&&ht.every((n,i)=>n<=ft[i]);
- return {ft:Boolean(ft),ht:Boolean(consistent),second:Boolean(st),reconciled:Boolean(consistent&&st&&periods.length===2&&ht.every((n,i)=>n+st[i]===ft[i]))};
+ const reconciled=Boolean(consistent&&st&&periods.length===2&&ht.every((n,i)=>n+st[i]===ft[i]));
+ return {ft:Boolean(ft),ht:Boolean(consistent),second:reconciled,reconciled};
 }
 function test(){
  const a=require("node:assert/strict");
@@ -35,7 +36,9 @@ function test(){
  a.equal(inspect({...f,statistics:[...stats(5,4),stats(5,4)[0]]}).ft,false);
  a.equal(inspect({...f,periods:[f.periods[0],{...f.periods[1],statistics:stats(4,2)}]}).reconciled,false);
  a.equal(inspect({...f,periods:[...f.periods,{type_id:3}]}).reconciled,false);
- console.log("8 synthetic period checks passed");
+ a.equal(inspect({...f,periods:[f.periods[0],{...f.periods[1],statistics:stats(4,2)}]}).second,false);
+ a.equal(inspect({...f,periods:[...f.periods,{type_id:3}]}).second,false);
+ console.log("10 synthetic period checks passed");
 }
 async function live(){
  const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");return;}
