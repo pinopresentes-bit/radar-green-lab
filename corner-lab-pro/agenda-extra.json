@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T12:52:24.355869+00:00",
+  "generated_at_utc": "2026-12-20T17:44:03.933606+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Colchester United",
       "away": "Fleetwood Town",
       "start": "2026-12-20T13:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "C.D. Nacional",
       "away": "Moreirense",
       "start": "2026-12-20T15:30Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
