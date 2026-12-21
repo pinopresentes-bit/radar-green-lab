@@ -41,15 +41,15 @@ function test(){
  console.log("10 synthetic period checks passed");
 }
 async function live(){
- const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");return;}
+ const token=process.env.SPORT_KEY;if(!token){console.log("SECRET_NOT_RESOLVED");process.exitCode=1;return;}
  const url=new URL("https://api.sportmonks.com/v3/football/fixtures/date/2026-12-11");
  url.searchParams.set("api_token",token);url.searchParams.set("include","participants;state;statistics;periods.statistics");url.searchParams.set("filters","participantSearch:Hamburg");
  try{
   const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(12000)});
-  if(!r.ok){console.log("HTTP_STATUS",r.status);return;}
+  if(!r.ok){console.log("HTTP_STATUS",r.status);process.exitCode=1;return;}
   const body=await r.json();const norm=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const fixtures=(Array.isArray(body.data)?body.data:[]).filter(f=>f.participants?.some(t=>t.meta?.location==="home"&&["hamburg","hamburgsv","hamburgersv"].includes(norm(t.name)))&&f.participants?.some(t=>t.meta?.location==="away"&&["schalke","schalke04","fcschalke04"].includes(norm(t.name))));
-  if(fixtures.length!==1){console.log("MATCH_NOT_UNIQUE");return;}
+  if(fixtures.length!==1){console.log("MATCH_NOT_UNIQUE");process.exitCode=1;return;}
   console.log("SPORTMONKS_PERIOD_COVERAGE",JSON.stringify(inspect(fixtures[0])));
  }catch{console.log("NETWORK_OR_JSON_ERROR");process.exitCode=1;}
 }
