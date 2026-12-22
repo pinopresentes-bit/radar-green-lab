@@ -1,47 +1,11 @@
 {
-  "generated_at_utc": "2026-12-21T23:49:15.626220+00:00",
+  "generated_at_utc": "2026-12-22T06:38:19.494087+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401900900",
-      "league": "ksa.1",
-      "home": "Al Riyadh",
-      "away": "Al Hilal",
-      "start": "2026-12-21T14:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401900903",
-      "league": "ksa.1",
-      "home": "Al Ittihad",
-      "away": "Al Shabab",
-      "start": "2026-12-21T17:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401885360",
-      "league": "por.1",
-      "home": "Rio Ave",
-      "away": "Benfica",
-      "start": "2026-12-21T18:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401885362",
-      "league": "por.1",
-      "home": "FC Famalicao",
-      "away": "FC Porto",
-      "start": "2026-12-21T20:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401885363",
       "league": "por.1",
