@@ -4,9 +4,9 @@
     "leagues": 31,
     "requests": 124,
     "failed": 16,
-    "future_games": 4
+    "future_games": 2
   },
-  "generated_at_utc": "2026-12-21T17:42:58.855939+00:00",
+  "generated_at_utc": "2026-12-22T00:13:59.593695+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -36,12 +36,9 @@
       "start": "2026-12-21T20:00Z",
       "home": "Chelsea",
       "away": "Aston Villa",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN (não oficial)",
-      "agenda_status": "em estudo",
-      "minutes_to_start": 137,
-      "validation_deadline": "2026-12-21T19:40:00+00:00",
-      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+      "agenda_status": "fora da janela pré-jogo"
     },
     {
       "id": "401882765",
@@ -49,12 +46,9 @@
       "start": "2026-12-21T20:00Z",
       "home": "Athletic Club",
       "away": "Real Betis",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN (não oficial)",
-      "agenda_status": "em estudo",
-      "minutes_to_start": 137,
-      "validation_deadline": "2026-12-21T19:40:00+00:00",
-      "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
+      "agenda_status": "fora da janela pré-jogo"
     },
     {
       "id": "401925379",
@@ -65,7 +59,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1067,
+      "minutes_to_start": 676,
       "validation_deadline": "2026-12-22T11:10:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     },
@@ -78,7 +72,7 @@
       "state": "pre",
       "source": "ESPN (não oficial)",
       "agenda_status": "em estudo",
-      "minutes_to_start": 1217,
+      "minutes_to_start": 826,
       "validation_deadline": "2026-12-22T13:40:00+00:00",
       "corner10_status": "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     }
@@ -96,12 +90,12 @@
     },
     {
       "league": "kor.1",
-      "date": "20261223",
+      "date": "20261224",
       "error": "HTTPError"
     },
     {
       "league": "kor.1",
-      "date": "20261224",
+      "date": "20261223",
       "error": "HTTPError"
     },
     {
@@ -111,7 +105,7 @@
     },
     {
       "league": "mas.1",
-      "date": "20261223",
+      "date": "20261222",
       "error": "HTTPError"
     },
     {
@@ -120,22 +114,12 @@
       "error": "HTTPError"
     },
     {
+      "league": "vie.1",
+      "date": "20261221",
+      "error": "HTTPError"
+    },
+    {
       "league": "mas.1",
-      "date": "20261222",
-      "error": "HTTPError"
-    },
-    {
-      "league": "vie.1",
-      "date": "20261221",
-      "error": "HTTPError"
-    },
-    {
-      "league": "vie.1",
-      "date": "20261222",
-      "error": "HTTPError"
-    },
-    {
-      "league": "vie.1",
       "date": "20261223",
       "error": "HTTPError"
     },
@@ -145,13 +129,23 @@
       "error": "HTTPError"
     },
     {
-      "league": "sau.1",
-      "date": "20261221",
+      "league": "vie.1",
+      "date": "20261223",
       "error": "HTTPError"
     },
     {
       "league": "sau.1",
       "date": "20261223",
+      "error": "HTTPError"
+    },
+    {
+      "league": "vie.1",
+      "date": "20261222",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261224",
       "error": "HTTPError"
     },
     {
@@ -161,7 +155,7 @@
     },
     {
       "league": "sau.1",
-      "date": "20261224",
+      "date": "20261221",
       "error": "HTTPError"
     }
   ],
