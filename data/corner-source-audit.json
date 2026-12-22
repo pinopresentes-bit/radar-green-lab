@@ -1,13 +1,39 @@
 {
-  "checkedAt": "2026-12-22T01:53:56.952595+00:00",
+  "checkedAt": "2026-12-22T09:04:53.434525+00:00",
   "source": "ESPN public unofficial API",
-  "gamesChecked": 46,
-  "totalCornersAvailable": 46,
+  "gamesChecked": 41,
+  "totalCornersAvailable": 41,
   "periodCornersVerified": 0,
-  "scheduledSkipped": 0,
-  "historicalGamesFound": 46,
+  "scheduledSkipped": 1,
+  "historicalGamesFound": 41,
   "errors": [],
   "matches": [
+    {
+      "id": "401944637",
+      "league": "mex.w.1",
+      "total": 11,
+      "firstHalf": null,
+      "secondHalf": null,
+      "first10": null,
+      "status": "total_only",
+      "statLocation": "boxscore.teams",
+      "boxscoreTeamCount": 2,
+      "headerTeamCount": 2,
+      "teamCorners": [
+        {
+          "teamId": "21537",
+          "homeAway": "home",
+          "corners": 9
+        },
+        {
+          "teamId": "22415",
+          "homeAway": "away",
+          "corners": 2
+        }
+      ],
+      "commentaryPlayCount": 17,
+      "commentaryCornerCount": 0
+    },
     {
       "id": "401882765",
       "league": "esp.1",
@@ -32,32 +58,6 @@
         }
       ],
       "commentaryPlayCount": 101,
-      "commentaryCornerCount": 0
-    },
-    {
-      "id": "401879202",
-      "league": "eng.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "363",
-          "homeAway": "home",
-          "corners": 8
-        },
-        {
-          "teamId": "362",
-          "homeAway": "away",
-          "corners": 0
-        }
-      ],
-      "commentaryPlayCount": 136,
       "commentaryCornerCount": 0
     },
     {
@@ -295,9 +295,9 @@
       "commentaryCornerCount": 0
     },
     {
-      "id": "401882772",
-      "league": "esp.1",
-      "total": 18,
+      "id": "401879202",
+      "league": "eng.1",
+      "total": 8,
       "firstHalf": null,
       "secondHalf": null,
       "first10": null,
@@ -307,17 +307,17 @@
       "headerTeamCount": 2,
       "teamCorners": [
         {
-          "teamId": "88",
+          "teamId": "363",
           "homeAway": "home",
-          "corners": 11
+          "corners": 8
         },
         {
-          "teamId": "85",
+          "teamId": "362",
           "homeAway": "away",
-          "corners": 7
+          "corners": 0
         }
       ],
-      "commentaryPlayCount": 135,
+      "commentaryPlayCount": 136,
       "commentaryCornerCount": 0
     },
     {
@@ -552,32 +552,6 @@
         }
       ],
       "commentaryPlayCount": 122,
-      "commentaryCornerCount": 0
-    },
-    {
-      "id": "401879205",
-      "league": "eng.1",
-      "total": 17,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "306",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "367",
-          "homeAway": "away",
-          "corners": 12
-        }
-      ],
-      "commentaryPlayCount": 119,
       "commentaryCornerCount": 0
     },
     {
@@ -841,58 +815,6 @@
       "commentaryCornerCount": 0
     },
     {
-      "id": "401875032",
-      "league": "ita.1",
-      "total": 8,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "105",
-          "homeAway": "home",
-          "corners": 5
-        },
-        {
-          "teamId": "3263",
-          "homeAway": "away",
-          "corners": 3
-        }
-      ],
-      "commentaryPlayCount": 101,
-      "commentaryCornerCount": 0
-    },
-    {
-      "id": "401874783",
-      "league": "ita.1",
-      "total": 5,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "111",
-          "homeAway": "home",
-          "corners": 3
-        },
-        {
-          "teamId": "4007",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ],
-      "commentaryPlayCount": 82,
-      "commentaryCornerCount": 0
-    },
-    {
       "id": "401884697",
       "league": "ger.1",
       "total": 14,
@@ -1151,62 +1073,10 @@
       ],
       "commentaryPlayCount": 97,
       "commentaryCornerCount": 0
-    },
-    {
-      "id": "401944637",
-      "league": "mex.w.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "21537",
-          "homeAway": "home",
-          "corners": 9
-        },
-        {
-          "teamId": "22415",
-          "homeAway": "away",
-          "corners": 2
-        }
-      ],
-      "commentaryPlayCount": 17,
-      "commentaryCornerCount": 0
-    },
-    {
-      "id": "401932075",
-      "league": "mex.w.1",
-      "total": 11,
-      "firstHalf": null,
-      "secondHalf": null,
-      "first10": null,
-      "status": "total_only",
-      "statLocation": "boxscore.teams",
-      "boxscoreTeamCount": 2,
-      "headerTeamCount": 2,
-      "teamCorners": [
-        {
-          "teamId": "22415",
-          "homeAway": "home",
-          "corners": 7
-        },
-        {
-          "teamId": "133981",
-          "homeAway": "away",
-          "corners": 4
-        }
-      ],
-      "commentaryPlayCount": 16,
-      "commentaryCornerCount": 0
     }
   ],
   "first10Verified": 0,
-  "commentaryFeedsFound": 46,
+  "commentaryFeedsFound": 41,
   "commentaryCornerFeedsFound": 0,
   "commentaryPeriodsVerified": 0
 }
