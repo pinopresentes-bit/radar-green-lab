@@ -273,11 +273,12 @@ async function main(){
  // fixtures directly with the contracted provider, without requiring ESPN IDs.
  const native=await discoverNative(feed,now);
  const {games,published}=mergeNative(external,native.games,{...ledger,...previous});
- const urgent=plan(games,now,previous).some(g=>Date.parse(g.start)-now<=120*MIN);
- // Upcoming games go first when due within two hours. Keep the reader cap unchanged.
- let audits=urgent?null:await audit(ledger,feed,now);
+ const studyDue=plan(games,now,previous).length>0;
+ // Give pending upcoming histories the request budget before retrospective audits.
+ // If no study is due, use the budget for audits. The same hard cap applies.
+ let audits=studyDue?null:await audit(ledger,feed,now);
  const result=await collect({games,feed,now,previous});
- if(urgent){
+ if(studyDue){
   audits=await audit(ledger,feed,now);
   result.coverage.requests=feed.calls;
  }
