@@ -10,10 +10,14 @@ BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
 LEAGUES = ["bra.1", "bra.2", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
            "uefa.champions", "uefa.europa", "conmebol.libertadores",
            "conmebol.sudamericana", "fifa.world", "fifa.friendly",
-           "concacaf.nations.league", "uefa.nations", "usa.1", "mex.1", "arg.1", "uru.1", "afc.champions", "afc.cup", "jpn.1", "kor.1", "chn.1", "aus.1", "ind.1", "tha.1", "mas.1", "idn.1", "vie.1", "sau.1"]
+           "concacaf.nations.league", "uefa.nations", "usa.1", "mex.1", "arg.1", "uru.1", "afc.champions", "afc.cup", "jpn.1", "kor.1", "chn.1", "aus.1", "ind.1", "tha.1", "mas.1", "idn.1", "vie.1", "ksa.1",
+           # Broader calendar: cups and leagues active outside the major-league schedule.
+           "gre.1", "sco.2", "sco.3", "sco.4", "tur.cup", "egy.1", "rsa.1", "jpn.emperors_cup", "all"]
 TZ = ZoneInfo("America/Sao_Paulo")
 now = dt.datetime.now(dt.timezone.utc)
-dates = [(now.astimezone(TZ) + dt.timedelta(days=i)).strftime("%Y%m%d") for i in range(4)]
+today = now.astimezone(TZ).date()
+# ESPN dates can include UTC kickoffs after local midnight; query the extra UTC day.
+dates = [(today + dt.timedelta(days=i)).strftime("%Y%m%d") for i in range(5)]
 
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "GreenLabPRO/1.0 (public scoreboard)"})
@@ -24,8 +28,10 @@ def fetch(item):
     league, day = item
     try:
         data = get_json(f"{BASE}{league}/scoreboard?dates={day}&limit=200")
+        if not isinstance(data.get("events"), list):
+            raise ValueError("invalid scoreboard schema")
         out = []
-        for event in data.get("events", []):
+        for event in data["events"]:
             competition = (event.get("competitions") or [{}])[0]
             competitors = competition.get("competitors") or []
             teams = {x.get("homeAway"): x.get("team", {}).get("displayName", "") for x in competitors}
@@ -47,12 +53,19 @@ with ThreadPoolExecutor(max_workers=6) as pool:
             errors.append(error)
         for game in found:
             if game["id"] and game["home"] and game["away"]:
-                games[game["league"] + ":" + game["id"]] = game
+                previous = games.get(game["id"])
+                # Prefer an explicit competition over the broad fallback; deduplicate IDs.
+                if previous is None or (previous["league"] == "all" and game["league"] != "all"):
+                    games[game["id"]] = game
 def kickoff(game):
     try:
         return dt.datetime.fromisoformat(game["start"].replace("Z", "+00:00"))
     except (ValueError, TypeError, AttributeError):
         return None
+
+# The extra query date is for timezone coverage only, not a fifth local day.
+games = {gid: g for gid, g in games.items() if kickoff(g) is not None
+         and today <= kickoff(g).astimezone(TZ).date() < today + dt.timedelta(days=4)}
 
 for game in games.values():
     start = kickoff(game)
@@ -65,8 +78,10 @@ for game in games.values():
         game["corner10_status"] = "SEM DADO CONFIÁVEL — NÃO VALIDADO"
     else:
         game["agenda_status"] = "fora da janela pré-jogo"
-future_games = [g for g in games.values() if kickoff(g) is not None and kickoff(g) > now and g["state"] == "pre"]
-result = {"coverage": {"days": 4, "leagues": len(LEAGUES), "requests": len(LEAGUES) * len(dates), "failed": len(errors), "future_games": len(future_games)}, "generated_at_utc": now.isoformat(), "timezone": "America/Sao_Paulo",
+future_games = [g for g in games.values() if kickoff(g) is not None and kickoff(g) > now and g["state"] == "pre"
+                and today <= kickoff(g).astimezone(TZ).date() < today + dt.timedelta(days=4)]
+today_games = [g for g in future_games if kickoff(g).astimezone(TZ).date() == today]
+result = {"coverage": {"days": 4, "leagues": len(LEAGUES), "requests": len(LEAGUES) * len(dates), "failed": len(errors), "future_games": len(future_games), "today_future_games": len(today_games), "partial": bool(errors)}, "generated_at_utc": now.isoformat(), "timezone": "America/Sao_Paulo",
           "source": "ESPN scoreboard (não oficial)", "games": sorted(games.values(), key=lambda g: g["start"] or ""),
           "failed_requests": errors, "lineups_officially_confirmed": False,
           "odds_available": False, "warning": "Sem cotações e sem validação oficial de titulares; não constitui sinal de aposta."}
