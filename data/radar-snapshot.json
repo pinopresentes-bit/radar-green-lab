@@ -6,7 +6,7 @@
     "failed": 16,
     "future_games": 0
   },
-  "generated_at_utc": "2026-12-22T20:44:07.243402+00:00",
+  "generated_at_utc": "2026-12-23T01:09:05.925454+00:00",
   "timezone": "America/Sao_Paulo",
   "source": "ESPN scoreboard (não oficial)",
   "games": [
@@ -34,32 +34,32 @@
   "failed_requests": [
     {
       "league": "kor.1",
-      "date": "20261224",
-      "error": "HTTPError"
-    },
-    {
-      "league": "kor.1",
-      "date": "20261222",
-      "error": "HTTPError"
-    },
-    {
-      "league": "kor.1",
       "date": "20261223",
       "error": "HTTPError"
     },
     {
       "league": "kor.1",
+      "date": "20261222",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
+      "date": "20261224",
+      "error": "HTTPError"
+    },
+    {
+      "league": "kor.1",
       "date": "20261225",
       "error": "HTTPError"
     },
     {
       "league": "mas.1",
-      "date": "20261223",
+      "date": "20261222",
       "error": "HTTPError"
     },
     {
       "league": "mas.1",
-      "date": "20261222",
+      "date": "20261223",
       "error": "HTTPError"
     },
     {
@@ -83,8 +83,13 @@
       "error": "HTTPError"
     },
     {
-      "league": "sau.1",
-      "date": "20261222",
+      "league": "vie.1",
+      "date": "20261224",
+      "error": "HTTPError"
+    },
+    {
+      "league": "vie.1",
+      "date": "20261225",
       "error": "HTTPError"
     },
     {
@@ -93,23 +98,18 @@
       "error": "HTTPError"
     },
     {
-      "league": "vie.1",
-      "date": "20261225",
-      "error": "HTTPError"
-    },
-    {
-      "league": "vie.1",
-      "date": "20261224",
-      "error": "HTTPError"
-    },
-    {
       "league": "sau.1",
-      "date": "20261224",
+      "date": "20261222",
       "error": "HTTPError"
     },
     {
       "league": "sau.1",
       "date": "20261225",
+      "error": "HTTPError"
+    },
+    {
+      "league": "sau.1",
+      "date": "20261224",
       "error": "HTTPError"
     }
   ],
