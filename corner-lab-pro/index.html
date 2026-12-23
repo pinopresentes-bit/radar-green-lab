@@ -282,20 +282,27 @@ function mergeAgenda(sources,now){
  const all=new Map();
  for(const src of sources)for(const g of src.games||[]){const start=Date.parse(g.start);if(!g.id||!g.home||!g.away||!Number.isFinite(start)||!days.has(day(start)))continue;
  const old=all.get(String(g.id));if(!old||Date.parse(src.generated_at_utc)>=old.stamp)all.set(String(g.id),{...g,stamp:Date.parse(src.generated_at_utc),source:g.source||src.source});}
- const future=[...all.values()].filter(g=>g.state==="pre"&&Date.parse(g.start)>now).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+ // Native IDs are stable across runs. If an ESPN fixture reappears after a
+ // delayed snapshot, don't render the same fixture twice.
+ const normalized=v=>String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const candidates=[...all.values()].filter(g=>g.state==="pre"&&Date.parse(g.start)>now);
+ const isNative=g=>/^sm-[a-f0-9]{20}$/.test(String(g.id));
+ const same=(a,b)=>normalized(a.home)===normalized(b.home)&&normalized(a.away)===normalized(b.away)&&Math.abs(Date.parse(a.start)-Date.parse(b.start))<=60000;
+ const native=candidates.filter(g=>isNative(g)&&now-g.stamp<=freshAgendaMs);
+ const future=candidates.filter(g=>isNative(g)?now-g.stamp<=freshAgendaMs||!candidates.some(x=>!isNative(x)&&same(x,g)):!native.some(n=>same(n,g))).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
  return {future,todayCount:future.filter(g=>day(g.start)===today).length};
 }
 async function agenda(){
- $("agendaStatus").textContent="Consultando duas agendas…";
- const urls=["../data/radar-snapshot.json","./agenda-extra.json"];
- const results=await Promise.allSettled(urls.map(async url=>{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!Array.isArray(j.games))throw Error("Formato inválido");return j;}));
+ $("agendaStatus").textContent="Consultando agendas ESPN e Sportmonks…";
+ const urls=["../data/radar-snapshot.json","./agenda-extra.json","../data/corner-auto-study.json"];
+ const results=await Promise.allSettled(urls.map(async (url,i)=>{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let j=await r.json();if(i===2)j=j.nativeAgenda;if(!Array.isArray(j?.games))throw Error("Formato inválido ou coleta ainda não publicada");return j;}));
  const sources=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
  const now=Date.now();
  const usable=sources.filter(j=>{
   const age=now-Date.parse(j.generated_at_utc);
   return age>=-60000&&age<=displayAgendaMs&&(age<=freshAgendaMs||j.games.length>0);
  });
- const missing=results.map((x,i)=>x.status==="rejected"?(i===0?"Agenda principal: ":"Agenda complementar: ")+x.reason.message:null).filter(Boolean);
+ const missing=results.map((x,i)=>x.status==="rejected"?(["Agenda principal: ","Agenda complementar: ","Agenda Sportmonks: "][i])+x.reason.message:null).filter(Boolean);
  const {future,todayCount}=mergeAgenda(usable,now);
  const available=future.length>0||usable.some(j=>now-Date.parse(j.generated_at_utc)<=freshAgendaMs&&(j.coverage?.failed??0)<(j.coverage?.requests??1));
  updateMirrorAgenda(future,available);

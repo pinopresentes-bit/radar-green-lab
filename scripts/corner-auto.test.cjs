@@ -63,6 +63,27 @@ test("stop on rate limit, no apparent zeros from pagination",async()=>{
  a.equal(x.entries[42].status,"identity_unresolved");
 });
 const {outcomes,observed,register,pending,audit}=require("./corner-audit.cjs");
+const {nativeAgenda,mergeNative,discoverNative,reader,identify}=require("./corner-agenda-collector.cjs");
+test("native calendar recovers games missing from ESPN; no raw IDs published",async()=>{
+ const f=seed(g),feed=reader(async()=>page([f]));
+ const n=await discoverNative(feed,now);
+ a.equal(n.games.length,1);a.match(n.games[0].id,/^sm-[a-f0-9]{20}$/);a.equal(n.coverage.partial,false);
+ const x=n.games[0];a.equal(identify(x,[f],false),f);
+ a.equal(identify(x,[{...f,id:999}],true),null);a.equal(identify(x,[f,f],true),null);
+ a.equal(nativeAgenda([f,f],now).length,0);
+ a.equal(nativeAgenda([{...f,state:{developer_name:"POSTP"}}],now).length,0);
+ a.equal(mergeNative([],n.games).games[0].id,x.id);
+ a.equal(mergeNative([g],n.games).published.length,0);
+ a.equal(mergeNative([g],n.games,{[x.id]:x}).games[0].id,x.id);
+ const r=await collect({games:n.games,now,feed});a.equal(r.coverage.matched,1);
+ a.ok(!JSON.stringify(n).includes("participant_id"));
+});
+test("partial discovery never becomes an authoritative empty calendar",async()=>{
+ const f=seed(g),n=await discoverNative(reader(async()=>page([f],true)),now);
+ a.equal(n.coverage.partial,true);a.equal(n.games.length,0); // duplicate native id rejected
+ const denied=await discoverNative(reader(async()=>{throw Error("HTTP_403");}),now);
+ a.equal(denied.coverage.partial,true);a.equal(denied.coverage.failed,1);
+});
 test("HT and FT are separate, 10th minute may change only one result",()=>{
  const f=fixture(),ht={...f,state:{developer_name:"HT"},periods:f.periods.slice(0,1)};
  const r=observed(ht);
@@ -86,3 +107,4 @@ test("one record without a signal, durable HT, FT and pending",async()=>{
  a.equal(pending(ledger[42],now+900*60000),false);
  a.equal(pending({...e,start:at(-5000)},now),true);
 });
+

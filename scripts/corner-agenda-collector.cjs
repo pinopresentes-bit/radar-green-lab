@@ -28,14 +28,46 @@ function sameTeam(a,b){
  const name=x=>aliases.get(norm(x))||norm(x);
  return Boolean(name(a))&&name(a)===name(b);
 }
+const nativeId=f=>"sm-"+key("fixture",f.id);
+const isNative=id=>/^sm-[a-f0-9]{20}$/.test(String(id??""));
+function sameFixture(a,b){
+ return sameTeam(a.home,b.home)&&sameTeam(a.away,b.away)&&Math.abs(Date.parse(a.start)-Date.parse(b.start))<=60000;
+}
 function identify(g,fixtures,complete){
- if(!complete)return null;
+ // A provider-native stable ID can be resolved from a partial calendar;
+ // an external name/time lookup still requires a complete result set.
+ if(!complete&&!isNative(g.id))return null;
  const matches=fixtures.filter(f=>{
   const s=sides(f);
-  return Number.isSafeInteger(f?.id)&&s&&sameTeam(s[0].name,g.home)&&sameTeam(s[1].name,g.away)&&
+  return Number.isSafeInteger(f?.id)&&(!isNative(g.id)||nativeId(f)===g.id)&&s&&sameTeam(s[0].name,g.home)&&sameTeam(s[1].name,g.away)&&
    Number.isSafeInteger(f.starting_at_timestamp)&&Math.abs(f.starting_at_timestamp*1000-Date.parse(g.start))<=60000;
  });
  return matches.length===1?matches[0]:null;
+}
+function nativeAgenda(rows,now){
+ const grouped=new Map();
+ for(const f of rows){
+  if(!Number.isSafeInteger(f?.id)||!Number.isSafeInteger(f.starting_at_timestamp))continue;
+  const id=nativeId(f);const list=grouped.get(id)||[];list.push(f);grouped.set(id,list);
+ }
+ return [...grouped.entries()].flatMap(([id,list])=>{
+  if(list.length!==1)return [];
+  const f=list[0],p=sides(f),start=f.starting_at_timestamp*1000;
+  if(!p||!p[0].name||!p[1].name||f.state?.developer_name!=="NS"||start<=now||start>now+72*HOUR)return [];
+  return [{id,home:p[0].name,away:p[1].name,start:new Date(start).toISOString(),state:"pre",source:"Sportmonks"}];
+ });
+}
+// Keep an existing native identity if the external calendar later recovers.
+// Otherwise prefer an existing external match; do not create two entries.
+function mergeNative(external,native,known={}){
+ const games=[...external],published=[];
+ for(const g of native){
+  const hits=games.filter(x=>sameFixture(x,g));
+  if(hits.length&& !sameGame(g,known[g.id]))continue;
+  if(hits.length)for(const x of hits)games.splice(games.indexOf(x),1);
+  games.push(g);published.push(g);
+ }
+ return {games:games.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)),published};
 }
 function resolve(g,fixtures,complete){
  return sides(identify(g,fixtures,complete))?.map(t=>t.id)??null;
@@ -150,10 +182,25 @@ function reader(query){
   // One calendar per date, shared by the whole batch. Fall back to narrower
   // lookup on busy dates. Never identify a fixture from a truncated list.
   let data=await pages(path,{include});
+  if(isNative(g.id)){
+   const fixture=identify(g,data.rows,data.complete);
+   if(fixture)return {fixture,returned:data.rows.length,complete:data.complete};
+  }
   if(!data.complete)data=await pages(path,{include,filters:"participantSearch:"+g.home});
   return {fixture:identify(g,data.rows,data.complete),returned:data.rows.length,complete:data.complete};
  }
  return {pages,find,get calls(){return calls},get remaining(){return halted?0:CAP-calls}};
+}
+async function discoverNative(feed,now){
+ const dates=[...new Set([now,now+120*MIN].map(t=>new Date(t).toISOString().slice(0,10)))];
+ const rows=[],checks=[];
+ for(const date of dates){
+  try{
+   const d=await feed.pages("fixtures/date/"+date,{include:"participants;state"});
+   rows.push(...d.rows);checks.push({date,returned:d.rows.length,complete:d.complete});
+  }catch(e){checks.push({date,error:safeError(e),complete:false});if(!feed.remaining)break;}
+ }
+ return {generated_at_utc:new Date(now).toISOString(),source:"Sportmonks (agenda autorizada)",coverage:{requests:dates.length,failed:checks.filter(x=>x.error).length,partial:checks.length!==dates.length||checks.some(x=>!x.complete),checks},games:nativeAgenda(rows,now)};
 }
 async function study(g,feed,now,coverage){
  const {fixture,returned,complete}=await feed.find(g);
@@ -221,7 +268,11 @@ async function main(){
  if(!ledger||typeof ledger!=="object"||Array.isArray(ledger))throw Error("SCHEMA_INVALID");
  const feed=reader(query);
  register(ledger,previous);
- const games=agenda(sources,now);
+ const external=agenda(sources,now);
+ // ESPN snapshots may be late or omit entire competitions. Discover upcoming
+ // fixtures directly with the contracted provider, without requiring ESPN IDs.
+ const native=await discoverNative(feed,now);
+ const {games,published}=mergeNative(external,native.games,{...ledger,...previous});
  const urgent=plan(games,now,previous).some(g=>Date.parse(g.start)-now<=120*MIN);
  // Upcoming games go first when due within two hours. Keep the reader cap unchanged.
  let audits=urgent?null:await audit(ledger,feed,now);
@@ -231,6 +282,7 @@ async function main(){
   result.coverage.requests=feed.calls;
  }
  result.coverage.audits=audits;
+ result.nativeAgenda={...native,games:published};
  register(ledger,result.entries);
  const archive={source:"Sportmonks",entries:ledger};
  fs.writeFileSync(ledgerPath,JSON.stringify(archive)+"\n");
@@ -261,5 +313,6 @@ async function test(){
  a.equal(metric([{second:{own:1,ceded:2}}],"second","total",2.5).yes,1);
  console.log("Collector checks passed including refresh protection and second half");
 }
-module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError};
+module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError,nativeAgenda,mergeNative,discoverNative};
 if(require.main===module)(process.argv.includes("--self-test")?test():main()).catch(e=>{console.error(e.message==="PUBLIC_DISPLAY_NOT_AUTHORIZED"?e.message:safeError(e));process.exitCode=1;});
+
