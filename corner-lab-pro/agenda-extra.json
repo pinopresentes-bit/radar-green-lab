@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T00:49:09.343573+00:00",
+  "generated_at_utc": "2026-12-24T07:22:20.047951+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -219,6 +219,15 @@
       "home": "Tranmere Rovers",
       "away": "Accrington Stanley",
       "start": "2026-12-26T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885351",
+      "league": "por.1",
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "start": "2026-12-27T15:30Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
