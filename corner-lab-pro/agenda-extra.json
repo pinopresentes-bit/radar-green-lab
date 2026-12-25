@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T00:45:11.274413+00:00",
+  "generated_at_utc": "2026-12-25T07:38:32.108316+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -228,6 +228,33 @@
       "home": "Santa Clara",
       "away": "Estrela",
       "start": "2026-12-27T15:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885354",
+      "league": "por.1",
+      "home": "Maritimo",
+      "away": "Braga",
+      "start": "2026-12-28T18:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885355",
+      "league": "por.1",
+      "home": "Gil Vicente",
+      "away": "Arouca",
+      "start": "2026-12-28T18:45Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885352",
+      "league": "por.1",
+      "home": "FC Porto",
+      "away": "C.D. Nacional",
+      "start": "2026-12-28T20:45Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
