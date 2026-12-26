@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T13:44:29.242765+00:00",
+  "generated_at_utc": "2026-12-26T18:49:38.120932+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Bradford City",
       "away": "Stockport County",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Burton Albion",
       "away": "Sheffield Wednesday",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "Doncaster Rovers",
       "away": "Wigan Athletic",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -39,7 +39,7 @@
       "home": "Huddersfield Town",
       "away": "Blackpool",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -48,7 +48,7 @@
       "home": "Leicester City",
       "away": "AFC Wimbledon",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -57,7 +57,7 @@
       "home": "Luton Town",
       "away": "Bromley",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -66,7 +66,7 @@
       "home": "Mansfield Town",
       "away": "Barnsley",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -75,7 +75,7 @@
       "home": "Milton Keynes Dons",
       "away": "Leyton Orient",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -84,7 +84,7 @@
       "home": "Notts County",
       "away": "Cambridge United",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -93,7 +93,7 @@
       "home": "Oxford United",
       "away": "Plymouth Argyle",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -102,7 +102,7 @@
       "home": "Peterborough United",
       "away": "Wycombe Wanderers",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -111,7 +111,7 @@
       "home": "Stevenage",
       "away": "Reading",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -120,7 +120,7 @@
       "home": "Barnet",
       "away": "Colchester United",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -129,7 +129,7 @@
       "home": "Bristol Rovers",
       "away": "Walsall",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -138,7 +138,7 @@
       "home": "Cheltenham Town",
       "away": "Port Vale",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -147,7 +147,7 @@
       "home": "Chesterfield",
       "away": "Northampton Town",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -156,7 +156,7 @@
       "home": "Crawley Town",
       "away": "Gillingham",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -165,16 +165,7 @@
       "home": "Exeter City",
       "away": "Newport County",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401880694",
-      "league": "eng.4",
-      "home": "Fleetwood Town",
-      "away": "Crewe Alexandra",
-      "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -183,7 +174,7 @@
       "home": "Oldham Athletic",
       "away": "York City",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -192,7 +183,7 @@
       "home": "Rotherham United",
       "away": "Rochdale",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -201,7 +192,7 @@
       "home": "Salford City",
       "away": "Grimsby Town",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -210,7 +201,7 @@
       "home": "Shrewsbury Town",
       "away": "Swindon Town",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -219,7 +210,16 @@
       "home": "Tranmere Rovers",
       "away": "Accrington Stanley",
       "start": "2026-12-26T15:00Z",
-      "state": "pre",
+      "state": "post",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880694",
+      "league": "eng.4",
+      "home": "Fleetwood Town",
+      "away": "Crewe Alexandra",
+      "start": "2026-12-26T15:30Z",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
