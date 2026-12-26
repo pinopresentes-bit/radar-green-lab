@@ -111,6 +111,20 @@ function windows(records,complete){
   return {requested:n,located:rs.length,paginationComplete:complete,groups:GROUPS.map(([period,scope,lines])=>({period,scope,lines:lines.map(line=>({line,...metric(rs,period,scope,line)}))}))};
  });
 }
+// Completion is specific to Corner 10, not to HT/FT availability.
+// An unresolved minute-10 boundary may leave a line unknown.
+function corner10Status(teams){
+ const checks=[];
+ for(let side=0;side<2;side++)for(const n of [5,10]){
+  const w=teams?.[side]?.find(x=>x.requested===n);
+  for(const scope of ["own","ceded","total"])for(const line of [.5,1.5]){
+   const f=w?.groups?.find(g=>g.period==="early"&&g.scope===scope)?.lines?.find(x=>x.line===line);
+   checks.push({available:!!(w?.paginationComplete&&f?.n>0),
+    full:!!(w?.paginationComplete&&w.located===n&&f?.n===n&&f.unknown===0&&f.missing===0&&f.yes+f.no===n)});
+  }
+ }
+ return checks.every(c=>c.full)?"complete":checks.some(c=>c.available)?"partial":"unavailable";
+}
 function agenda(sources,now){
  const all=new Map();
  for(const src of sources){
@@ -144,7 +158,7 @@ function plan(games,now,previous){
   if(g.state!=="pre"||!(left>20*MIN&&left<=(migrate?96:72)*HOUR))continue;
   const urgent=left<=120*MIN, final=left<=60*MIN;
   const age=now-Date.parse(p?.lastAttemptAt||p?.checkedAt);
-  const good=p?.status==="historical_coverage"&&!p.refreshError;
+  const good=p?.status==="historical_coverage"&&corner10Status(p.teams)==="complete"&&!p.refreshError;
   const ttl=urgent?(final?25:45)*MIN:good?18*HOUR:6*HOUR;
   const entered=urgent&&Date.parse(p?.lastAttemptAt||p?.checkedAt)<Date.parse(g.start)-(final?60:120)*MIN;
   if(!migrate&&!entered&&age>=0&&age<ttl)continue;
@@ -220,12 +234,12 @@ async function study(g,feed,now,coverage){
  }
  const useful=samples.every(s=>s.records.some(r=>r?.ht||r?.ft));
  if(useful)coverage.studied++;
- return {status:useful?"historical_coverage":"history_incomplete",teams,samples};
+ return {status:useful?"historical_coverage":"history_incomplete",corner10Status:corner10Status(teams),teams,samples};
 }
 async function collect({games,query,now,previous={},feed=reader(query)}){
  const retained=Object.fromEntries(Object.entries(previous).filter(([,v])=>Date.parse(v.start)>now-3*DAY));
  const queue=plan(games,now,retained);
- const coverage={attempted:0,matched:0,studied:0,failed:0,partial:true,due:queue.length};
+ const coverage={attempted:0,matched:0,studied:0,failed:0,partial:true,due:queue.length,corner10Complete:0,corner10Partial:0,corner10Unavailable:0};
  for(const g of queue.slice(0,3)){
   if(!feed.remaining)break;
   const checkedAt=new Date(now).toISOString();
@@ -239,9 +253,12 @@ async function collect({games,query,now,previous={},feed=reader(query)}){
   }
   coverage.attempted++;
   const old=retained[g.id];
-  if(sameGame(g,old)&&old.status==="historical_coverage"&&["source_error","history_incomplete","identity_unresolved"].includes(result.status)){
-   retained[g.id]={...old,lastAttemptAt:checkedAt,refreshError:result.reason||result.status};
-  }else retained[g.id]={...base,...result};
+  const c10=result.corner10Status??"unavailable";
+  coverage[c10==="complete"?"corner10Complete":c10==="partial"?"corner10Partial":"corner10Unavailable"]++;
+  const regress=corner10Status(old?.teams)==="complete"&&c10!=="complete";
+  if(sameGame(g,old)&&old.status==="historical_coverage"&&(regress||["source_error","history_incomplete","identity_unresolved"].includes(result.status))){
+   retained[g.id]={...old,lastAttemptAt:checkedAt,refreshError:regress?"corner10_refresh_incomplete":result.reason||result.status};
+  }else retained[g.id]={...base,...result,corner10Status:c10};
  }
  coverage.deferred=queue.length-coverage.attempted;
  coverage.requests=feed.calls;
@@ -322,6 +339,6 @@ async function test(){
  a.equal(batch.coverage.attempted,3);a.equal(batch.coverage.deferred,1);
  console.log("Collector checks passed including refresh protection and second half");
 }
-module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError,nativeAgenda,mergeNative,discoverNative};
+module.exports={resolve,agenda,selectHistory,metric,windows,corner10Status,collect,compact,plan,reader,identify,sides,sameGame,safeError,nativeAgenda,mergeNative,discoverNative};
 if(require.main===module)(process.argv.includes("--self-test")?test():main()).catch(e=>{console.error(e.message==="PUBLIC_DISPLAY_NOT_AUTHORIZED"?e.message:safeError(e));process.exitCode=1;});
 

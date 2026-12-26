@@ -112,6 +112,18 @@ function hasHistory(e){
  return ["historical_coverage","history_incomplete"].includes(e?.status)&&Array.isArray(e.teams)&&
  e.teams.some(t=>t.some(w=>w.paginationComplete&&w.groups.some(g=>g.lines.some(f=>f.n>0))));
 }
+function corner10Status(e){
+ const checks=[];
+ for(let side=0;side<2;side++)for(const n of [5,10]){
+  const w=e?.teams?.[side]?.find(x=>x.requested===n);
+  for(const scope of ["own","ceded","total"])for(const line of [.5,1.5]){
+   const f=autoMetric(e,side,{period:"early",scope},line,n);
+   checks.push({available:!!(f?.n>0),
+    full:!!(w?.located===n&&f?.n===n&&f.unknown===0&&f.missing===0&&f.yes+f.no===n)});
+  }
+ }
+ return checks.every(c=>c.full)?"complete":checks.some(c=>c.available)?"partial":"unavailable";
+}
 function stale(e,now=Date.now()){
  const left=Date.parse(e.start)-now;
  return Boolean(e.refreshError)||now-Date.parse(e.checkedAt)>(left<=7200000?3600000:24*3600000);
@@ -240,11 +252,12 @@ function renderMirror(){
  const cutoff=g?Math.min(Date.parse(g.start),now):now;
  const h=g?mirrorSamples(rows,g.home,cutoff):[],a=g?mirrorSamples(rows,g.away,cutoff):[];
  const count=h.length+a.length,entry=autoFor(g),auto=hasHistory(entry);
- $("mirrorBadge").textContent=delayed(g)?"Horário a confirmar":auto?(stale(entry,now)?"Revisar":"Histórico"):count?"Histórico local":"Sem dados";
+ const early=corner10Status(entry);
+ $("mirrorBadge").textContent=delayed(g)?"Horário a confirmar":auto?(stale(entry,now)?"Revisar":early==="complete"?"Corner 10 completo":early==="partial"?"Corner 10 parcial":"Sem Corner 10"):count?"Histórico local":"Sem dados";
  $("matchName").textContent=g?g.home+" × "+g.away:"";
  const reason={identity_unresolved:entry?.identityCheck?.paginationComplete===false?"busca inconclusiva na fonte":"não foi possível confirmar os dois times e o horário",schedule_pending:"agenda em revisão",history_incomplete:"amostra incompleta",source_error:"fonte indisponível"}[entry?.status];
  $("autoStatus").textContent=(autoError?"Falha ao atualizar históricos. ":"")+(auto?
-  "Sportmonks · "+br.format(new Date(entry.checkedAt))+" · últimos 5 e 10 jogos cobertos, em ambos os mandos. "+
+  "Sportmonks · "+br.format(new Date(entry.checkedAt))+" · "+(early==="complete"?"Linhas 0,5 e 1,5 resolvidas nas duas amostras de 5/10 por equipe. ":early==="partial"?"Corner 10 parcial: existem lacunas ou minutos inconclusivos. ":"Sem cronologia Corner 10 suficiente; HT/FT não substituem estes dados. ")+
   (stale(entry,now)?"Histórico anterior, atualização pendente. ":"")+(entry.status==="history_incomplete"?"Amostra parcial. ":"")+"Sem sinal validado.":
   entry?"Sportmonks · "+(reason||"sem amostra")+" · "+br.format(new Date(entry.checkedAt))+".":autoChecked?"Sem histórico automático para este jogo. A fila começa até 72 h antes.":"");
  $("mirrorMeta").textContent=g?br.format(new Date(g.start))+" · "+Math.max(0,Math.ceil((Date.parse(g.start)-now)/60000))+" min · limite "+br.format(new Date(Date.parse(g.start)-1200000))+" · "+phase(g,now)+" · GiroCerto não verificada.":"Escolha um confronto para consultar a amostra de cada equipe.";

@@ -1,6 +1,6 @@
 "use strict";
 const {test}=require("node:test"),a=require("node:assert/strict");
-const {plan,collect,compact,windows,metric,selectHistory,resolve,agenda}=require("./corner-agenda-collector.cjs");
+const {plan,collect,compact,windows,corner10Status,metric,selectHistory,resolve,agenda}=require("./corner-agenda-collector.cjs");
 const now=Date.parse("2026-12-16T05:00Z"),at=m=>new Date(now+m*60000).toISOString();
 const game=(id,m)=>({id:String(id),home:"A"+id,away:"B"+id,state:"pre",start:at(m)});
 function seed(g,h=1,v=2){
@@ -48,13 +48,13 @@ test("HTTP failure keeps previous date and redacts details",async()=>{
  a.equal(r.entries[42].checkedAt,at(0));a.equal(r.entries[42].refreshError,"NETWORK_OR_SCHEMA");
  a.equal(JSON.stringify(r).includes("private failure"),false);
 });
-test("cache per date and team, 10 calls max, remainder deferred",async()=>{
+test("batch of three, cache per date and team, remainder deferred",async()=>{
  const games=Array.from({length:12},(_,i)=>game(i+1,200+i));let calls=0;
  const r=await collect({games,now,query:async p=>{
   calls++;return p.startsWith("fixtures/date")?page(games.map((x,i)=>seed(x,1,i+2))):page([]);
  }});
- a.equal(calls,10);a.equal(r.coverage.attempted,8);a.equal(r.coverage.deferred,4);
- a.equal(plan(games,now+60000,r.entries)[0].id,"9");
+ a.equal(calls,5);a.equal(r.coverage.attempted,3);a.equal(r.coverage.deferred,9);
+ a.equal(plan(games,now+60000,r.entries)[0].id,"4");
 });
 test("stop on rate limit, no apparent zeros from pagination",async()=>{
  const r=await collect({games:[g,game(2,105)],now,query:async()=>{throw Error("HTTP_429")}});
@@ -108,3 +108,29 @@ test("one record without a signal, durable HT, FT and pending",async()=>{
  a.equal(pending({...e,start:at(-5000)},now),true);
 });
 
+
+test("Corner 10 status never uses HT/FT as early evidence",async()=>{
+ const noEarly=async path=>path.startsWith("fixtures/date")?page([seed(g)]):page(Array.from({length:11},(_,i)=>({...fixture(i+1),timeline:[]})));
+ const unclear=await collect({games:[g],now,query});
+ a.equal(unclear.entries[42].corner10Status,"partial");
+ a.equal(unclear.coverage.corner10Partial,1);
+ const missing=await collect({games:[g],now,query:noEarly});
+ a.equal(missing.entries[42].status,"historical_coverage");
+ a.equal(missing.entries[42].corner10Status,"unavailable");
+ a.equal(missing.coverage.corner10Unavailable,1);
+ const exact=async path=>path.startsWith("fixtures/date")?page([seed(g)]):page(Array.from({length:11},(_,i)=>{const f=fixture(i+1);return {...f,timeline:f.timeline.map(e=>({...e,minute:e.minute===10?9:e.minute}))}}));
+ const full=await collect({games:[g],now,query:exact});
+ a.equal(full.entries[42].corner10Status,"complete");a.equal(full.coverage.corner10Complete,1);
+ a.equal(corner10Status(full.entries[42].teams),"complete");
+ const refresh=await collect({games:[g],now:now+50*60000,previous:full.entries,query:noEarly});
+ a.equal(refresh.entries[42].checkedAt,at(0));
+ a.equal(refresh.entries[42].refreshError,"corner10_refresh_incomplete");
+});
+test("ten-request cap remains enforced even with paginated histories",async()=>{
+ const games=[1,2,3].map(i=>game(i,200+i));let calls=0;
+ const r=await collect({games,now,query:async(p,params)=>{
+  calls++;return p.startsWith("fixtures/date")?page(params.page===1?games.map((g,i)=>seed(g,2*i+1,2*i+2)):[],params.page===1):page([],params.page===1);
+ }});
+ a.equal(calls,10);a.equal(r.coverage.requests,10);
+ a.ok(r.coverage.attempted<=3);a.ok(r.coverage.deferred>=1);
+});
