@@ -173,7 +173,8 @@ function reader(query){
    }
    if(body.pagination?.has_more!==true)break;
   }
-  const result={rows,complete:false};cache.set(k,result);return result;
+  // Incomplete pagination is not a reusable complete response.
+  return {rows,complete:false};
  }
  async function find(g,detail=false){
   const date=new Date(g.start).toISOString().slice(0,10);
@@ -225,7 +226,7 @@ async function collect({games,query,now,previous={},feed=reader(query)}){
  const retained=Object.fromEntries(Object.entries(previous).filter(([,v])=>Date.parse(v.start)>now-3*DAY));
  const queue=plan(games,now,retained);
  const coverage={attempted:0,matched:0,studied:0,failed:0,partial:true,due:queue.length};
- for(const g of queue){
+ for(const g of queue.slice(0,3)){
   if(!feed.remaining)break;
   const checkedAt=new Date(now).toISOString();
   const base={id:g.id,home:g.home,away:g.away,start:g.start,checkedAt,source:"Sportmonks",independentVerified:false};
@@ -312,6 +313,13 @@ async function test(){
  a.equal(refresh.entries["1"].checkedAt,saved.checkedAt);
  a.equal(metric([rec],"second","total",2.5).missing,1);
  a.equal(metric([{second:{own:1,ceded:2}}],"second","total",2.5).yes,1);
+ let retryCalls=0;
+ const retry=reader(async()=>({data:[],pagination:{has_more:++retryCalls===1}}));
+ a.equal((await retry.pages("test",{},1)).complete,false);
+ a.equal((await retry.pages("test",{},1)).complete,true);
+ a.equal(retryCalls,2);
+ const batch=await collect({games:[1,2,3,4].map(i=>({...g,id:String(i)})),now,query:async()=>({data:[],pagination:{has_more:false}})});
+ a.equal(batch.coverage.attempted,3);a.equal(batch.coverage.deferred,1);
  console.log("Collector checks passed including refresh protection and second half");
 }
 module.exports={resolve,agenda,selectHistory,metric,windows,collect,compact,plan,reader,identify,sides,sameGame,safeError,nativeAgenda,mergeNative,discoverNative};
