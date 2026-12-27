@@ -63,7 +63,7 @@ function mergeNative(external,native,known={}){
  const games=[...external],published=[];
  for(const g of native){
   const hits=games.filter(x=>sameFixture(x,g));
-  if(hits.length&& !sameGame(g,known[g.id]))continue;
+  if(hits.length && !sameGame(g,known[g.id]) && hits.some(x=>sameGame(x,known[x.id])&&known[x.id].status==="historical_coverage"))continue;
   if(hits.length)for(const x of hits)games.splice(games.indexOf(x),1);
   games.push(g);published.push(g);
  }
@@ -164,7 +164,7 @@ function plan(games,now,previous){
   if(!migrate&&!entered&&age>=0&&age<ttl)continue;
   queue.push({g,rank:urgent?0:migrate?1:!p?2:3,stamp:Date.parse(p?.lastAttemptAt||p?.checkedAt)||0});
  }
- return queue.sort((a,b)=>a.rank-b.rank||(a.rank===3?a.stamp-b.stamp:0)||Date.parse(a.g.start)-Date.parse(b.g.start)).map(x=>x.g);
+ return queue.sort((a,b)=>a.rank-b.rank||Number(isNative(b.g.id))-Number(isNative(a.g.id))||(a.rank===3?a.stamp-b.stamp:0)||Date.parse(a.g.start)-Date.parse(b.g.start)).map(x=>x.g);
 }
 function safeError(e){return /^(HTTP_\d{3}|REQUEST_CAP|SCHEMA_INVALID|SECRET_NOT_RESOLVED)$/.test(e?.message)?e.message:"NETWORK_OR_SCHEMA";}
 function reader(query){
@@ -337,6 +337,10 @@ async function test(){
  a.equal(retryCalls,2);
  const batch=await collect({games:[1,2,3,4].map(i=>({...g,id:String(i)})),now,query:async()=>({data:[],pagination:{has_more:false}})});
  a.equal(batch.coverage.attempted,3);a.equal(batch.coverage.deferred,1);
+ const ng={...g,id:"sm-12345678901234567890"};
+ a.equal(mergeNative([g],[ng],{}).games[0].id,ng.id);
+ a.equal(mergeNative([g],[ng],{"1":saved}).games[0].id,g.id);
+ a.equal(plan([g,ng],now,{})[0].id,ng.id);
  console.log("Collector checks passed including refresh protection and second half");
 }
 module.exports={resolve,agenda,selectHistory,metric,windows,corner10Status,collect,compact,plan,reader,identify,sides,sameGame,safeError,nativeAgenda,mergeNative,discoverNative};
