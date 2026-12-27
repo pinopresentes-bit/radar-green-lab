@@ -73,7 +73,9 @@ test("native calendar recovers games missing from ESPN; no raw IDs published",as
  a.equal(nativeAgenda([f,f],now).length,0);
  a.equal(nativeAgenda([{...f,state:{developer_name:"POSTP"}}],now).length,0);
  a.equal(mergeNative([],n.games).games[0].id,x.id);
- a.equal(mergeNative([g],n.games).published.length,0);
+ a.equal(mergeNative([g],n.games).published.length,1);
+ a.equal(mergeNative([g],n.games).games[0].id,x.id);
+ a.equal(mergeNative([g],n.games,{[g.id]:{...g,status:"historical_coverage"}}).published.length,0);
  a.equal(mergeNative([g],n.games,{[x.id]:x}).games[0].id,x.id);
  const r=await collect({games:n.games,now,feed});a.equal(r.coverage.matched,1);
  a.ok(!JSON.stringify(n).includes("participant_id"));
