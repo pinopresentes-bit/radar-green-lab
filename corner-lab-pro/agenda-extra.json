@@ -1,20 +1,11 @@
 {
-  "generated_at_utc": "2026-12-28T00:59:32.043035+00:00",
+  "generated_at_utc": "2026-12-28T08:00:33.685380+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401885351",
-      "league": "por.1",
-      "home": "Santa Clara",
-      "away": "Estrela",
-      "start": "2026-12-27T15:30Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401885354",
       "league": "por.1",
@@ -282,6 +273,42 @@
       "home": "Estoril",
       "away": "Alverca",
       "start": "2026-12-30T20:15Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401931826",
+      "league": "por.taca.portugal",
+      "home": "Felgueiras 1932",
+      "away": "Estrela",
+      "start": "2026-12-31T11:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900844",
+      "league": "ksa.1",
+      "home": "Al Ettifaq",
+      "away": "Al Fayha",
+      "start": "2026-12-31T13:10Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900842",
+      "league": "ksa.1",
+      "home": "Al Kholood",
+      "away": "Al Hazem",
+      "start": "2026-12-31T15:10Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900843",
+      "league": "ksa.1",
+      "home": "Al Ittihad",
+      "away": "Al Taawoun",
+      "start": "2026-12-31T17:00Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
