@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T18:57:14.136441+00:00",
+  "generated_at_utc": "2026-12-29T02:21:41.688002+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Maritimo",
       "away": "Braga",
       "start": "2026-12-28T18:00Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Gil Vicente",
       "away": "Arouca",
       "start": "2026-12-28T18:45Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "FC Porto",
       "away": "C.D. Nacional",
       "start": "2026-12-28T20:45Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
