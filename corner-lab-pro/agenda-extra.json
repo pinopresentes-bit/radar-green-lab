@@ -1,38 +1,11 @@
 {
-  "generated_at_utc": "2026-12-29T02:21:41.688002+00:00",
+  "generated_at_utc": "2026-12-29T09:59:42.758498+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401885354",
-      "league": "por.1",
-      "home": "Maritimo",
-      "away": "Braga",
-      "start": "2026-12-28T18:00Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401885355",
-      "league": "por.1",
-      "home": "Gil Vicente",
-      "away": "Arouca",
-      "start": "2026-12-28T18:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
-    {
-      "id": "401885352",
-      "league": "por.1",
-      "home": "FC Porto",
-      "away": "C.D. Nacional",
-      "start": "2026-12-28T20:45Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401885357",
       "league": "por.1",
@@ -309,6 +282,204 @@
       "home": "Al Ittihad",
       "away": "Al Taawoun",
       "start": "2026-12-31T17:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900845",
+      "league": "ksa.1",
+      "home": "Abha",
+      "away": "Al Fateh",
+      "start": "2027-01-01T12:50Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900838",
+      "league": "ksa.1",
+      "home": "Neom SC",
+      "away": "Al Ahli",
+      "start": "2027-01-01T14:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880025",
+      "league": "eng.3",
+      "home": "AFC Wimbledon",
+      "away": "Peterborough United",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880024",
+      "league": "eng.3",
+      "home": "Barnsley",
+      "away": "Notts County",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880023",
+      "league": "eng.3",
+      "home": "Blackpool",
+      "away": "Doncaster Rovers",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880022",
+      "league": "eng.3",
+      "home": "Bromley",
+      "away": "Stevenage",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880020",
+      "league": "eng.3",
+      "home": "Leyton Orient",
+      "away": "Oxford United",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880018",
+      "league": "eng.3",
+      "home": "Reading",
+      "away": "Milton Keynes Dons",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880017",
+      "league": "eng.3",
+      "home": "Sheffield Wednesday",
+      "away": "Huddersfield Town",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880015",
+      "league": "eng.3",
+      "home": "Wigan Athletic",
+      "away": "Bradford City",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880014",
+      "league": "eng.3",
+      "home": "Wycombe Wanderers",
+      "away": "Leicester City",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880676",
+      "league": "eng.4",
+      "home": "Accrington Stanley",
+      "away": "Shrewsbury Town",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880675",
+      "league": "eng.4",
+      "home": "Colchester United",
+      "away": "Rotherham United",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880674",
+      "league": "eng.4",
+      "home": "Crewe Alexandra",
+      "away": "Oldham Athletic",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880672",
+      "league": "eng.4",
+      "home": "Grimsby Town",
+      "away": "Tranmere Rovers",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880671",
+      "league": "eng.4",
+      "home": "Newport County",
+      "away": "Barnet",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880669",
+      "league": "eng.4",
+      "home": "Port Vale",
+      "away": "Fleetwood Town",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880668",
+      "league": "eng.4",
+      "home": "Rochdale",
+      "away": "Chesterfield",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880667",
+      "league": "eng.4",
+      "home": "Swindon Town",
+      "away": "Crawley Town",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880666",
+      "league": "eng.4",
+      "home": "Walsall",
+      "away": "Cheltenham Town",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401880665",
+      "league": "eng.4",
+      "home": "York City",
+      "away": "Salford City",
+      "start": "2027-01-01T15:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401900840",
+      "league": "ksa.1",
+      "home": "Al Nassr",
+      "away": "Al Hilal",
+      "start": "2027-01-01T16:30Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
