@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T15:44:18.451616+00:00",
+  "generated_at_utc": "2026-12-31T21:51:23.822322+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -30,7 +30,7 @@
       "home": "Al Kholood",
       "away": "Al Hazem",
       "start": "2026-12-31T15:10Z",
-      "state": "in",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -39,7 +39,7 @@
       "home": "Al Ittihad",
       "away": "Al Taawoun",
       "start": "2026-12-31T17:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
