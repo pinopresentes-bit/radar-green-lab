@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T07:24:44.441536+00:00",
+  "generated_at_utc": "2026-12-31T15:44:18.451616+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
@@ -12,7 +12,7 @@
       "home": "Felgueiras 1932",
       "away": "Estrela",
       "start": "2026-12-31T11:00Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -21,7 +21,7 @@
       "home": "Al Ettifaq",
       "away": "Al Fayha",
       "start": "2026-12-31T13:10Z",
-      "state": "pre",
+      "state": "post",
       "source": "ESPN complementar (não oficial)"
     },
     {
@@ -30,7 +30,7 @@
       "home": "Al Kholood",
       "away": "Al Hazem",
       "start": "2026-12-31T15:10Z",
-      "state": "pre",
+      "state": "in",
       "source": "ESPN complementar (não oficial)"
     },
     {
