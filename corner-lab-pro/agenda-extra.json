@@ -1,20 +1,11 @@
 {
-  "generated_at_utc": "2026-12-31T00:39:52.220956+00:00",
+  "generated_at_utc": "2026-12-31T07:24:44.441536+00:00",
   "source": "ESPN complementar (não oficial)",
   "coverage": {
     "requests": 60,
     "failed": 0
   },
   "games": [
-    {
-      "id": "401885356",
-      "league": "por.1",
-      "home": "Estoril",
-      "away": "Alverca",
-      "start": "2026-12-30T20:15Z",
-      "state": "post",
-      "source": "ESPN complementar (não oficial)"
-    },
     {
       "id": "401931826",
       "league": "por.taca.portugal",
@@ -327,6 +318,42 @@
       "home": "Sporting CP",
       "away": "Santa Clara",
       "start": "2027-01-02T20:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885353",
+      "league": "por.1",
+      "home": "Moreirense",
+      "away": "Académico de Viseu",
+      "start": "2027-01-03T15:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401931835",
+      "league": "por.taca.portugal",
+      "home": "SC Farense",
+      "away": "Académica de Coimbra",
+      "start": "2027-01-03T15:30Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401931827",
+      "league": "por.taca.portugal",
+      "home": "Gil Vicente",
+      "away": "Braga",
+      "start": "2027-01-03T18:00Z",
+      "state": "pre",
+      "source": "ESPN complementar (não oficial)"
+    },
+    {
+      "id": "401885349",
+      "league": "por.1",
+      "home": "Vitória de Guimaraes",
+      "away": "Rio Ave",
+      "start": "2027-01-03T20:30Z",
       "state": "pre",
       "source": "ESPN complementar (não oficial)"
     }
