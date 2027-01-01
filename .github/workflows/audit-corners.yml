@@ -8,6 +8,9 @@ on:
     - cron: '17,47 * * * *'
 permissions:
   contents: write
+concurrency:
+  group: audit-corners
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -27,5 +30,15 @@ jobs:
           git add data/corner-source-audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Update corner source audit"
-            git push
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                exit 0
+              fi
+              if test -d .git/rebase-merge || test -d .git/rebase-apply; then
+                git rebase --abort
+                exit 1
+              fi
+              sleep 3
+            done
+            exit 1
           fi
